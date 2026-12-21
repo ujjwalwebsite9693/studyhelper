@@ -33,45 +33,94 @@ export default function Login() {
   }
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
       <PublicHeader />
-      <div className="flex-1 flex items-center justify-center px-4 py-10 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
-      <div className="w-full max-w-md glass rounded-2xl p-6 sm:p-8">
-        <h1 className="font-display text-2xl font-bold">
-          Welcome <span className="text-gradient">back</span>
-        </h1>
-        <p className="text-slate-500 text-sm mt-1">Log in with your board registered email.</p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <label className="block">
-            <span className="text-xs text-slate-600 mb-1 block">Board Registered Email</span>
-            <input
-              required type="email" value={boardEmail} onChange={(e) => setBoardEmail(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
-            />
-          </label>
-          <label className="block">
-            <span className="text-xs text-slate-600 mb-1 block">Password</span>
-            <input
-              required type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
-            />
-          </label>
-          <button
-            type="submit" disabled={submitting}
-            className="w-full btn-primary rounded-xl py-3 font-semibold hover:opacity-90 transition disabled:opacity-50"
-          >
-            {submitting ? 'Logging in…' : 'Log in'}
-          </button>
-        </form>
+      <div className="flex-1 flex items-center justify-center px-4 py-10">
+        <div className="w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-blue-200/80 bg-white grid grid-cols-1 md:grid-cols-12">
+          {/* Left Royal Blue Showcase Panel */}
+          <div className="md:col-span-5 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 border border-white/20 text-blue-50">
+                🎓 Student Portal
+              </span>
+              <h2 className="font-display text-3xl font-extrabold mt-5 leading-tight text-white">
+                Welcome Back to HUB STUDY
+              </h2>
+              <p className="text-sm text-blue-100/90 mt-3 leading-relaxed">
+                Access your semester notes, 5-year solved PYQs, live MCQ quizzes, and instant SBTE results.
+              </p>
+            </div>
 
-        <p className="text-sm text-slate-500 mt-5 text-center">
-          New here? <Link to="/register" className="text-brand-700 hover:underline">Create an account</Link>
-        </p>
-        <p className="text-xs text-slate-600 mt-4 text-center">
-          <Link to="/admin/login" className="hover:text-slate-500">Admin login</Link>
-        </p>
-      </div>
+            <div className="relative z-10 mt-8 space-y-2.5 text-xs text-blue-50">
+              <div className="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                <span>📚</span>
+                <span>CSE &amp; IT · Semester 1 to 6</span>
+              </div>
+              <div className="flex items-center gap-2.5 bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/10">
+                <span>⚡</span>
+                <span>1-Click Marksheet PDF Download</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Cream/White Form Panel */}
+          <div className="md:col-span-7 p-7 sm:p-10 bg-[#FAF7F2]/60 flex flex-col justify-center">
+            <div className="mb-6">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Sign in to your <span className="text-gradient">account</span>
+              </h1>
+              <p className="text-slate-600 text-sm mt-1">
+                Enter your board registered email and password.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Board Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={boardEmail}
+                  onChange={(e) => setBoardEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-blue-100 transition"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-blue-100 transition"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full py-3.5 rounded-xl btn-primary font-semibold text-sm shadow-md hover:opacity-95 transition disabled:opacity-50 cursor-pointer mt-2"
+              >
+                {submitting ? 'Signing in...' : 'Log in to Dashboard →'}
+              </button>
+            </form>
+
+            <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-600">
+              <span>New to HUB STUDY?</span>
+              <Link to="/register" className="text-brand-700 font-semibold hover:underline">
+                Create a free student account →
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
