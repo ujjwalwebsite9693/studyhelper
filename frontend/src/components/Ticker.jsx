@@ -15,10 +15,10 @@ export default function Ticker() {
   const text = items.map((n) => `📢 ${n.title} — ${n.message}`).join('     •     ');
 
   return (
-    <div className="bg-brand-600/20 border-y border-brand-500/20 overflow-hidden py-2">
+    <div className="bg-blue-50 border-y border-blue-200 overflow-hidden py-2">
       <div className="flex whitespace-nowrap animate-[scroll_28s_linear_infinite]">
-        <span className="text-sm text-brand-100 px-4">{text}</span>
-        <span className="text-sm text-brand-100 px-4">{text}</span>
+        <span className="text-sm font-medium text-brand-800 px-4">{text}</span>
+        <span className="text-sm font-medium text-brand-800 px-4">{text}</span>
       </div>
     </div>
   );

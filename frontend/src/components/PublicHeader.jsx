@@ -16,13 +16,13 @@ export default function PublicHeader() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-3">
+        <nav className="hidden md:flex items-center gap-2">
           <Link
             to="/documents"
-            className={`text-sm px-4 py-2 rounded-lg border transition ${
+            className={`text-sm font-medium px-3 py-1.5 rounded-lg transition ${
               isActive('/documents')
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
+                ? 'text-brand-700 bg-blue-100/80'
+                : 'text-slate-700 hover:text-brand-700 hover:bg-blue-50'
             }`}
           >
             Documents
@@ -30,10 +30,10 @@ export default function PublicHeader() {
 
           <Link
             to="/subjects"
-            className={`text-sm px-4 py-2 rounded-lg border transition ${
+            className={`text-sm font-medium px-3 py-1.5 rounded-lg transition ${
               isActive('/subjects')
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
+                ? 'text-brand-700 bg-blue-100/80'
+                : 'text-slate-700 hover:text-brand-700 hover:bg-blue-50'
             }`}
           >
             Subjects
@@ -41,10 +41,10 @@ export default function PublicHeader() {
 
           <Link
             to="/team"
-            className={`text-sm px-4 py-2 rounded-lg border transition ${
+            className={`text-sm font-medium px-3 py-1.5 rounded-lg transition ${
               isActive('/team')
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
+                ? 'text-brand-700 bg-blue-100/80'
+                : 'text-slate-700 hover:text-brand-700 hover:bg-blue-50'
             }`}
           >
             Team
@@ -52,33 +52,35 @@ export default function PublicHeader() {
 
           <Link
             to="/about"
-            className={`text-sm px-4 py-2 rounded-lg border transition ${
+            className={`text-sm font-medium px-3 py-1.5 rounded-lg transition ${
               isActive('/about')
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
+                ? 'text-brand-700 bg-blue-100/80'
+                : 'text-slate-700 hover:text-brand-700 hover:bg-blue-50'
             }`}
           >
             About
           </Link>
 
+          <div className="h-5 w-px bg-slate-200 mx-1" />
+
           {/* Download App Link */}
           <a
             href="/downloadapp.html"
-            className="text-sm px-4 py-2 rounded-lg border border-brand-500/40 text-brand-700 hover:bg-brand-500/10 transition"
+            className="text-sm font-medium px-3.5 py-1.5 rounded-lg border border-blue-200 bg-white text-brand-700 hover:bg-blue-50 transition"
           >
             Download App
           </a>
 
           <Link
             to="/login"
-            className="text-sm px-4 py-2 rounded-lg border border-slate-200 hover:bg-white transition"
+            className="text-sm font-medium px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition"
           >
             Log in
           </Link>
 
           <Link
             to="/register"
-            className="text-sm px-4 py-2 rounded-lg btn-primary font-medium hover:opacity-90 transition"
+            className="text-sm px-4 py-1.5 rounded-lg btn-primary font-semibold hover:opacity-90 transition shadow-sm"
           >
             Sign up
           </Link>
