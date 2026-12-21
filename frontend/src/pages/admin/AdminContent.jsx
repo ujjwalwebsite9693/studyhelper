@@ -373,28 +373,30 @@ export default function AdminContent() {
         </form>
       ) : null}
 
-      <div className="flex items-center justify-between mt-8 mb-3 gap-3 flex-wrap">
-        <h2 className="font-semibold text-slate-900">All resources ({items.length})</h2>
-        <div className="flex flex-wrap gap-2">
+      <div className="glass rounded-2xl p-4 mt-6 mb-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-bold text-slate-900 text-base">All Resources ({items.length})</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <input
             placeholder="Search title/subject…"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className={`${inputCls} w-44`}
+            className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-600"
           />
-          <select value={filterBranch} onChange={(e) => { setFilterBranch(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+          <select value={filterBranch} onChange={(e) => { setFilterBranch(e.target.value); setPage(1); }} className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-brand-600">
             <option value="all">All Branches</option>
             {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
-          <select value={filterSem} onChange={(e) => { setFilterSem(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+          <select value={filterSem} onChange={(e) => { setFilterSem(e.target.value); setPage(1); }} className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-brand-600">
             <option value="all">All Semesters</option>
             {SEMESTERS.map((s) => <option key={s} value={String(s)}>Sem {s}</option>)}
           </select>
-          <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
-            <option value="all">All categories</option>
+          <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+            <option value="all">All Categories</option>
             {CONTENT_TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
           </select>
-          <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+          <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setPage(1); }} className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-brand-600">
             <option value="newest">Sort: Newest</option>
             <option value="oldest">Sort: Oldest</option>
             <option value="title">Sort: Title A–Z</option>
