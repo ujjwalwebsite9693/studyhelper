@@ -120,47 +120,44 @@ const SubjectsList = () => {
                     <div className="glass p-6 text-center text-red-400">{error}</div>
                 ) : subjects.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
                             {subjects.map((subject) => (
-                                <div key={subject._id} className="glass rounded-2xl p-5 hover:border-brand-400 transition-all flex flex-col justify-between aspect-square">
+                                <div key={subject._id} className="glass rounded-2xl p-5 border-t-4 border-t-brand-600 hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4">
                                     <div>
-                                        <div className="flex flex-wrap gap-1.5 mb-3">
-                                            <span className="bg-blue-100 text-brand-700 text-[11px] px-2 py-0.5 rounded-full font-semibold">
-                                                {subject.branch}
-                                            </span>
-                                            <span className="bg-sky-100 text-sky-700 text-[11px] px-2 py-0.5 rounded-full font-semibold">
-                                                Sem {subject.semester}
-                                            </span>
+                                        <div className="flex items-center justify-between gap-2 mb-3">
+                                            <div className="flex flex-wrap gap-1.5">
+                                                <span className="bg-blue-100 text-brand-700 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">
+                                                    {subject.branch}
+                                                </span>
+                                                <span className="bg-sky-100 text-sky-700 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">
+                                                    Sem {subject.semester}
+                                                </span>
+                                            </div>
+                                            {subject.subjectCode && (
+                                                <span className="text-[11px] font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                                                    {subject.subjectCode}
+                                                </span>
+                                            )}
                                         </div>
-                                        <h3 className="text-base sm:text-lg font-sora font-bold text-slate-900 line-clamp-2 leading-snug">
+                                        <h3 className="text-base font-sora font-bold text-slate-900 leading-snug">
                                             {subject.title}
                                         </h3>
-                                        {subject.subjectCode && (
-                                            <p className="text-xs font-mono font-semibold text-slate-500 mt-1.5">
-                                                Code: {subject.subjectCode}
-                                            </p>
-                                        )}
                                     </div>
 
-                                    <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-                                        {subject.syllabusUrl ? (
-                                            <a
-                                                href={subject.syllabusUrl}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="w-full py-2 px-3 rounded-xl btn-primary text-xs font-semibold text-center hover:opacity-90 transition"
-                                            >
-                                                📄 View Syllabus (PDF)
-                                            </a>
-                                        ) : (
-                                            <Link
-                                                to={`/subjects/${subject.slug || subject._id}`}
-                                                className="w-full py-2 px-3 rounded-xl btn-primary text-xs font-semibold text-center hover:opacity-90 transition"
-                                            >
-                                                📄 View Syllabus
-                                            </Link>
-                                        )}
-                                    </div>
+                                    {subject.syllabusUrl ? (
+                                        <a
+                                            href={subject.syllabusUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="w-full py-2.5 px-3 rounded-xl btn-primary text-xs font-semibold text-center hover:opacity-90 transition shadow-sm"
+                                        >
+                                            📄 View Syllabus PDF ↗
+                                        </a>
+                                    ) : (
+                                        <span className="w-full py-2.5 px-3 rounded-xl bg-slate-100 text-slate-500 text-xs font-medium text-center border border-slate-200">
+                                            Syllabus PDF Coming Soon
+                                        </span>
+                                    )}
                                 </div>
                             ))}
                         </div>
