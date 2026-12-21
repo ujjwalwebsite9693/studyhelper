@@ -300,7 +300,7 @@ export default function AdminContent() {
                 </select>
               </label>
             </>
-          ) : showForm ? (
+          ) : (
             <>
               <CheckboxGroup
                 label="Branches (select one or more)"
@@ -328,7 +328,7 @@ export default function AdminContent() {
               <span className="text-xs text-slate-600 mb-1 block">YouTube URL</span>
               <input required value={form.ytUrl} onChange={(e) => update('ytUrl', e.target.value)} className={inputCls} />
             </label>
-          ) : showForm ? (
+          ) : (
             <label className="block">
               <span className="text-xs text-slate-600 mb-1 block">
                 PDF file (max {MAX_PDF_LABEL}) {editingId && '— leave empty to keep current file'} —{' '}
