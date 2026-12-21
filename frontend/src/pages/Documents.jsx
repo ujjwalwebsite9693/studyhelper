@@ -94,6 +94,22 @@ export default function Documents() {
             );
           })}
         </div>
+
+        {/* Bottom AdSense-friendly Document Guide Box */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="glass rounded-2xl p-6 border-t-4 border-t-brand-600">
+            <h2 className="text-lg font-bold text-slate-900 mb-2">📄 Official College Forms Guide</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Students at Government Polytechnic Gaya and other SBTE Bihar polytechnic colleges frequently need Bonafide certificates, No-Dues forms, and Fee Structure PDFs for Bihar Post-Matric Scholarship (PMS), DRCC Student Credit Card, and hostel applications.
+            </p>
+          </div>
+          <div className="glass rounded-2xl p-6 border-t-4 border-t-sky-600">
+            <h2 className="text-lg font-bold text-slate-900 mb-2">✅ How to Submit</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Download the required PDF form above, take a clean A4 printout, fill in your 10-digit Board Registration Number and semester details carefully, and get it verified by your respective Head of Department (HOD) or college office.
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
