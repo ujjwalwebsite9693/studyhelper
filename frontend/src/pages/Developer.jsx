@@ -98,7 +98,7 @@ export default function Developer() {
                   className="w-full h-full object-cover rounded-[22px] bg-[#F3EFE6]"
                 />
               </div>
-              <span className="absolute -bottom-2 -right-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold rounded-full backdrop-blur">
+              <span className="absolute -bottom-2 -right-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 text-xs font-semibold rounded-full backdrop-blur">
                 Active Developer
               </span>
             </div>
@@ -110,7 +110,7 @@ export default function Developer() {
               <h1 className="text-3xl sm:text-5xl font-extrabold font-sora text-gradient mb-2">
                 Ujjwal Mehta
               </h1>
-              <p className="text-lg text-accent-400 font-medium mb-3">
+              <p className="text-lg text-sky-700 font-medium mb-3">
                 Developer • Creator • Founder of HUB STUDY
               </p>
               <p className="text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
@@ -165,7 +165,7 @@ export default function Developer() {
             {academicHighlights.map((item, idx) => (
               <div key={idx} className="glass p-5 rounded-2xl border border-slate-200 text-center flex flex-col justify-center">
                 <span className="text-xs text-slate-500 mb-1 font-medium">{item.label}</span>
-                <span className="text-base sm:text-lg font-bold text-accent-400">{item.value}</span>
+                <span className="text-base sm:text-lg font-bold text-sky-700">{item.value}</span>
               </div>
             ))}
           </div>
@@ -181,11 +181,11 @@ export default function Developer() {
               <div key={idx} className="glass p-6 rounded-2xl border border-slate-200 hover:border-brand-500/40 transition flex flex-col justify-between">
                 <div>
                   <div className="text-3xl mb-3">{cert.icon}</div>
-                  <span className="text-xs text-brand-300 font-semibold uppercase tracking-wider block mb-1">{cert.issuer}</span>
+                  <span className="text-xs text-brand-700 font-semibold uppercase tracking-wider block mb-1">{cert.issuer}</span>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">{cert.title}</h3>
                   <p className="text-slate-600 text-sm leading-relaxed">{cert.desc}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center gap-1.5 text-xs text-emerald-700 font-medium">
                   <span>✓</span> Certified & Completed
                 </div>
               </div>
@@ -203,15 +203,15 @@ export default function Developer() {
               <div key={idx} className="glass p-6 rounded-2xl border border-slate-200 hover:border-brand-500/40 transition flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold">
+                    <span className="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-700 text-xs font-semibold">
                       {proj.badge}
                     </span>
-                    <a href={proj.url} target="_blank" rel="noopener noreferrer" className="text-accent-400 text-xs font-medium hover:underline flex items-center gap-0.5">
+                    <a href={proj.url} target="_blank" rel="noopener noreferrer" className="text-sky-700 text-xs font-medium hover:underline flex items-center gap-0.5">
                       Visit ↗
                     </a>
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mb-1">{proj.title}</h3>
-                  <span className="text-xs text-accent-400 font-medium block mb-3">{proj.role}</span>
+                  <span className="text-xs text-sky-700 font-medium block mb-3">{proj.role}</span>
                   <p className="text-slate-600 text-sm leading-relaxed mb-4">{proj.desc}</p>
                 </div>
 
@@ -237,7 +237,7 @@ export default function Developer() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {skills.map((s, idx) => (
               <div key={idx} className="glass p-6 rounded-2xl border border-slate-200 hover:border-brand-500/40 transition flex flex-col">
-                <h3 className="font-semibold text-accent-400 text-base mb-4 pb-2 border-b border-slate-200">
+                <h3 className="font-semibold text-sky-700 text-base mb-4 pb-2 border-b border-slate-200">
                   {s.category}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -315,7 +315,7 @@ export default function Developer() {
               href="https://t.me/ujjwal_mehta_1"
               target="_blank"
               rel="noopener noreferrer"
-              className="glass px-6 py-3 rounded-xl font-medium text-sm hover:border-cyan-500/40 transition text-cyan-300 inline-flex items-center gap-2"
+              className="glass px-6 py-3 rounded-xl font-medium text-sm hover:border-cyan-500/40 transition text-sky-700 inline-flex items-center gap-2"
             >
               <span>✈️</span> Telegram (@ujjwal_mehta_1)
             </a>

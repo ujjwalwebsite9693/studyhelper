@@ -220,7 +220,7 @@ export default function AdminContent() {
           <label className="block sm:col-span-2">
             <span className="text-xs text-slate-600 mb-1 block">
               PDF files (up to 20, max {MAX_PDF_LABEL} each) —{' '}
-              <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:underline">
+              <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
                 compress a file first
               </a>
             </span>
@@ -309,7 +309,7 @@ export default function AdminContent() {
             <label className="block">
               <span className="text-xs text-slate-600 mb-1 block">
                 PDF file (max {MAX_PDF_LABEL}) {editingId && '— leave empty to keep current file'} —{' '}
-                <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:underline">
+                <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
                   compress it first
                 </a>
               </span>

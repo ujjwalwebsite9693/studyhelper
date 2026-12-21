@@ -29,7 +29,7 @@ export default function AdminLogin() {
   return (
     <div className="flex-1 flex flex-col">
       <AuthHeader />
-      <div className="flex-1 flex items-center justify-center px-4 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-ink-950 to-ink-950">
+      <div className="flex-1 flex items-center justify-center px-4 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
       <div className="w-full max-w-sm glass rounded-2xl p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold">Admin Login</h1>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">

@@ -49,7 +49,7 @@ const BlogPost = () => {
             
             <article className="max-w-4xl mx-auto px-4 sm:px-6 mt-12">
                 <header className="mb-10 text-center">
-                    <span className="inline-block bg-brand-500/20 text-brand-300 px-3 py-1 rounded-full text-sm font-medium mb-6">
+                    <span className="inline-block bg-brand-500/20 text-brand-700 px-3 py-1 rounded-full text-sm font-medium mb-6">
                         {post.category}
                     </span>
                     <h1 className="text-3xl md:text-5xl font-bold font-sora mb-6 leading-tight">
@@ -89,7 +89,7 @@ const BlogPost = () => {
                 <div className="mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div className="flex gap-2">
                         <span className="text-gray-400">Share this post:</span>
-                        <button onClick={() => {navigator.clipboard.writeText(window.location.href); alert('Link copied!');}} className="text-brand-400 hover:text-brand-300 transition-colors">
+                        <button onClick={() => {navigator.clipboard.writeText(window.location.href); alert('Link copied!');}} className="text-brand-400 hover:text-brand-700 transition-colors">
                             Copy Link
                         </button>
                     </div>

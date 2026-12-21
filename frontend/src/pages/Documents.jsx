@@ -39,11 +39,11 @@ export default function Documents() {
   );
 
   return (
-    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-ink-950 to-ink-950">
+    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
       <PublicHeader />
 
       <section className="max-w-6xl mx-auto px-4 pt-10 pb-6">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-200 mb-5">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-700 mb-5">
           📁 Resource Hub
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold">Documents &amp; Study Notes</h1>

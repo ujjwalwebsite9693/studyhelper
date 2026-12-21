@@ -43,8 +43,8 @@ const SubjectGuide = () => {
             <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-16 px-4">
                 <div className="max-w-6xl mx-auto text-center">
                     <div className="flex justify-center gap-3 mb-6">
-                        <span className="bg-brand-500/20 text-brand-300 text-sm px-3 py-1 rounded-full">{subject.branch}</span>
-                        <span className="bg-accent-500/20 text-accent-400 text-sm px-3 py-1 rounded-full">Semester {subject.semester}</span>
+                        <span className="bg-brand-500/20 text-brand-700 text-sm px-3 py-1 rounded-full">{subject.branch}</span>
+                        <span className="bg-accent-500/20 text-sky-700 text-sm px-3 py-1 rounded-full">Semester {subject.semester}</span>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold font-sora mb-6 text-gradient">{subject.title}</h1>
                     <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto">
@@ -59,12 +59,12 @@ const SubjectGuide = () => {
                     <div className="sticky top-24 glass p-6 rounded-xl">
                         <h3 className="font-sora font-bold text-lg mb-4 border-b border-slate-200 pb-2">Contents</h3>
                         <nav className="flex flex-col gap-3 text-sm text-gray-400">
-                            <a href="#introduction" className="hover:text-brand-300 transition-colors">1. Introduction</a>
-                            <a href="#chapters" className="hover:text-brand-300 transition-colors">2. Chapter-wise Notes</a>
-                            <a href="#concepts" className="hover:text-brand-300 transition-colors">3. Key Concepts</a>
-                            <a href="#important-questions" className="hover:text-brand-300 transition-colors">4. Important Questions</a>
-                            <a href="#mcqs" className="hover:text-brand-300 transition-colors">5. Practice MCQs</a>
-                            <a href="#faqs" className="hover:text-brand-300 transition-colors">6. FAQs</a>
+                            <a href="#introduction" className="hover:text-brand-700 transition-colors">1. Introduction</a>
+                            <a href="#chapters" className="hover:text-brand-700 transition-colors">2. Chapter-wise Notes</a>
+                            <a href="#concepts" className="hover:text-brand-700 transition-colors">3. Key Concepts</a>
+                            <a href="#important-questions" className="hover:text-brand-700 transition-colors">4. Important Questions</a>
+                            <a href="#mcqs" className="hover:text-brand-700 transition-colors">5. Practice MCQs</a>
+                            <a href="#faqs" className="hover:text-brand-700 transition-colors">6. FAQs</a>
                         </nav>
                     </div>
                 </aside>
@@ -134,7 +134,7 @@ const SubjectGuide = () => {
                                 <ul className="space-y-4">
                                     {subject.importantQuestions.map((q, idx) => (
                                         <li key={idx} className="flex gap-4">
-                                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent-400 font-bold">{idx + 1}</span>
+                                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-sky-700 font-bold">{idx + 1}</span>
                                             <p className="text-gray-300 mt-1">{q}</p>
                                         </li>
                                     ))}
@@ -163,9 +163,9 @@ const SubjectGuide = () => {
                                                 if (!showResult) {
                                                     btnClass += "border-slate-200 hover:border-brand-500 bg-[#F3EFE6] text-gray-200";
                                                 } else if (isCorrect) {
-                                                    btnClass += "border-emerald-500 bg-emerald-500/20 text-emerald-300 font-medium shadow-sm shadow-emerald-500/20";
+                                                    btnClass += "border-emerald-500 bg-emerald-500/20 text-emerald-700 font-medium shadow-sm shadow-emerald-500/20";
                                                 } else if (isSelected && !isCorrect) {
-                                                    btnClass += "border-rose-500 bg-rose-500/20 text-rose-300 shadow-sm shadow-rose-500/20";
+                                                    btnClass += "border-rose-500 bg-rose-500/20 text-rose-700 shadow-sm shadow-rose-500/20";
                                                 } else {
                                                     btnClass += "border-slate-200/70 bg-[#F3EFE6]/40 text-gray-500 opacity-60";
                                                 }
@@ -178,14 +178,14 @@ const SubjectGuide = () => {
                                                         className={btnClass}
                                                     >
                                                         <span>{opt}</span>
-                                                        {showResult && isCorrect && <span className="text-emerald-400 font-bold text-lg">✓ Correct</span>}
-                                                        {showResult && isSelected && !isCorrect && <span className="text-rose-400 font-bold text-lg">✗ Incorrect</span>}
+                                                        {showResult && isCorrect && <span className="text-emerald-700 font-bold text-lg">✓ Correct</span>}
+                                                        {showResult && isSelected && !isCorrect && <span className="text-rose-700 font-bold text-lg">✗ Incorrect</span>}
                                                     </button>
                                                 );
                                             })}
                                         </div>
                                         {selectedAnswers[mIdx] !== undefined && mcq.explanation && (
-                                            <div className="mt-4 p-4 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-200 text-sm">
+                                            <div className="mt-4 p-4 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-700 text-sm">
                                                 <strong>Explanation: </strong>{mcq.explanation}
                                             </div>
                                         )}

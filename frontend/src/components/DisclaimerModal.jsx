@@ -31,7 +31,7 @@ export default function DisclaimerModal() {
           <div className="glass p-4 rounded-2xl border-l-4 border-l-brand-400 text-sm text-slate-700 leading-relaxed">
             <p>
               <strong className="text-slate-900">HUB STUDY</strong> is an open-access educational study portal developed by{' '}
-              <strong className="text-accent-400">{DISCLAIMER.developerName}</strong>, a {DISCLAIMER.course} at {DISCLAIMER.collegeName}.
+              <strong className="text-sky-700">{DISCLAIMER.developerName}</strong>, a {DISCLAIMER.course} at {DISCLAIMER.collegeName}.
             </p>
             <p className="mt-2 text-xs text-slate-600">
               This platform is an independent student initiative created to provide organized notes, PYQs, syllabus, and results for SBTE Bihar diploma students. It is <strong className="text-slate-700">not an official government portal</strong> or directly affiliated with any government body.
@@ -48,15 +48,15 @@ export default function DisclaimerModal() {
               className="glass p-4 rounded-2xl hover:border-brand-500/40 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center text-xl">
+                <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-700 flex items-center justify-center text-xl">
                   🏛️
                 </div>
                 <div>
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Official College</span>
-                  <span className="text-sm font-bold text-slate-900 group-hover:text-brand-300 transition-colors">gpgaya.org</span>
+                  <span className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition-colors">gpgaya.org</span>
                 </div>
               </div>
-              <span className="text-slate-400 group-hover:text-brand-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm font-bold">↗</span>
+              <span className="text-slate-400 group-hover:text-brand-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm font-bold">↗</span>
             </a>
 
             {/* Developer Profile Link */}
@@ -70,11 +70,11 @@ export default function DisclaimerModal() {
                   👨‍💻
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold text-accent-400 uppercase tracking-wider block">Lead Developer</span>
+                  <span className="text-[11px] font-semibold text-sky-700 uppercase tracking-wider block">Lead Developer</span>
                   <span className="text-sm font-bold text-slate-900 group-hover:text-accent-300 transition-colors">{DISCLAIMER.developerName}</span>
                 </div>
               </div>
-              <span className="text-accent-400 text-xs font-semibold">View Profile &rarr;</span>
+              <span className="text-sky-700 text-xs font-semibold">View Profile &rarr;</span>
             </Link>
           </div>
 
@@ -88,7 +88,7 @@ export default function DisclaimerModal() {
             </button>
             <div className="text-center sm:text-right">
               <span className="text-xs text-slate-400 block">Developer Support:</span>
-              <a href={`mailto:${DISCLAIMER.contactEmail}`} className="text-xs font-medium text-brand-300 hover:underline">
+              <a href={`mailto:${DISCLAIMER.contactEmail}`} className="text-xs font-medium text-brand-700 hover:underline">
                 {DISCLAIMER.contactEmail}
               </a>
             </div>

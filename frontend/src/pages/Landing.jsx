@@ -24,7 +24,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-ink-950 to-ink-950">
+    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
       <DisclaimerModal />
 
       <PublicHeader />
@@ -33,7 +33,7 @@ export default function Landing() {
 
       {/* Hero Section */}
       <section className="max-w-4xl mx-auto text-center px-4 pt-14 pb-10">
-        <span className="inline-block text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-200 mb-5">
+        <span className="inline-block text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-700 mb-5">
           For CSE & IT · Semester 1 to 6
         </span>
         <h1 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">
@@ -54,49 +54,33 @@ export default function Landing() {
         <QuickDownloads />
       </section>
 
-      {/* Academic Highlights & Stats Banner */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="glass p-6 rounded-2xl text-center border-t-2 border-t-brand-500">
-            <div className="text-3xl font-extrabold text-gradient mb-1">50+</div>
-            <div className="text-xs text-slate-600 font-medium uppercase tracking-wider">Curated PDFs & PYQs</div>
-          </div>
-          <div className="glass p-6 rounded-2xl text-center border-t-2 border-t-accent-400">
-            <div className="text-3xl font-extrabold text-gradient mb-1">10+</div>
-            <div className="text-xs text-slate-600 font-medium uppercase tracking-wider">Interactive Study Guides</div>
-          </div>
-          <div className="glass p-6 rounded-2xl text-center border-t-2 border-t-emerald-400">
-            <div className="text-3xl font-extrabold text-gradient mb-1">100%</div>
-            <div className="text-xs text-slate-600 font-medium uppercase tracking-wider">Free Educational Access</div>
-          </div>
-          <div className="glass p-6 rounded-2xl text-center border-t-2 border-t-purple-400">
-            <div className="text-3xl font-extrabold text-gradient mb-1">6 Sem</div>
-            <div className="text-xs text-slate-600 font-medium uppercase tracking-wider">CSE & IT Covered</div>
-          </div>
+      {/* Core Student Tools (Clean & Easy to Use) */}
+      <section className="max-w-6xl mx-auto px-4 pb-14">
+        <div className="text-center mb-8">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900">Everything You Need to Score 8.5+ CGPA</h2>
+          <p className="text-slate-600 text-sm mt-2 max-w-xl mx-auto">Simple, fast, and 100% free study tools built for CSE & IT Diploma students (Semesters 1 to 6).</p>
         </div>
-      </section>
-
-      {/* Content Categories */}
-      <section className="max-w-6xl mx-auto px-4 pb-12">
-        <h2 className="text-center font-display font-semibold text-2xl mb-2">Everything you need, sorted automatically</h2>
-        <p className="text-center text-slate-500 text-sm mb-8 max-w-xl mx-auto">Access 13 specialized academic categories designed to support your daily learning and exam prep.</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {CONTENT_TYPES.map((t) => (
-            <div key={t.key} className="glass rounded-xl p-4 text-center hover:border-brand-500/40 transition">
-              <div className="text-2xl">{t.icon}</div>
-              <div className="text-sm mt-2 text-slate-600 font-medium">{t.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Branches & Semesters */}
-      <section className="max-w-4xl mx-auto px-4 pb-16 text-center">
-        <div className="flex items-center justify-center gap-2 flex-wrap text-xs text-slate-500">
-          <span className="font-semibold text-slate-600">Supported Branches:</span>
-          {BRANCHES.map((b) => <span key={b} className="px-2.5 py-1 rounded-full bg-white border border-slate-200">{b} Engineering</span>)}
-          <span className="ml-3 font-semibold text-slate-600">Semesters:</span>
-          {SEMESTERS.map((s) => <span key={s} className="px-2.5 py-1 rounded-full bg-white border border-slate-200">Sem {s}</span>)}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Link to="/documents" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
+            <div className="text-3xl mb-3">📚</div>
+            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Notes & Solved PYQs</h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Semester-wise handwritten notes, 5-year solved SBTE papers, syllabus & class routines.</p>
+          </Link>
+          <Link to="/subjects" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
+            <div className="text-3xl mb-3">🎯</div>
+            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Interactive Subject Guides</h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">10+ core subjects with chapter summaries, code examples, and VVI exam questions.</p>
+          </Link>
+          <Link to="/subjects/c-programming" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
+            <div className="text-3xl mb-3">✅</div>
+            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Live 20-Mark MCQ Quiz</h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Practice SBTE objective questions with instant green/red feedback and explanations.</p>
+          </Link>
+          <Link to="/result" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
+            <div className="text-3xl mb-3">🎓</div>
+            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Instant SBTE Result</h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Check semester marksheet without server crashes and download PDF in 1 click.</p>
+          </Link>
         </div>
       </section>
 
@@ -106,17 +90,17 @@ export default function Landing() {
         <p className="text-center text-slate-500 mb-10 max-w-2xl mx-auto">Get started in three simple steps and access all the study material you need for your diploma semester exams.</p>
         <div className="grid md:grid-cols-3 gap-6">
           <div className="glass rounded-xl p-6 text-center">
-            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
+            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-700 flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
             <h3 className="font-semibold text-lg mb-2">Create Account</h3>
             <p className="text-slate-600 text-sm">Sign up for free in seconds. Enter your board registration number and basic details.</p>
           </div>
           <div className="glass rounded-xl p-6 text-center">
-            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
+            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-700 flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
             <h3 className="font-semibold text-lg mb-2">Select Branch & Semester</h3>
             <p className="text-slate-600 text-sm">Choose your branch (CSE/IT) and current semester to automatically filter your feed.</p>
           </div>
           <div className="glass rounded-xl p-6 text-center">
-            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
+            <div className="w-12 h-12 rounded-full bg-brand-500/20 text-brand-700 flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
             <h3 className="font-semibold text-lg mb-2">Download & Study</h3>
             <p className="text-slate-600 text-sm">Access verified handwritten notes, solved PYQs, class routines, and interactive quizzes.</p>
           </div>
@@ -131,7 +115,7 @@ export default function Landing() {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           <div className="glass p-6 rounded-2xl border-l-4 border-l-brand-500">
-            <span className="text-xs uppercase tracking-wider text-brand-300 font-bold">Year 1 · Sem 1 & 2</span>
+            <span className="text-xs uppercase tracking-wider text-brand-700 font-bold">Year 1 · Sem 1 & 2</span>
             <h3 className="text-lg font-bold font-sora mt-2 mb-3">Engineering Foundations</h3>
             <p className="text-slate-600 text-sm leading-relaxed mb-4">
               Building foundational quantitative, algorithmic, and hardware skills through Engineering Mathematics, C Programming, Digital Electronics, and Communication Skills.
@@ -158,7 +142,7 @@ export default function Landing() {
           </div>
 
           <div className="glass p-6 rounded-2xl border-l-4 border-l-emerald-400">
-            <span className="text-xs uppercase tracking-wider text-emerald-300 font-bold">Year 3 · Sem 5 & 6</span>
+            <span className="text-xs uppercase tracking-wider text-emerald-700 font-bold">Year 3 · Sem 5 & 6</span>
             <h3 className="text-lg font-bold font-sora mt-2 mb-3">Advanced Engineering & Capstone</h3>
             <p className="text-slate-600 text-sm leading-relaxed mb-4">
               Industry-aligned practical technologies covering Full-Stack Web Development, Computer Networks, Software Engineering methodologies, and Major Capstone Projects.
@@ -180,7 +164,7 @@ export default function Landing() {
             <h2 className="font-display font-semibold text-2xl">Popular Chapter-Wise Study Guides</h2>
             <p className="text-slate-500 text-sm mt-1">Read in-depth concepts, exam tips, and take interactive practice MCQs.</p>
           </div>
-          <Link to="/subjects" className="text-accent-400 text-sm font-medium hover:underline flex items-center gap-1">
+          <Link to="/subjects" className="text-sky-700 text-sm font-medium hover:underline flex items-center gap-1">
             Browse all 10+ Guides &rarr;
           </Link>
         </div>
@@ -197,8 +181,8 @@ export default function Landing() {
             <Link key={subj.id} to={`/subjects/${subj.id}`} className="glass p-4 rounded-xl hover:border-brand-500/50 transition-all flex flex-col justify-between group">
               <div>
                 <span className="text-3xl mb-2 block">{subj.icon}</span>
-                <span className="text-xs text-accent-400 font-semibold">{subj.sem}</span>
-                <h4 className="font-semibold text-sm mt-1 text-slate-900 group-hover:text-brand-300 transition-colors">{subj.name}</h4>
+                <span className="text-xs text-sky-700 font-semibold">{subj.sem}</span>
+                <h4 className="font-semibold text-sm mt-1 text-slate-900 group-hover:text-brand-700 transition-colors">{subj.name}</h4>
               </div>
               <span className="text-xs text-slate-400 mt-3 font-medium">Read Guide →</span>
             </Link>
@@ -212,7 +196,7 @@ export default function Landing() {
           <div className="max-w-xl mx-auto text-center">
             <span className="text-2xl mb-2 inline-block">🧮</span>
             <h2 className="font-display font-semibold text-2xl mb-2">SBTE SGPA to Percentage Calculator</h2>
-            <p className="text-slate-600 text-sm mb-6">Calculate your official semester aggregate percentage based on SBTE Bihar standard formula <code className="text-accent-400 font-mono bg-white px-2 py-0.5 rounded">Percentage = (SGPA - 0.75) × 10</code>.</p>
+            <p className="text-slate-600 text-sm mb-6">Calculate your official semester aggregate percentage based on SBTE Bihar standard formula <code className="text-sky-700 font-mono bg-white px-2 py-0.5 rounded">Percentage = (SGPA - 0.75) × 10</code>.</p>
             
             <form onSubmit={calculatePercentage} className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
               <input
@@ -233,7 +217,7 @@ export default function Landing() {
             {percentageResult !== null && (
               <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-white animate-fadeIn">
                 <span className="text-sm text-slate-600">Equivalent Percentage:</span>
-                <div className="text-3xl font-extrabold text-accent-400 mt-1">{percentageResult}%</div>
+                <div className="text-3xl font-extrabold text-sky-700 mt-1">{percentageResult}%</div>
               </div>
             )}
           </div>
@@ -272,15 +256,15 @@ export default function Landing() {
             </h3>
             <ul className="space-y-3 text-sm text-slate-600 leading-relaxed">
               <li className="flex items-start gap-2">
-                <span className="text-accent-400 font-bold">1.</span>
+                <span className="text-sky-700 font-bold">1.</span>
                 <span><strong>Solve Last 5 Years PYQs:</strong> 70%+ of questions repeat standard themes. Solving past papers builds speed and accuracy.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-accent-400 font-bold">2.</span>
+                <span className="text-sky-700 font-bold">2.</span>
                 <span><strong>Include Block Diagrams:</strong> For architecture, OSI models, and hardware questions, neat labelled diagrams fetch full marks.</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-accent-400 font-bold">3.</span>
+                <span className="text-sky-700 font-bold">3.</span>
                 <span><strong>Write Working Code:</strong> In C, Java, and Web Tech papers, always write complete code snippets with comments.</span>
               </li>
             </ul>

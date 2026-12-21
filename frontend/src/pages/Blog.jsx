@@ -129,7 +129,7 @@ const Blog = () => {
                                                 <span className="text-4xl opacity-50">✍️</span>
                                             </div>
                                         )}
-                                        <div className="absolute top-4 left-4 bg-[#FAF7F2]/90 backdrop-blur px-3 py-1 rounded-full text-xs text-brand-300 border border-slate-200">
+                                        <div className="absolute top-4 left-4 bg-[#FAF7F2]/90 backdrop-blur px-3 py-1 rounded-full text-xs text-brand-700 border border-slate-200">
                                             {post.category}
                                         </div>
                                     </div>
@@ -150,7 +150,7 @@ const Blog = () => {
                                         <p className="text-gray-400 text-sm mb-6 flex-1 line-clamp-3">
                                             {post.excerpt}
                                         </p>
-                                        <Link to={`/blog/${post.slug || post._id}`} className="text-accent-400 text-sm font-medium hover:text-accent-300 inline-flex items-center gap-1">
+                                        <Link to={`/blog/${post.slug || post._id}`} className="text-sky-700 text-sm font-medium hover:text-accent-300 inline-flex items-center gap-1">
                                             Read More <span aria-hidden="true">&rarr;</span>
                                         </Link>
                                     </div>

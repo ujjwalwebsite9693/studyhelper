@@ -29,7 +29,7 @@ export default function AdminLayout() {
           </div>
           {username && (
             <p className="px-2 mb-5 text-xs text-slate-400 truncate">
-              {username} · <span className={isSuperAdmin ? 'text-amber-400' : ''}>{role === 'superadmin' ? 'Super Admin' : 'Admin'}</span>
+              {username} · <span className={isSuperAdmin ? 'text-amber-700' : ''}>{role === 'superadmin' ? 'Super Admin' : 'Admin'}</span>
             </p>
           )}
           <nav className="flex md:flex-col gap-1">
@@ -49,7 +49,7 @@ export default function AdminLayout() {
               <NavLink
                 to="/admin/manage-admins"
                 className={({ isActive }) =>
-                  `px-3 py-2 rounded-lg text-sm transition ${isActive ? 'bg-amber-500/20 text-amber-200' : 'text-amber-400/80 hover:bg-amber-500/10'}`
+                  `px-3 py-2 rounded-lg text-sm transition ${isActive ? 'bg-amber-500/20 text-amber-200' : 'text-amber-700/80 hover:bg-amber-500/10'}`
                 }
               >
                 👑 Manage Admins

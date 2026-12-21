@@ -76,7 +76,7 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
             <div className="flex items-center gap-2">
               <p className={`font-medium truncate ${completed ? 'line-through' : ''}`}>{item.title}</p>
               {isNew(item.uploadedAt) && (
-                <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-400">NEW</span>
+                <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-accent-500/20 text-sky-700">NEW</span>
               )}
             </div>
             {item.subject && <p className="text-xs text-slate-500 mt-0.5">{item.subject}</p>}

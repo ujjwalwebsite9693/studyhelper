@@ -20,7 +20,7 @@ export default function AdminLogs() {
           {logs.map((log) => (
             <div key={log._id} className="px-4 py-3 flex items-center justify-between gap-3 text-sm">
               <div className="min-w-0">
-                <span className="font-mono text-xs text-brand-300">{log.action}</span>
+                <span className="font-mono text-xs text-brand-700">{log.action}</span>
                 <span className="text-slate-600 ml-2 truncate">{log.details}</span>
               </div>
               <span className="text-xs text-slate-400 shrink-0">{new Date(log.createdAt).toLocaleString()}</span>

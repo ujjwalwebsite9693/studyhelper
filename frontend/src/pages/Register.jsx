@@ -73,7 +73,7 @@ export default function Register() {
   return (
     <div className="flex-1 flex flex-col">
       <PublicHeader />
-      <div className="flex-1 flex items-center justify-center px-4 py-10 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-ink-950 to-ink-950">
+      <div className="flex-1 flex items-center justify-center px-4 py-10 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
       <div className="w-full max-w-xl glass rounded-2xl p-6 sm:p-8">
         <h1 className="font-display text-2xl font-bold">
           Create your <span className="text-gradient">student account</span>
@@ -121,7 +121,7 @@ export default function Register() {
         </form>
 
         <p className="text-sm text-slate-500 mt-5 text-center">
-          Already have an account? <Link to="/login" className="text-brand-300 hover:underline">Log in</Link>
+          Already have an account? <Link to="/login" className="text-brand-700 hover:underline">Log in</Link>
         </p>
       </div>
       </div>

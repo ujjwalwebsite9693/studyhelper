@@ -15,7 +15,7 @@ export default function NoticeBanner() {
     <div>
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-display font-semibold text-lg">Notices</h2>
-        <Link to="/notices" className="text-xs text-brand-300 hover:underline">View all →</Link>
+        <Link to="/notices" className="text-xs text-brand-700 hover:underline">View all →</Link>
       </div>
       <div className="space-y-3">
         {notices.slice(0, 3).map((n) => (

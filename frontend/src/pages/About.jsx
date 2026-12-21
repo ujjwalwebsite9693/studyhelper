@@ -63,9 +63,9 @@ const About = () => {
                         HUB STUDY is an independent, student-led initiative created by <strong>Ujjwal Kant</strong>, a passionate Computer Science Engineering student (Batch 2025-2028) at Government Polytechnic Gaya. Driven by the vision to solve the resource scarcity problem for his peers, Ujjwal developed this entire platform from scratch using the MERN stack.
                     </p>
                     <div className="flex justify-center gap-4">
-                        <a href="https://github.com/ujjwalcse" target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-300">GitHub Profile</a>
+                        <a href="https://github.com/ujjwalcse" target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-700">GitHub Profile</a>
                         <span className="text-gray-600">|</span>
-                        <a href="mailto:ujjwalcse07@gmail.com" className="text-brand-400 hover:text-brand-300">Email Developer</a>
+                        <a href="mailto:ujjwalcse07@gmail.com" className="text-brand-400 hover:text-brand-700">Email Developer</a>
                     </div>
                 </section>
 

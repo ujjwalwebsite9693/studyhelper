@@ -100,7 +100,7 @@ export default function QuickDownloads() {
           </button>
         </div>
         {resultStatus === 'not-available' && (
-          <p className="text-xs text-amber-300 mt-2">Result not issued yet for this roll number.</p>
+          <p className="text-xs text-amber-700 mt-2">Result not issued yet for this roll number.</p>
         )}
       </div>
     </div>

@@ -109,7 +109,7 @@ export default function Dashboard() {
           <StatCard label="Your semester" value={student?.semester} />
           <Link to="/result" className="glass rounded-xl p-4 flex flex-col justify-between hover:border-brand-500/40 transition">
             <span className="text-xs text-slate-500">Result</span>
-            <span className="font-semibold text-brand-300 mt-2">Download →</span>
+            <span className="font-semibold text-brand-700 mt-2">Download →</span>
           </Link>
           <button
             onClick={handleRoutineDownload}
@@ -117,7 +117,7 @@ export default function Dashboard() {
             className="glass rounded-xl p-4 flex flex-col justify-between hover:border-brand-500/40 transition text-left disabled:opacity-50"
           >
             <span className="text-xs text-slate-500">Class Routine</span>
-            <span className="font-semibold text-brand-300 mt-2">{routine ? 'Download →' : 'Not uploaded yet'}</span>
+            <span className="font-semibold text-brand-700 mt-2">{routine ? 'Download →' : 'Not uploaded yet'}</span>
           </button>
         </div>
 

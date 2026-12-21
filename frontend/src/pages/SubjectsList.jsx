@@ -124,14 +124,14 @@ const SubjectsList = () => {
                             {subjects.map((subject) => (
                                 <div key={subject._id} className="glass rounded-xl p-6 hover:border-brand-500/50 transition-colors flex flex-col">
                                     <div className="flex gap-2 mb-4">
-                                        <span className="bg-brand-500/20 text-brand-300 text-xs px-2 py-1 rounded-full font-medium">
+                                        <span className="bg-brand-500/20 text-brand-700 text-xs px-2 py-1 rounded-full font-medium">
                                             {subject.branch}
                                         </span>
-                                        <span className="bg-accent-500/20 text-accent-400 text-xs px-2 py-1 rounded-full font-medium">
+                                        <span className="bg-accent-500/20 text-sky-700 text-xs px-2 py-1 rounded-full font-medium">
                                             Sem {subject.semester}
                                         </span>
                                     </div>
-                                    <h3 className="text-xl font-sora font-bold mb-2 text-slate-900 group-hover:text-brand-300 transition-colors">
+                                    <h3 className="text-xl font-sora font-bold mb-2 text-slate-900 group-hover:text-brand-700 transition-colors">
                                         {subject.title}
                                     </h3>
                                     <p className="text-gray-400 text-sm mb-6 flex-1">
@@ -139,7 +139,7 @@ const SubjectsList = () => {
                                     </p>
                                     <Link
                                         to={`/subjects/${subject.slug || subject._id}`}
-                                        className="text-accent-400 font-medium hover:text-accent-300 flex items-center gap-1"
+                                        className="text-sky-700 font-medium hover:text-accent-300 flex items-center gap-1"
                                     >
                                         Read Full Guide &rarr;
                                     </Link>

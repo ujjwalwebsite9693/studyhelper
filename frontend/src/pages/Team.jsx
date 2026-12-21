@@ -7,9 +7,9 @@ import Loader from '../components/Loader';
 // needing the admin to pick a color when adding a member.
 const BADGE_COLORS = [
   'bg-violet-500/15 border-violet-500/30 text-violet-300',
-  'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
-  'bg-amber-500/15 border-amber-500/30 text-amber-300',
-  'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
+  'bg-emerald-500/15 border-emerald-500/30 text-emerald-700',
+  'bg-amber-500/15 border-amber-500/30 text-amber-700',
+  'bg-cyan-500/15 border-cyan-500/30 text-sky-700',
 ];
 
 function InfoRow({ icon, label, value }) {
@@ -31,11 +31,11 @@ export default function Team() {
   }, []);
 
   return (
-    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-ink-950 to-ink-950">
+    <div className="flex-1 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-100/70 via-ink-950 to-ink-950">
       <PublicHeader />
 
       <section className="max-w-4xl mx-auto text-center px-4 pt-12 pb-10">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-200 mb-5">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-700 mb-5">
           🔗 Development &amp; Core Team
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold">Meet the Minds Behind HUB STUDY</h1>
@@ -77,7 +77,7 @@ export default function Team() {
 
               {m.responsibilities && (
                 <div className="mt-4 bg-white border border-slate-200 rounded-xl p-3">
-                  <p className="text-[11px] font-semibold text-brand-300 flex items-center gap-1.5 mb-1.5">💼 WORK &amp; RESPONSIBILITIES</p>
+                  <p className="text-[11px] font-semibold text-brand-700 flex items-center gap-1.5 mb-1.5">💼 WORK &amp; RESPONSIBILITIES</p>
                   <p className="text-sm text-slate-600">{m.responsibilities}</p>
                 </div>
               )}

@@ -167,7 +167,7 @@ export default function Profile() {
           <button
             type="button"
             onClick={() => setShowPasswordForm((v) => !v)}
-            className="text-sm font-medium text-brand-300 hover:underline"
+            className="text-sm font-medium text-brand-700 hover:underline"
           >
             {showPasswordForm ? 'Cancel password change' : 'Change password'}
           </button>

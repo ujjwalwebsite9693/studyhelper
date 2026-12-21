@@ -178,7 +178,7 @@ export default function AdminSubjectGuides() {
         
         {/* Basic Info */}
         <div className="space-y-4">
-          <h3 className="font-semibold text-brand-300">Basic Information</h3>
+          <h3 className="font-semibold text-brand-700">Basic Information</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input required placeholder="Title" value={title} onChange={handleTitleChange} className="input-field" />
             <input required placeholder="Slug" value={slug} onChange={(e) => setSlug(e.target.value)} className="input-field" />

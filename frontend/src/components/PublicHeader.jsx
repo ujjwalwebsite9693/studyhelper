@@ -21,7 +21,7 @@ export default function PublicHeader() {
             to="/documents"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/documents')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -32,7 +32,7 @@ export default function PublicHeader() {
             to="/subjects"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/subjects')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -43,7 +43,7 @@ export default function PublicHeader() {
             to="/blog"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/blog')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -54,7 +54,7 @@ export default function PublicHeader() {
             to="/team"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/team')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -65,7 +65,7 @@ export default function PublicHeader() {
             to="/about"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/about')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -75,7 +75,7 @@ export default function PublicHeader() {
           {/* Download App Link */}
           <a
             href="/downloadapp.html"
-            className="text-sm px-4 py-2 rounded-lg border border-brand-500/40 text-brand-300 hover:bg-brand-500/10 transition"
+            className="text-sm px-4 py-2 rounded-lg border border-brand-500/40 text-brand-700 hover:bg-brand-500/10 transition"
           >
             Download App
           </a>
@@ -143,7 +143,7 @@ export default function PublicHeader() {
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/documents')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -155,7 +155,7 @@ export default function PublicHeader() {
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/subjects')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -167,7 +167,7 @@ export default function PublicHeader() {
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/blog')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -179,7 +179,7 @@ export default function PublicHeader() {
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/team')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -191,7 +191,7 @@ export default function PublicHeader() {
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/about')
-                ? 'border-brand-400 text-brand-300 bg-brand-500/10'
+                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}
           >
@@ -201,7 +201,7 @@ export default function PublicHeader() {
           <a
             href="/downloadapp.html"
             onClick={() => setIsMenuOpen(false)}
-            className="block text-sm px-4 py-2.5 rounded-lg border border-brand-500/40 text-brand-300 hover:bg-brand-500/10 transition text-center"
+            className="block text-sm px-4 py-2.5 rounded-lg border border-brand-500/40 text-brand-700 hover:bg-brand-500/10 transition text-center"
           >
             Download App
           </a>
