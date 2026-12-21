@@ -1,97 +1,133 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DISCLAIMER } from '../constants/disclaimer';
 
 export default function DisclaimerModal() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const seen = sessionStorage.getItem('hubstudy_disclaimer_seen');
+      if (!seen) setOpen(true);
+    } catch {
+      setOpen(true);
+    }
+  }, []);
+
+  const handleClose = () => {
+    try {
+      sessionStorage.setItem('hubstudy_disclaimer_seen', '1');
+    } catch {
+      // ignore storage errors
+    }
+    setOpen(false);
+  };
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-2xl bg-[#FAF7F2]/95 border border-slate-200 rounded-3xl overflow-hidden shadow-2xl relative">
-        {/* Top Decorative Banner */}
-        <div className="bg-gradient-to-r from-brand-600 via-indigo-600 to-accent-600 p-6 text-white relative">
-          <button
-            onClick={() => setOpen(false)}
-            className="absolute top-5 right-5 h-8 w-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-slate-700 transition"
-            aria-label="Close modal"
-          >
-            ✕
-          </button>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 text-xs font-semibold text-white mb-2">
-            <span>ℹ️</span> Official Notice & Platform Guide
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="disclaimer-title"
+    >
+      <div className="relative w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-blue-200/80 bg-[#FAF7F2] grid grid-cols-1 md:grid-cols-12">
+        {/* Close Button */}
+        <button
+          onClick={handleClose}
+          aria-label="Close disclaimer"
+          className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white/90 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-white flex items-center justify-center text-sm font-bold shadow-sm transition"
+        >
+          ✕
+        </button>
+
+        {/* Left Royal Blue Accent Panel */}
+        <div className="md:col-span-5 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-blue-50">
+              <span>🎓</span> Student Initiative
+            </span>
+            <h2 id="disclaimer-title" className="font-display text-2xl font-extrabold mt-4 leading-snug text-white">
+              Welcome to HUB STUDY
+            </h2>
+            <p className="text-xs text-blue-100/90 mt-2 leading-relaxed">
+              Quick transparency note before you explore notes, guides &amp; results.
+            </p>
           </div>
-          <h2 className="font-display font-bold text-2xl">Important Disclaimer & Info</h2>
-          <p className="text-slate-700 text-xs sm:text-sm mt-1">Please read this short transparency notice before exploring HUB STUDY.</p>
+
+          <ul className="mt-6 space-y-2.5 text-xs text-blue-50">
+            <li className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[11px]">✓</span>
+              <span>100% Free Educational Portal</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[11px]">✓</span>
+              <span>CSE &amp; IT (Semester 1 to 6)</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[11px]">✓</span>
+              <span>Independent, Non-Govt Site</span>
+            </li>
+          </ul>
         </div>
 
-        {/* Content Body */}
-        <div className="p-6 sm:p-8 space-y-5">
-          {/* Main Info Box */}
-          <div className="glass p-4 rounded-2xl border-l-4 border-l-brand-400 text-sm text-slate-700 leading-relaxed">
-            <p>
-              <strong className="text-slate-900">HUB STUDY</strong> is an open-access educational study portal developed by{' '}
-              <strong className="text-sky-700">{DISCLAIMER.developerName}</strong>, a {DISCLAIMER.course} at {DISCLAIMER.collegeName}.
-            </p>
-            <p className="mt-2 text-xs text-slate-600">
-              This platform is an independent student initiative created to provide organized notes, PYQs, syllabus, and results for SBTE Bihar diploma students. It is <strong className="text-slate-700">not an official government portal</strong> or directly affiliated with any government body.
-            </p>
+        {/* Right Cream Content Panel */}
+        <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between bg-[#FAF7F2]">
+          <div className="space-y-4">
+            <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
+              <p className="text-sm text-slate-800 leading-relaxed">
+                <strong className="text-slate-900">HUB STUDY</strong> is developed by{' '}
+                <strong className="text-brand-700">{DISCLAIMER.developerName}</strong>, a CSE Diploma
+                student (2025–2028) at Government Polytechnic Gaya.
+              </p>
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                This is an independent student-run platform for organized notes, PYQs, and tools —{' '}
+                <strong className="text-slate-800">not an official government portal</strong>.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                href={DISCLAIMER.collegeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 transition group"
+              >
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Official College</div>
+                  <div className="text-xs font-bold text-slate-900 truncate">gpgaya.org</div>
+                </div>
+                <span className="text-brand-600 text-sm group-hover:translate-x-0.5 transition">↗</span>
+              </a>
+
+              <Link
+                to="/developer"
+                onClick={handleClose}
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 transition group"
+              >
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Lead Developer</div>
+                  <div className="text-xs font-bold text-brand-700 truncate">{DISCLAIMER.developerName}</div>
+                </div>
+                <span className="text-brand-600 text-sm group-hover:translate-x-0.5 transition">→</span>
+              </Link>
+            </div>
           </div>
 
-          {/* Quick Informative Resource Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Official College Link */}
-            <a
-              href={DISCLAIMER.collegeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass p-4 rounded-2xl hover:border-brand-500/40 transition-all flex items-center justify-between group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-700 flex items-center justify-center text-xl">
-                  🏛️
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Official College</span>
-                  <span className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition-colors">gpgaya.org</span>
-                </div>
-              </div>
-              <span className="text-slate-600 group-hover:text-brand-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm font-bold">↗</span>
-            </a>
-
-            {/* Developer Profile Link */}
-            <Link
-              to="/developer"
-              onClick={() => setOpen(false)}
-              className="glass p-4 rounded-2xl hover:border-accent-500/40 transition-all flex items-center justify-between group border-brand-500/20"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-accent-500/20 text-accent-300 flex items-center justify-center text-xl">
-                  👨‍💻
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold text-sky-700 uppercase tracking-wider block">Lead Developer</span>
-                  <span className="text-sm font-bold text-slate-900 group-hover:text-accent-300 transition-colors">{DISCLAIMER.developerName}</span>
-                </div>
-              </div>
-              <span className="text-sky-700 text-xs font-semibold">View Profile &rarr;</span>
-            </Link>
-          </div>
-
-          {/* Bottom Action Footer */}
-          <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button
-              onClick={() => setOpen(false)}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl btn-primary font-semibold text-sm hover:opacity-90 transition flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20"
-            >
-              <span>✓</span> I Understand & Continue
-            </button>
-            <div className="text-center sm:text-right">
-              <span className="text-xs text-slate-600 block">Developer Support:</span>
-              <a href={`mailto:${DISCLAIMER.contactEmail}`} className="text-xs font-medium text-brand-700 hover:underline">
-                {DISCLAIMER.contactEmail}
+          <div className="mt-6 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-[11px] text-slate-500">
+              Support:{' '}
+              <a href="mailto:ujjwalmehta.in@gmail.com" className="text-brand-700 font-medium hover:underline">
+                ujjwalmehta.in@gmail.com
               </a>
             </div>
+            <button
+              onClick={handleClose}
+              className="px-5 py-2.5 rounded-xl btn-primary text-sm font-semibold shadow-md hover:opacity-95 transition cursor-pointer"
+            >
+              Continue to HUB STUDY →
+            </button>
           </div>
         </div>
       </div>
