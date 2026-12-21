@@ -4,14 +4,14 @@ import { CONTACT } from '../constants/contact';
 export default function Footer() {
   return (
     <footer className="border-t border-blue-200/80 bg-gradient-to-b from-[#FAF7F2] to-[#F3EFE6] text-sm text-slate-600">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Brand Column */}
           <div>
-            <Link to="/" className="font-display font-extrabold text-xl inline-block mb-3 text-slate-900">
+            <Link to="/" className="font-display font-extrabold text-2xl inline-block mb-3 text-slate-900">
               HUB<span className="text-gradient">STUDY</span>
             </Link>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            <p className="text-sm text-slate-600 leading-relaxed mb-4">
               All-in-one academic portal for CSE &amp; IT diploma students. Notes, solved PYQs, syllabus PDFs, and instant SBTE results — 100% free.
             </p>
             <div className="flex flex-wrap gap-2">

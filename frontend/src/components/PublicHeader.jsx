@@ -128,7 +128,7 @@ export default function PublicHeader() {
 
       {/* Mobile Dropdown Menu */}
       {isMenuOpen && (
-        <div className="md:hidden border-b border-slate-200 bg-black/90 backdrop-blur-md px-4 pt-2 pb-5 space-y-2">
+        <div className="md:hidden border-b border-slate-200 bg-[#FAF7F2] shadow-lg px-4 pt-3 pb-5 space-y-2">
           <Link
             to="/documents"
             onClick={() => setIsMenuOpen(false)}
