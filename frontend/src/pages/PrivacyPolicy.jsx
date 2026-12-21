@@ -3,14 +3,14 @@ import PublicHeader from '../components/PublicHeader';
 
 const PrivacyPolicy = () => {
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter pb-20">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter pb-20">
             <PublicHeader />
             
             <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-16">
                 <h1 className="text-4xl md:text-5xl font-bold font-sora mb-4 text-gradient">Privacy Policy</h1>
                 <p className="text-gray-400 mb-10">Last Updated: October 2023</p>
 
-                <div className="prose prose-invert prose-lg max-w-none text-gray-300 prose-headings:font-sora prose-headings:text-white prose-a:text-brand-400 space-y-8">
+                <div className="prose prose-invert prose-lg max-w-none text-gray-300 prose-headings:font-sora prose-headings:text-slate-900 prose-a:text-brand-400 space-y-8">
                     
                     <section>
                         <h2>1. Introduction</h2>

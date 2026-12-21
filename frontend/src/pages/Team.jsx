@@ -16,7 +16,7 @@ function InfoRow({ icon, label, value }) {
   if (!value) return null;
   return (
     <div className="flex items-center justify-between text-sm py-1.5">
-      <span className="text-white/50 flex items-center gap-1.5">{icon} {label}</span>
+      <span className="text-slate-500 flex items-center gap-1.5">{icon} {label}</span>
       <span className="font-medium text-right">{value}</span>
     </div>
   );
@@ -39,7 +39,7 @@ export default function Team() {
           🔗 Development &amp; Core Team
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold">Meet the Minds Behind HUB STUDY</h1>
-        <p className="text-white/60 mt-4 max-w-xl mx-auto">
+        <p className="text-slate-600 mt-4 max-w-xl mx-auto">
           The core team responsible for portal development, infrastructure management, and resource uploads.
         </p>
       </section>
@@ -47,16 +47,16 @@ export default function Team() {
       <section className="max-w-6xl mx-auto px-4 pb-20">
         {loading && <Loader />}
         {!loading && members.length === 0 && (
-          <div className="glass rounded-xl p-8 text-center text-white/50">Team details coming soon.</div>
+          <div className="glass rounded-xl p-8 text-center text-slate-500">Team details coming soon.</div>
         )}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {members.map((m, i) => (
             <div key={m._id} className="glass rounded-2xl p-5 flex flex-col">
               <div className="flex items-center gap-3">
                 {m.photoUrl ? (
-                  <img src={m.photoUrl} alt={m.name} className="h-14 w-14 rounded-xl object-cover border border-white/10" />
+                  <img src={m.photoUrl} alt={m.name} className="h-14 w-14 rounded-xl object-cover border border-slate-200" />
                 ) : (
-                  <div className="h-14 w-14 rounded-xl bg-white/10 flex items-center justify-center text-lg font-semibold border border-white/10">
+                  <div className="h-14 w-14 rounded-xl bg-blue-50/80 flex items-center justify-center text-lg font-semibold border border-slate-200">
                     {m.name?.[0]}
                   </div>
                 )}
@@ -76,18 +76,18 @@ export default function Team() {
               </div>
 
               {m.responsibilities && (
-                <div className="mt-4 bg-white/5 border border-white/10 rounded-xl p-3">
+                <div className="mt-4 bg-white border border-slate-200 rounded-xl p-3">
                   <p className="text-[11px] font-semibold text-brand-300 flex items-center gap-1.5 mb-1.5">💼 WORK &amp; RESPONSIBILITIES</p>
-                  <p className="text-sm text-white/60">{m.responsibilities}</p>
+                  <p className="text-sm text-slate-600">{m.responsibilities}</p>
                 </div>
               )}
 
               {(m.githubUrl || m.linkedinUrl || m.instagramUrl || m.websiteUrl) && (
                 <div className="mt-4 flex gap-2">
-                  {m.githubUrl && <a href={m.githubUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center transition">🐙</a>}
-                  {m.linkedinUrl && <a href={m.linkedinUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center transition">💼</a>}
-                  {m.instagramUrl && <a href={m.instagramUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center transition">📸</a>}
-                  {m.websiteUrl && <a href={m.websiteUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 flex items-center justify-center transition">🌐</a>}
+                  {m.githubUrl && <a href={m.githubUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white border border-slate-200 hover:bg-blue-50/80 flex items-center justify-center transition">🐙</a>}
+                  {m.linkedinUrl && <a href={m.linkedinUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white border border-slate-200 hover:bg-blue-50/80 flex items-center justify-center transition">💼</a>}
+                  {m.instagramUrl && <a href={m.instagramUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white border border-slate-200 hover:bg-blue-50/80 flex items-center justify-center transition">📸</a>}
+                  {m.websiteUrl && <a href={m.websiteUrl} target="_blank" rel="noopener noreferrer" className="h-9 w-9 rounded-lg bg-white border border-slate-200 hover:bg-blue-50/80 flex items-center justify-center transition">🌐</a>}
                 </div>
               )}
             </div>

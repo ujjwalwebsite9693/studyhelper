@@ -91,11 +91,11 @@ export default function AdminStudents() {
               {promoting ? 'Promoting…' : `Promote ${selected.size} to next sem`}
             </button>
           )}
-          <button onClick={downloadCsv} className="text-xs px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5">Export CSV</button>
+          <button onClick={downloadCsv} className="text-xs px-3 py-2 rounded-lg border border-slate-200 hover:bg-white">Export CSV</button>
           <input
             placeholder="Search by name, email, reg no…"
             value={search} onChange={(e) => setSearch(e.target.value)}
-            className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400 w-56"
+            className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400 w-56"
           />
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function AdminStudents() {
                   <input className={inputCls} value={editForm.boardRegNo} onChange={(e) => setEditForm((f) => ({ ...f, boardRegNo: e.target.value }))} placeholder="Reg no." />
                   <div className="sm:col-span-3 flex gap-2 mt-1">
                     <button onClick={() => saveEdit(s._id)} className="text-xs px-3 py-1.5 rounded-lg btn-primary">Save</button>
-                    <button onClick={() => setEditingId(null)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10">Cancel</button>
+                    <button onClick={() => setEditingId(null)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200">Cancel</button>
                   </div>
                 </div>
               ) : (
@@ -128,24 +128,24 @@ export default function AdminStudents() {
                     <img src={s.dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=4f46e5&color=fff`} className="h-9 w-9 rounded-full object-cover" />
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{s.name}</p>
-                      <p className="text-xs text-white/40 truncate">
+                      <p className="text-xs text-slate-400 truncate">
                         {s.boardEmail} · {s.branch} · Sem {s.semester} · Reg {s.boardRegNo} · {s.totalDownloads || 0} downloads · last login {s.lastLoginAt ? new Date(s.lastLoginAt).toLocaleDateString() : 'never'}
                       </p>
                     </div>
                   </div>
                   <div className="flex gap-2 shrink-0">
-                    <button onClick={() => startEdit(s)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+                    <button onClick={() => startEdit(s)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                     <button onClick={() => handleDelete(s._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Remove</button>
                   </div>
                 </div>
               )}
             </div>
           ))}
-          {filtered.length === 0 && <p className="text-white/40 text-sm">No students found.</p>}
+          {filtered.length === 0 && <p className="text-slate-400 text-sm">No students found.</p>}
         </div>
       )}
     </div>
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400';

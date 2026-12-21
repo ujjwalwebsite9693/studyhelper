@@ -13,7 +13,7 @@ const ICONS = {
   XLSX: { icon: '📊', bg: 'bg-green-500/15', text: 'text-green-400' },
 };
 function iconFor(type) {
-  return ICONS[(type || '').toUpperCase()] || { icon: '📁', bg: 'bg-white/10', text: 'text-white/60' };
+  return ICONS[(type || '').toUpperCase()] || { icon: '📁', bg: 'bg-blue-50/80', text: 'text-slate-600' };
 }
 
 export default function Documents() {
@@ -47,16 +47,16 @@ export default function Documents() {
           📁 Resource Hub
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold">Documents &amp; Study Notes</h1>
-        <p className="text-white/60 mt-3 max-w-xl">
+        <p className="text-slate-600 mt-3 max-w-xl">
           Download syllabus, handwritten notes, lab manuals, and official college documents directly.
         </p>
 
         <div className="relative mt-6 max-w-xl">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40">🔍</span>
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
           <input
             value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by subject, branch, or topic…"
-            className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm outline-none focus:border-brand-400"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm outline-none focus:border-brand-400"
           />
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function Documents() {
       <section className="max-w-6xl mx-auto px-4 pb-20">
         {loading && <Loader />}
         {!loading && filtered.length === 0 && (
-          <div className="glass rounded-xl p-8 text-center text-white/50">
+          <div className="glass rounded-xl p-8 text-center text-slate-500">
             {docs.length === 0 ? 'No documents uploaded yet — check back soon.' : 'Nothing matches your search.'}
           </div>
         )}
@@ -80,9 +80,9 @@ export default function Documents() {
                     <p className="font-semibold mt-0.5 truncate">{doc.title}</p>
                   </div>
                 </div>
-                {doc.description && <p className="text-sm text-white/50 mt-3">{doc.description}</p>}
-                <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-white/40">{doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`}</span>
+                {doc.description && <p className="text-sm text-slate-500 mt-3">{doc.description}</p>}
+                <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
+                  <span className="text-xs text-slate-400">{doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`}</span>
                   <button
                     onClick={() => handleDownload(doc)}
                     className="text-sm px-3 py-1.5 rounded-lg btn-primary font-medium hover:opacity-90 transition flex items-center gap-1.5"

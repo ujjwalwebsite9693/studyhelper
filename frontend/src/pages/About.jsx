@@ -4,10 +4,10 @@ import PublicHeader from '../components/PublicHeader';
 
 const About = () => {
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter">
             <PublicHeader />
             
-            <div className="bg-ink-900 border-b border-white/5 py-20 px-4 text-center">
+            <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-20 px-4 text-center">
                 <h1 className="text-5xl font-bold font-sora mb-6 text-gradient">About HUB STUDY</h1>
                 <p className="text-gray-400 text-xl max-w-2xl mx-auto">
                     Empowering diploma engineering students with structured, accessible, and high-quality study resources.
@@ -17,7 +17,7 @@ const About = () => {
             <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
                 
                 <section>
-                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-white/10 pb-2">What is HUB STUDY?</h2>
+                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-slate-200 pb-2">What is HUB STUDY?</h2>
                     <div className="text-gray-300 text-lg leading-relaxed space-y-4">
                         <p>
                             HUB STUDY (hubstudy.online) is a comprehensive digital study platform designed specifically for Computer Science and Information Technology diploma students studying under the SBTE Bihar curriculum.
@@ -29,7 +29,7 @@ const About = () => {
                 </section>
 
                 <section>
-                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-white/10 pb-2">Our Mission</h2>
+                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-slate-200 pb-2">Our Mission</h2>
                     <p className="text-gray-300 text-lg leading-relaxed">
                         Our primary mission is to democratize technical education by providing free, organized, and semester-wise study resources to every diploma engineering student. We believe that access to quality educational materials shouldn't be a barrier to achieving academic excellence. By leveraging modern web technologies, we aim to build a community-driven ecosystem that fosters collaborative learning and continuous improvement.
                     </p>
@@ -76,7 +76,7 @@ const About = () => {
                     </p>
                     <div className="flex justify-center gap-4">
                         <Link to="/register" className="btn-primary">Get Started</Link>
-                        <Link to="/contact" className="px-6 py-2 rounded-lg font-medium glass hover:bg-white/5 transition-colors">Contact Us</Link>
+                        <Link to="/contact" className="px-6 py-2 rounded-lg font-medium glass hover:bg-white transition-colors">Contact Us</Link>
                     </div>
                 </section>
                 

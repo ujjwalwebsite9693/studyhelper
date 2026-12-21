@@ -27,8 +27,8 @@ const SubjectGuide = () => {
         fetchSubject();
     }, [slug]);
 
-    if (loading) return <div className="min-h-screen bg-ink-950"><PublicHeader /><div className="py-32 flex justify-center"><Loader /></div></div>;
-    if (error) return <div className="min-h-screen bg-ink-950 text-white"><PublicHeader /><div className="max-w-4xl mx-auto py-32 px-4 text-center"><h2 className="text-3xl text-gradient mb-4">404 - Not Found</h2><p>{error}</p><Link to="/subjects" className="btn-primary mt-6 inline-block">Back to Subjects</Link></div></div>;
+    if (loading) return <div className="min-h-screen bg-[#FAF7F2]"><PublicHeader /><div className="py-32 flex justify-center"><Loader /></div></div>;
+    if (error) return <div className="min-h-screen bg-[#FAF7F2] text-white"><PublicHeader /><div className="max-w-4xl mx-auto py-32 px-4 text-center"><h2 className="text-3xl text-gradient mb-4">404 - Not Found</h2><p>{error}</p><Link to="/subjects" className="btn-primary mt-6 inline-block">Back to Subjects</Link></div></div>;
     if (!subject) return null;
 
     const handleAnswerSelect = (mcqIndex, optionIndex) => {
@@ -36,11 +36,11 @@ const SubjectGuide = () => {
     };
 
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter">
             <PublicHeader />
             
             {/* Hero Banner */}
-            <div className="bg-ink-900 border-b border-white/5 py-16 px-4">
+            <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-16 px-4">
                 <div className="max-w-6xl mx-auto text-center">
                     <div className="flex justify-center gap-3 mb-6">
                         <span className="bg-brand-500/20 text-brand-300 text-sm px-3 py-1 rounded-full">{subject.branch}</span>
@@ -57,7 +57,7 @@ const SubjectGuide = () => {
                 {/* Table of Contents - Sidebar */}
                 <aside className="w-full md:w-64 flex-shrink-0">
                     <div className="sticky top-24 glass p-6 rounded-xl">
-                        <h3 className="font-sora font-bold text-lg mb-4 border-b border-white/10 pb-2">Contents</h3>
+                        <h3 className="font-sora font-bold text-lg mb-4 border-b border-slate-200 pb-2">Contents</h3>
                         <nav className="flex flex-col gap-3 text-sm text-gray-400">
                             <a href="#introduction" className="hover:text-brand-300 transition-colors">1. Introduction</a>
                             <a href="#chapters" className="hover:text-brand-300 transition-colors">2. Chapter-wise Notes</a>
@@ -90,13 +90,13 @@ const SubjectGuide = () => {
                                     <div key={idx} className="glass rounded-xl overflow-hidden">
                                         <button 
                                             onClick={() => setActiveChapter(activeChapter === idx ? null : idx)}
-                                            className="w-full p-6 text-left flex justify-between items-center bg-white/5 hover:bg-white/10 transition-colors"
+                                            className="w-full p-6 text-left flex justify-between items-center bg-white hover:bg-blue-50/80 transition-colors"
                                         >
                                             <h3 className="text-xl font-bold font-sora">Chapter {idx + 1}: {chapter.title}</h3>
                                             <span>{activeChapter === idx ? '−' : '+'}</span>
                                         </button>
                                         {activeChapter === idx && (
-                                            <div className="p-6 border-t border-white/10">
+                                            <div className="p-6 border-t border-slate-200">
                                                 <p className="text-gray-300 mb-4">{chapter.summary}</p>
                                                 <ul className="list-disc pl-5 space-y-2 text-gray-400">
                                                     {chapter.keyPoints?.map((point, pIdx) => (
@@ -134,7 +134,7 @@ const SubjectGuide = () => {
                                 <ul className="space-y-4">
                                     {subject.importantQuestions.map((q, idx) => (
                                         <li key={idx} className="flex gap-4">
-                                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-ink-800 flex items-center justify-center text-accent-400 font-bold">{idx + 1}</span>
+                                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-accent-400 font-bold">{idx + 1}</span>
                                             <p className="text-gray-300 mt-1">{q}</p>
                                         </li>
                                     ))}
@@ -154,19 +154,20 @@ const SubjectGuide = () => {
                                         <div className="space-y-3">
                                             {mcq.options.map((opt, oIdx) => {
                                                 const isSelected = selectedAnswers[mIdx] === oIdx;
-                                                const correctIdx = mcq.correctIndex !== undefined ? mcq.correctIndex : mcq.correctOptionIndex;
+                                                const rawCorrect = mcq.correctIndex !== undefined ? mcq.correctIndex : (mcq.correctOptionIndex !== undefined ? mcq.correctOptionIndex : 0);
+                                                const correctIdx = Number(rawCorrect);
                                                 const isCorrect = oIdx === correctIdx;
                                                 const showResult = selectedAnswers[mIdx] !== undefined;
                                                 
-                                                let btnClass = "w-full text-left p-4 rounded-lg border transition-all duration-200 ";
+                                                let btnClass = "w-full text-left p-4 rounded-lg border transition-all duration-200 flex items-center justify-between ";
                                                 if (!showResult) {
-                                                    btnClass += "border-white/10 hover:border-brand-500 bg-ink-900";
+                                                    btnClass += "border-slate-200 hover:border-brand-500 bg-[#F3EFE6] text-gray-200";
                                                 } else if (isCorrect) {
-                                                    btnClass += "border-green-500 bg-green-500/10 text-green-400";
+                                                    btnClass += "border-emerald-500 bg-emerald-500/20 text-emerald-300 font-medium shadow-sm shadow-emerald-500/20";
                                                 } else if (isSelected && !isCorrect) {
-                                                    btnClass += "border-red-500 bg-red-500/10 text-red-400";
+                                                    btnClass += "border-rose-500 bg-rose-500/20 text-rose-300 shadow-sm shadow-rose-500/20";
                                                 } else {
-                                                    btnClass += "border-white/5 bg-ink-900/50 opacity-50";
+                                                    btnClass += "border-slate-200/70 bg-[#F3EFE6]/40 text-gray-500 opacity-60";
                                                 }
 
                                                 return (
@@ -176,7 +177,9 @@ const SubjectGuide = () => {
                                                         disabled={showResult}
                                                         className={btnClass}
                                                     >
-                                                        {opt}
+                                                        <span>{opt}</span>
+                                                        {showResult && isCorrect && <span className="text-emerald-400 font-bold text-lg">✓ Correct</span>}
+                                                        {showResult && isSelected && !isCorrect && <span className="text-rose-400 font-bold text-lg">✗ Incorrect</span>}
                                                     </button>
                                                 );
                                             })}
@@ -207,7 +210,7 @@ const SubjectGuide = () => {
                                             <span>{faqOpen === idx ? '−' : '+'}</span>
                                         </button>
                                         {faqOpen === idx && (
-                                            <div className="p-4 border-t border-white/5 text-gray-400 bg-ink-900/50">
+                                            <div className="p-4 border-t border-slate-200/70 text-gray-400 bg-[#F3EFE6]/50">
                                                 {faq.answer}
                                             </div>
                                         )}
@@ -226,7 +229,7 @@ const SubjectGuide = () => {
                         </p>
                         <div className="flex justify-center gap-4 relative z-10">
                             <Link to="/register" className="btn-primary">Create Free Account</Link>
-                            <Link to="/login" className="px-6 py-2 rounded-lg font-medium border border-white/20 hover:bg-white/5 transition-colors">Login</Link>
+                            <Link to="/login" className="px-6 py-2 rounded-lg font-medium border border-blue-200 hover:bg-white transition-colors">Login</Link>
                         </div>
                     </section>
                 </main>

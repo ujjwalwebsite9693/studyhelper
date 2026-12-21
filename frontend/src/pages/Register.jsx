@@ -78,7 +78,7 @@ export default function Register() {
         <h1 className="font-display text-2xl font-bold">
           Create your <span className="text-gradient">student account</span>
         </h1>
-        <p className="text-white/50 text-sm mt-1">One account, updated every semester — no need to re-register.</p>
+        <p className="text-slate-500 text-sm mt-1">One account, updated every semester — no need to re-register.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Full name">
@@ -120,7 +120,7 @@ export default function Register() {
           </button>
         </form>
 
-        <p className="text-sm text-white/50 mt-5 text-center">
+        <p className="text-sm text-slate-500 mt-5 text-center">
           Already have an account? <Link to="/login" className="text-brand-300 hover:underline">Log in</Link>
         </p>
       </div>
@@ -129,12 +129,12 @@ export default function Register() {
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition';
 
 function Field({ label, children, span2 }) {
   return (
     <label className={`block ${span2 ? 'sm:col-span-2' : ''}`}>
-      <span className="text-xs text-white/60 mb-1 block">{label}</span>
+      <span className="text-xs text-slate-600 mb-1 block">{label}</span>
       {children}
     </label>
   );

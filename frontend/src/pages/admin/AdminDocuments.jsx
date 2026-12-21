@@ -76,17 +76,17 @@ export default function AdminDocuments() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Documents</h1>
-      <p className="text-white/50 text-sm mt-1">Bonafide, forms, no-dues, fee structure, and other official documents — shown on the public Documents page.</p>
+      <p className="text-slate-500 text-sm mt-1">Bonafide, forms, no-dues, fee structure, and other official documents — shown on the public Documents page.</p>
 
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 grid sm:grid-cols-2 gap-4">
         <h2 className="sm:col-span-2 font-semibold">{editingId ? 'Edit document' : 'Upload new document'}</h2>
 
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Title</span>
+          <span className="text-xs text-slate-600 mb-1 block">Title</span>
           <input required value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Category</span>
+          <span className="text-xs text-slate-600 mb-1 block">Category</span>
           <input
             required list="doc-categories" value={form.category}
             onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
@@ -97,11 +97,11 @@ export default function AdminDocuments() {
           </datalist>
         </label>
         <label className="block sm:col-span-2">
-          <span className="text-xs text-white/60 mb-1 block">Description (optional)</span>
+          <span className="text-xs text-slate-600 mb-1 block">Description (optional)</span>
           <input value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} className={inputCls} />
         </label>
         <label className="block sm:col-span-2">
-          <span className="text-xs text-white/60 mb-1 block">File (PDF, ZIP, DOC, XLS — max 10MB) {editingId && '— leave empty to keep current file'}</span>
+          <span className="text-xs text-slate-600 mb-1 block">File (PDF, ZIP, DOC, XLS — max 10MB) {editingId && '— leave empty to keep current file'}</span>
           <input type="file" onChange={(e) => setFile(e.target.files?.[0] || null)} className={inputCls} />
         </label>
 
@@ -110,7 +110,7 @@ export default function AdminDocuments() {
             {submitting ? 'Saving…' : editingId ? 'Save changes' : 'Upload'}
           </button>
           {editingId && (
-            <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-white/10 hover:bg-white/5 transition">
+            <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-slate-200 hover:bg-white transition">
               Cancel
             </button>
           )}
@@ -124,19 +124,19 @@ export default function AdminDocuments() {
             <div key={doc._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{doc.title}</p>
-                <p className="text-xs text-white/40">{doc.category} · {doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`} · {doc.downloadCount} downloads</p>
+                <p className="text-xs text-slate-400">{doc.category} · {doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`} · {doc.downloadCount} downloads</p>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => startEdit(doc)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+                <button onClick={() => startEdit(doc)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                 <button onClick={() => handleDelete(doc._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
               </div>
             </div>
           ))}
-          {docs.length === 0 && <p className="text-white/40 text-sm">Nothing uploaded yet.</p>}
+          {docs.length === 0 && <p className="text-slate-400 text-sm">Nothing uploaded yet.</p>}
         </div>
       )}
     </div>
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';

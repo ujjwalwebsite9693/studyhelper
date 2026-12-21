@@ -27,11 +27,11 @@ export default function AdminDashboard() {
       {today && (
         <div className="grid grid-cols-2 gap-4 mt-4">
           <div className="glass rounded-xl p-4 border-l-4 border-l-accent-500">
-            <span className="text-xs text-white/50">New signups today</span>
+            <span className="text-xs text-slate-500">New signups today</span>
             <p className="font-display text-2xl font-bold mt-1">{today.newSignupsToday}</p>
           </div>
           <div className="glass rounded-xl p-4 border-l-4 border-l-accent-500">
-            <span className="text-xs text-white/50">Downloads today</span>
+            <span className="text-xs text-slate-500">Downloads today</span>
             <p className="font-display text-2xl font-bold mt-1">{today.downloadsToday}</p>
           </div>
         </div>
@@ -47,10 +47,10 @@ export default function AdminDashboard() {
         <div className="glass rounded-xl p-4">
           <h3 className="font-semibold text-sm mb-3">Top downloaded resources</h3>
           <div className="space-y-2">
-            {top.length === 0 && <p className="text-white/40 text-sm">No downloads yet.</p>}
+            {top.length === 0 && <p className="text-slate-400 text-sm">No downloads yet.</p>}
             {top.map((item) => (
               <div key={item._id} className="flex items-center justify-between text-sm">
-                <span className="text-white/70 truncate">{item.title}</span>
+                <span className="text-slate-600 truncate">{item.title}</span>
                 <span className="font-medium shrink-0 ml-2">{item.downloadCount}</span>
               </div>
             ))}
@@ -64,7 +64,7 @@ export default function AdminDashboard() {
 function StatCard({ label, value }) {
   return (
     <div className="glass rounded-xl p-4">
-      <span className="text-xs text-white/50">{label}</span>
+      <span className="text-xs text-slate-500">{label}</span>
       <p className="font-display text-3xl font-bold mt-1">{value}</p>
     </div>
   );
@@ -75,10 +75,10 @@ function Breakdown({ title, rows }) {
     <div className="glass rounded-xl p-4">
       <h3 className="font-semibold text-sm mb-3">{title}</h3>
       <div className="space-y-2">
-        {rows.length === 0 && <p className="text-white/40 text-sm">No data yet.</p>}
+        {rows.length === 0 && <p className="text-slate-400 text-sm">No data yet.</p>}
         {rows.map((r) => (
           <div key={r._id} className="flex items-center justify-between text-sm">
-            <span className="text-white/70">{r._id}</span>
+            <span className="text-slate-600">{r._id}</span>
             <span className="font-medium">{r.count}</span>
           </div>
         ))}

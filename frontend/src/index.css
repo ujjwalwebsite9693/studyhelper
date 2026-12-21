@@ -4,49 +4,46 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Sora', system-ui, sans-serif;
 
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
 
-  --color-accent-400: #22d3ee;
-  --color-accent-500: #06b6d4;
+  --color-accent-400: #0ea5e9;
+  --color-accent-500: #0284c7;
 
-  --color-ink-950: #05060f;
-  --color-ink-900: #0a0d1f;
-  --color-ink-800: #10142b;
-  --color-ink-700: #171c3a;
+  --color-ink-950: #faf7f2;
+  --color-ink-900: #f3efe6;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #e2e8f0;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-ink-950);
-  color: #e6e8f2;
+  color: #0f172a;
 }
 
-/* Native <select>/<option> ignore most Tailwind utilities — browsers render
-   their popup list using OS/browser chrome, not the page's CSS. Setting
-   color-scheme: dark (above) is what actually fixes the white dropdown list
-   in Chrome/Firefox/Edge. These rules style the closed control itself. */
+/* Native <select>/<option> styling for light cream & blue theme */
 select {
-  color-scheme: dark;
-  background-color: #10142b;
-  color: #e6e8f2;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 select option {
-  background-color: #10142b;
-  color: #e6e8f2;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 ::-webkit-scrollbar {
@@ -57,25 +54,27 @@ select option {
   background: var(--color-ink-900);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-brand-700);
+  background: var(--color-brand-400);
   border-radius: 8px;
 }
 
 .glass {
-  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(30, 64, 175, 0.12);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #a5b4fc, #22d3ee);
+  background: linear-gradient(90deg, #1e3a8a, #0284c7);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  background: linear-gradient(90deg, #1d4ed8, #0284c7);
+  color: #ffffff;
 }
 
 @keyframes scroll {

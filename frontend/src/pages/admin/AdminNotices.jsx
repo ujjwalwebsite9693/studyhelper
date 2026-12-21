@@ -60,24 +60,24 @@ export default function AdminNotices() {
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 space-y-4">
         <input
           required placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
         />
         <textarea
           required placeholder="Message" value={message} onChange={(e) => setMessage(e.target.value)} rows={3}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
         />
 
         <div className="grid sm:grid-cols-2 gap-4">
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Send to branch</span>
-            <select value={targetBranch} onChange={(e) => setTargetBranch(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
+            <span className="text-xs text-slate-600 mb-1 block">Send to branch</span>
+            <select value={targetBranch} onChange={(e) => setTargetBranch(e.target.value)} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
               <option value="ALL">Everyone</option>
               {BRANCHES.map((b) => <option key={b} value={b}>{b} only</option>)}
             </select>
           </label>
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Send to semester</span>
-            <select value={targetSemester} onChange={(e) => setTargetSemester(Number(e.target.value))} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
+            <span className="text-xs text-slate-600 mb-1 block">Send to semester</span>
+            <select value={targetSemester} onChange={(e) => setTargetSemester(Number(e.target.value))} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
               <option value={0}>Every semester</option>
               {SEMESTERS.map((s) => <option key={s} value={s}>Semester {s} only</option>)}
             </select>
@@ -85,15 +85,15 @@ export default function AdminNotices() {
         </div>
 
         <div className="flex gap-6">
-          <label className="flex items-center gap-2 text-sm text-white/70">
+          <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={important} onChange={(e) => setImportant(e.target.checked)} />
             Mark as important
           </label>
-          <label className="flex items-center gap-2 text-sm text-white/70">
+          <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
             Pin to top
           </label>
-          <label className="flex items-center gap-2 text-sm text-white/70">
+          <label className="flex items-center gap-2 text-sm text-slate-600">
             <input type="checkbox" checked={ticker} onChange={(e) => setTicker(e.target.checked)} />
             Show on landing page ticker
           </label>
@@ -115,20 +115,20 @@ export default function AdminNotices() {
                   {n.ticker && <span className="text-xs">📢</span>}
                   <p className="text-sm font-medium">{n.title}</p>
                 </div>
-                <p className="text-xs text-white/50 mt-1">{n.message}</p>
-                <p className="text-xs text-white/30 mt-1">
+                <p className="text-xs text-slate-500 mt-1">{n.message}</p>
+                <p className="text-xs text-slate-400 mt-1">
                   {n.targetBranch === 'ALL' ? 'Everyone' : n.targetBranch} · {n.targetSemester === 0 ? 'all semesters' : `sem ${n.targetSemester}`} · {new Date(n.createdAt).toLocaleString()}
                 </p>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => toggleTicker(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">
+                <button onClick={() => toggleTicker(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
                   {n.ticker ? 'Remove from ticker' : 'Add to ticker'}
                 </button>
                 <button onClick={() => handleDelete(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
               </div>
             </div>
           ))}
-          {notices.length === 0 && <p className="text-white/40 text-sm">No notices sent yet.</p>}
+          {notices.length === 0 && <p className="text-slate-400 text-sm">No notices sent yet.</p>}
         </div>
       )}
     </div>

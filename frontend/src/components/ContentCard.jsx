@@ -68,7 +68,7 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
           <button
             onClick={toggleCompleted}
             title={completed ? 'Mark as not studied' : 'Mark as studied'}
-            className={`shrink-0 h-5 w-5 rounded border flex items-center justify-center text-xs transition ${completed ? 'bg-accent-500 border-accent-500 text-ink-950' : 'border-white/20 hover:border-brand-400'}`}
+            className={`shrink-0 h-5 w-5 rounded border flex items-center justify-center text-xs transition ${completed ? 'bg-accent-500 border-accent-500 text-ink-950' : 'border-blue-200 hover:border-brand-400'}`}
           >
             {completed && '✓'}
           </button>
@@ -79,7 +79,7 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
                 <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-400">NEW</span>
               )}
             </div>
-            {item.subject && <p className="text-xs text-white/50 mt-0.5">{item.subject}</p>}
+            {item.subject && <p className="text-xs text-slate-500 mt-0.5">{item.subject}</p>}
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -87,14 +87,14 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
             {bookmarked ? '⭐' : '☆'}
           </button>
           {item.type !== 'ytlink' && (
-            <button onClick={() => setShowPreview((v) => !v)} className="text-xs px-2 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">
+            <button onClick={() => setShowPreview((v) => !v)} className="text-xs px-2 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
               Preview
             </button>
           )}
           <button onClick={handleDownload} className="text-sm px-3 py-1.5 rounded-lg btn-primary font-medium hover:opacity-90 transition">
             {item.type === 'ytlink' ? 'Watch' : 'Download'}
           </button>
-          <button onClick={() => setShowReport((v) => !v)} title="Report a problem" className="text-xs text-white/30 hover:text-red-300">
+          <button onClick={() => setShowReport((v) => !v)} title="Report a problem" className="text-xs text-slate-400 hover:text-red-300">
             🚩
           </button>
         </div>
@@ -104,7 +104,7 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
         <iframe
           src={item.fileUrl}
           title={item.title}
-          className="w-full h-80 mt-3 rounded-lg border border-white/10 bg-white"
+          className="w-full h-80 mt-3 rounded-lg border border-slate-200 bg-white"
         />
       )}
 
@@ -113,9 +113,9 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
           <input
             value={reason} onChange={(e) => setReason(e.target.value)}
             placeholder="What's wrong with this file?"
-            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-brand-400"
+            className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-brand-400"
           />
-          <button type="submit" disabled={submittingReport} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">
+          <button type="submit" disabled={submittingReport} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
             {submittingReport ? 'Sending…' : 'Send'}
           </button>
         </form>

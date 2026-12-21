@@ -101,7 +101,7 @@ export default function AdminTeam() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Team</h1>
-      <p className="text-white/50 text-sm mt-1">Shown on the public Team page.</p>
+      <p className="text-slate-500 text-sm mt-1">Shown on the public Team page.</p>
 
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 grid sm:grid-cols-2 gap-4">
         <h2 className="sm:col-span-2 font-semibold">{editingId ? 'Edit team member' : 'Add team member'}</h2>
@@ -109,56 +109,56 @@ export default function AdminTeam() {
         <div className="sm:col-span-2 flex items-center gap-4">
           <img
             src={form.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(form.name || 'T')}&background=4f46e5&color=fff`}
-            alt="preview" className="h-16 w-16 rounded-xl object-cover border border-white/10"
+            alt="preview" className="h-16 w-16 rounded-xl object-cover border border-slate-200"
           />
-          <label className="text-sm px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 transition cursor-pointer">
+          <label className="text-sm px-3 py-2 rounded-lg border border-slate-200 hover:bg-white transition cursor-pointer">
             {uploading ? 'Uploading…' : 'Upload photo'}
             <input type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} disabled={uploading} />
           </label>
         </div>
 
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Name</span>
+          <span className="text-xs text-slate-600 mb-1 block">Name</span>
           <input required value={form.name} onChange={(e) => update('name', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Role badge</span>
+          <span className="text-xs text-slate-600 mb-1 block">Role badge</span>
           <input required value={form.roleBadge} onChange={(e) => update('roleBadge', e.target.value)} placeholder="e.g. SUPER ADMIN & DEVELOPER" className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Branch</span>
+          <span className="text-xs text-slate-600 mb-1 block">Branch</span>
           <input value={form.branch} onChange={(e) => update('branch', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Roll Number</span>
+          <span className="text-xs text-slate-600 mb-1 block">Roll Number</span>
           <input value={form.rollNumber} onChange={(e) => update('rollNumber', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Semester</span>
+          <span className="text-xs text-slate-600 mb-1 block">Semester</span>
           <input value={form.semesterLabel} onChange={(e) => update('semesterLabel', e.target.value)} placeholder="e.g. 3rd SEM. (25-28)" className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Role title</span>
+          <span className="text-xs text-slate-600 mb-1 block">Role title</span>
           <input value={form.roleTitle} onChange={(e) => update('roleTitle', e.target.value)} placeholder="e.g. Lead Architect & Developer" className={inputCls} />
         </label>
         <label className="block sm:col-span-2">
-          <span className="text-xs text-white/60 mb-1 block">Work & responsibilities</span>
+          <span className="text-xs text-slate-600 mb-1 block">Work & responsibilities</span>
           <textarea value={form.responsibilities} onChange={(e) => update('responsibilities', e.target.value)} rows={3} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">GitHub URL</span>
+          <span className="text-xs text-slate-600 mb-1 block">GitHub URL</span>
           <input value={form.githubUrl} onChange={(e) => update('githubUrl', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">LinkedIn URL</span>
+          <span className="text-xs text-slate-600 mb-1 block">LinkedIn URL</span>
           <input value={form.linkedinUrl} onChange={(e) => update('linkedinUrl', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Instagram URL</span>
+          <span className="text-xs text-slate-600 mb-1 block">Instagram URL</span>
           <input value={form.instagramUrl} onChange={(e) => update('instagramUrl', e.target.value)} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Website URL</span>
+          <span className="text-xs text-slate-600 mb-1 block">Website URL</span>
           <input value={form.websiteUrl} onChange={(e) => update('websiteUrl', e.target.value)} className={inputCls} />
         </label>
 
@@ -167,7 +167,7 @@ export default function AdminTeam() {
             {submitting ? 'Saving…' : editingId ? 'Save changes' : 'Add member'}
           </button>
           {editingId && (
-            <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-white/10 hover:bg-white/5 transition">
+            <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-slate-200 hover:bg-white transition">
               Cancel
             </button>
           )}
@@ -183,20 +183,20 @@ export default function AdminTeam() {
                 <img src={m.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=4f46e5&color=fff`} className="h-9 w-9 rounded-lg object-cover" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{m.name}</p>
-                  <p className="text-xs text-white/40 truncate">{m.roleBadge}</p>
+                  <p className="text-xs text-slate-400 truncate">{m.roleBadge}</p>
                 </div>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => startEdit(m)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+                <button onClick={() => startEdit(m)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                 <button onClick={() => handleDelete(m._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Remove</button>
               </div>
             </div>
           ))}
-          {members.length === 0 && <p className="text-white/40 text-sm">No team members yet.</p>}
+          {members.length === 0 && <p className="text-slate-400 text-sm">No team members yet.</p>}
         </div>
       )}
     </div>
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';

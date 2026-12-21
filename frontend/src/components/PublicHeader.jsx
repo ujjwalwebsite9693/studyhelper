@@ -22,7 +22,7 @@ export default function PublicHeader() {
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/documents')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Documents
@@ -33,7 +33,7 @@ export default function PublicHeader() {
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/subjects')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Subjects
@@ -44,7 +44,7 @@ export default function PublicHeader() {
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/blog')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Blog
@@ -55,7 +55,7 @@ export default function PublicHeader() {
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/team')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Team
@@ -66,7 +66,7 @@ export default function PublicHeader() {
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/about')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             About
@@ -82,7 +82,7 @@ export default function PublicHeader() {
 
           <Link
             to="/login"
-            className="text-sm px-4 py-2 rounded-lg border border-white/10 hover:bg-white/5 transition"
+            className="text-sm px-4 py-2 rounded-lg border border-slate-200 hover:bg-white transition"
           >
             Log in
           </Link>
@@ -99,14 +99,14 @@ export default function PublicHeader() {
         <div className="flex items-center gap-2 md:hidden">
           <Link
             to="/login"
-            className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition"
+            className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white transition"
           >
             Log in
           </Link>
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="p-2 rounded-lg border border-white/10 hover:bg-white/5 text-white focus:outline-none"
+            className="p-2 rounded-lg border border-slate-200 hover:bg-white text-slate-900 focus:outline-none"
             aria-label="Toggle navigation menu"
           >
             <svg
@@ -137,14 +137,14 @@ export default function PublicHeader() {
 
       {/* Mobile Dropdown Menu */}
       {isMenuOpen && (
-        <div className="md:hidden border-b border-white/10 bg-black/90 backdrop-blur-md px-4 pt-2 pb-5 space-y-2">
+        <div className="md:hidden border-b border-slate-200 bg-black/90 backdrop-blur-md px-4 pt-2 pb-5 space-y-2">
           <Link
             to="/documents"
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/documents')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Documents
@@ -156,7 +156,7 @@ export default function PublicHeader() {
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/subjects')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Subjects
@@ -168,7 +168,7 @@ export default function PublicHeader() {
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/blog')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Blog
@@ -180,7 +180,7 @@ export default function PublicHeader() {
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/team')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             Team
@@ -192,7 +192,7 @@ export default function PublicHeader() {
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
               isActive('/about')
                 ? 'border-brand-400 text-brand-300 bg-brand-500/10'
-                : 'border-white/10 hover:bg-white/5'
+                : 'border-slate-200 hover:bg-white'
             }`}
           >
             About

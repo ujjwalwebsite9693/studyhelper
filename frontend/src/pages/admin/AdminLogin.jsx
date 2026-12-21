@@ -35,11 +35,11 @@ export default function AdminLogin() {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <input
             required placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
           />
           <input
             required type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
           />
           <button
             type="submit" disabled={submitting}

@@ -52,17 +52,17 @@ export default function Result() {
     <div className="flex-1">
       <Navbar />
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
-        <Link to="/dashboard" className="text-sm text-white/50 hover:text-white/80">← Back to dashboard</Link>
+        <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">← Back to dashboard</Link>
         <h1 className="font-display text-2xl font-bold mt-2">Download Result</h1>
-        <p className="text-white/50 text-sm mt-1">Choose a semester and download your result as a PDF.</p>
+        <p className="text-slate-500 text-sm mt-1">Choose a semester and download your result as a PDF.</p>
 
         <div className="glass rounded-2xl p-6 mt-6">
           <label className="block mb-4">
-            <span className="text-xs text-white/60 mb-1 block">Semester</span>
+            <span className="text-xs text-slate-600 mb-1 block">Semester</span>
             <select
               value={semester}
               onChange={(e) => { setSemester(Number(e.target.value)); setStatus('idle'); }}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
             >
               {SEMESTERS.map((s) => <option key={s} value={s}>Semester {s}</option>)}
             </select>

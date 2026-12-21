@@ -40,11 +40,11 @@ const BlogPost = () => {
         fetchPost();
     }, [slug]);
 
-    if (loading) return <div className="min-h-screen bg-ink-950"><PublicHeader /><div className="py-32 flex justify-center"><Loader /></div></div>;
-    if (!post) return <div className="min-h-screen bg-ink-950 text-white"><PublicHeader /><div className="text-center py-32 text-xl">Post not found</div></div>;
+    if (loading) return <div className="min-h-screen bg-[#FAF7F2]"><PublicHeader /><div className="py-32 flex justify-center"><Loader /></div></div>;
+    if (!post) return <div className="min-h-screen bg-[#FAF7F2] text-slate-900"><PublicHeader /><div className="text-center py-32 text-xl">Post not found</div></div>;
 
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter pb-20">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter pb-20">
             <PublicHeader />
             
             <article className="max-w-4xl mx-auto px-4 sm:px-6 mt-12">
@@ -57,21 +57,27 @@ const BlogPost = () => {
                     </h1>
                     <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-400">
                         <span className="flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-full bg-ink-800 flex items-center justify-center">👤</div>
+                            <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">👤</div>
                             {post.author || 'Admin'}
                         </span>
                         <span>•</span>
-                        <span>{new Date(post.date).toLocaleDateString()}</span>
+                        <span>
+                            {new Date(post.createdAt || post.date || Date.now()).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            })}
+                        </span>
                         <span>•</span>
-                        <span>{post.readTime || '5 min read'}</span>
+                        <span>{post.readTimeMinutes ? `${post.readTimeMinutes} min read` : (post.readTime || '5 min read')}</span>
                         <span>•</span>
                         <span>👁️ {post.views || 0} views</span>
                     </div>
                 </header>
 
-                {post.coverImage && (
+                {(post.coverImageUrl || post.coverImage) && (
                     <div className="mb-12 rounded-2xl overflow-hidden glass border-none">
-                        <img src={post.coverImage} alt={post.title} className="w-full h-auto object-cover max-h-[500px]" />
+                        <img src={post.coverImageUrl || post.coverImage} alt={post.title} className="w-full h-auto object-cover max-h-[500px]" />
                     </div>
                 )}
 
@@ -80,14 +86,14 @@ const BlogPost = () => {
                     dangerouslySetInnerHTML={{ __html: post.content }}
                 />
 
-                <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div className="mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div className="flex gap-2">
                         <span className="text-gray-400">Share this post:</span>
                         <button onClick={() => {navigator.clipboard.writeText(window.location.href); alert('Link copied!');}} className="text-brand-400 hover:text-brand-300 transition-colors">
                             Copy Link
                         </button>
                     </div>
-                    <Link to="/blog" className="glass px-6 py-2 rounded-lg hover:bg-white/5 transition-colors">
+                    <Link to="/blog" className="glass px-6 py-2 rounded-lg hover:bg-white transition-colors">
                         &larr; Back to Blog
                     </Link>
                 </div>

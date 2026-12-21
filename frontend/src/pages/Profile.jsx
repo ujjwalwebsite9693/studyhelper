@@ -88,11 +88,11 @@ export default function Profile() {
       <Navbar />
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
         {!firstLogin && (
-          <Link to="/dashboard" className="text-sm text-white/50 hover:text-white/80">← Back to dashboard</Link>
+          <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">← Back to dashboard</Link>
         )}
 
         {firstLogin && (
-          <div className="glass rounded-xl p-4 mb-4 border-l-4 border-l-brand-500 text-sm text-white/70">
+          <div className="glass rounded-xl p-4 mb-4 border-l-4 border-l-brand-500 text-sm text-slate-600">
             Welcome! Take a moment to confirm your details and add a profile photo — you can change your
             semester here anytime new content is released.
           </div>
@@ -105,38 +105,38 @@ export default function Profile() {
             <img
               src={dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'S')}&background=4f46e5&color=fff`}
               alt="dp"
-              className="h-20 w-20 rounded-full object-cover border border-white/10"
+              className="h-20 w-20 rounded-full object-cover border border-slate-200"
             />
-            <label className="text-sm px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 transition cursor-pointer">
+            <label className="text-sm px-3 py-2 rounded-lg border border-slate-200 hover:bg-white transition cursor-pointer">
               {uploading ? 'Uploading…' : 'Change photo'}
               <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} disabled={uploading} />
             </label>
           </div>
 
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Full name</span>
+            <span className="text-xs text-slate-600 mb-1 block">Full name</span>
             <input
               value={name} onChange={(e) => setName(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
             />
           </label>
 
           <div className="grid grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-xs text-white/60 mb-1 block">Branch</span>
-              <select value={branch} onChange={(e) => setBranch(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
+              <span className="text-xs text-slate-600 mb-1 block">Branch</span>
+              <select value={branch} onChange={(e) => setBranch(e.target.value)} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
                 {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
               </select>
             </label>
             <label className="block">
-              <span className="text-xs text-white/60 mb-1 block">Semester</span>
-              <select value={semester} onChange={(e) => setSemester(Number(e.target.value))} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
+              <span className="text-xs text-slate-600 mb-1 block">Semester</span>
+              <select value={semester} onChange={(e) => setSemester(Number(e.target.value))} className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400">
                 {SEMESTERS.map((s) => <option key={s} value={s}>Semester {s}</option>)}
               </select>
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-sm text-white/50">
+          <div className="grid grid-cols-2 gap-4 text-sm text-slate-500">
             <div>
               <span className="text-xs block">Board Reg. No.</span>
               <span>{student?.boardRegNo}</span>
@@ -177,16 +177,16 @@ export default function Profile() {
               <input
                 required type="password" placeholder="Current password"
                 value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
               />
               <input
                 required type="password" placeholder="New password" minLength={4}
                 value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
               />
               <button
                 type="submit" disabled={changingPassword}
-                className="w-full rounded-xl py-2.5 font-medium border border-white/10 hover:bg-white/5 transition disabled:opacity-50"
+                className="w-full rounded-xl py-2.5 font-medium border border-slate-200 hover:bg-white transition disabled:opacity-50"
               >
                 {changingPassword ? 'Updating…' : 'Update password'}
               </button>

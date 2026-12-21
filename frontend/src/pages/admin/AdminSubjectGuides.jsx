@@ -49,7 +49,16 @@ export default function AdminSubjectGuides() {
 
   function load() {
     setLoading(true);
-    adminApi.get('/subjects/admin/all').then((res) => setGuides(res.data)).finally(() => setLoading(false));
+    adminApi.get('/subjects/admin/all')
+      .then((res) => {
+        const list = Array.isArray(res.data) ? res.data : (res.data?.guides || res.data?.subjects || []);
+        setGuides(list);
+      })
+      .catch((err) => {
+        console.error('Failed to load guides:', err);
+        setGuides([]);
+      })
+      .finally(() => setLoading(false));
   }
   useEffect(load, []);
 
@@ -163,7 +172,7 @@ export default function AdminSubjectGuides() {
   return (
     <div className="pb-20">
       <h1 className="font-display text-2xl font-bold">Subject Guides</h1>
-      <p className="text-white/50 text-sm mt-1">Create comprehensive study material for subjects.</p>
+      <p className="text-slate-500 text-sm mt-1">Create comprehensive study material for subjects.</p>
 
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 space-y-4">
         
@@ -173,12 +182,12 @@ export default function AdminSubjectGuides() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input required placeholder="Title" value={title} onChange={handleTitleChange} className="input-field" />
             <input required placeholder="Slug" value={slug} onChange={(e) => setSlug(e.target.value)} className="input-field" />
-            <select value={branch} onChange={(e) => setBranch(e.target.value)} className="input-field [&>option]:bg-ink-900">
+            <select value={branch} onChange={(e) => setBranch(e.target.value)} className="input-field [&>option]:bg-[#F3EFE6]">
               <option value="CSE">CSE</option>
               <option value="IT">IT</option>
               <option value="BOTH">BOTH</option>
             </select>
-            <select value={semester} onChange={(e) => setSemester(e.target.value)} className="input-field [&>option]:bg-ink-900">
+            <select value={semester} onChange={(e) => setSemester(e.target.value)} className="input-field [&>option]:bg-[#F3EFE6]">
               {[1,2,3,4,5,6].map(s => <option key={s} value={s}>Semester {s}</option>)}
             </select>
           </div>
@@ -186,8 +195,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Introduction */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('intro')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('intro')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Introduction {openSection.intro ? '▼' : '▶'}
           </button>
           {openSection.intro && (
@@ -198,8 +207,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Key Concepts */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('concepts')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('concepts')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Key Concepts ({keyConcepts.length}) {openSection.concepts ? '▼' : '▶'}
           </button>
           {openSection.concepts && (
@@ -219,8 +228,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Chapters */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('chapters')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('chapters')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Chapters ({chapters.length}) {openSection.chapters ? '▼' : '▶'}
           </button>
           {openSection.chapters && (
@@ -235,7 +244,7 @@ export default function AdminSubjectGuides() {
                     <button type="button" onClick={() => removeArrItem(chapters, setChapters, i)} className="text-red-400">✕</button>
                   </div>
                   <div className="pl-4 border-l-2 border-brand-500/30">
-                    <p className="text-xs text-white/50 mb-2">Key Points:</p>
+                    <p className="text-xs text-slate-500 mb-2">Key Points:</p>
                     {ch.keyPoints.map((kp, j) => (
                       <div key={j} className="flex gap-2 mb-2">
                         <input value={kp} onChange={(e) => {
@@ -254,7 +263,7 @@ export default function AdminSubjectGuides() {
                       const newChs = [...chapters];
                       newChs[i].keyPoints.push('');
                       setChapters(newChs);
-                    }} className="text-xs border border-white/20 px-2 py-1 rounded">+ Point</button>
+                    }} className="text-xs border border-blue-200 px-2 py-1 rounded">+ Point</button>
                   </div>
                 </div>
               ))}
@@ -264,8 +273,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Important Questions */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('questions')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('questions')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Important Questions ({importantQuestions.length}) {openSection.questions ? '▼' : '▶'}
           </button>
           {openSection.questions && (
@@ -276,14 +285,14 @@ export default function AdminSubjectGuides() {
                   <button type="button" onClick={() => removeArrItem(importantQuestions, setImportantQuestions, i)} className="text-red-400 px-2">✕</button>
                 </div>
               ))}
-              <button type="button" onClick={() => addArrItem(setImportantQuestions, '')} className="text-sm border border-white/20 px-3 py-1.5 rounded">+ Add Question</button>
+              <button type="button" onClick={() => addArrItem(setImportantQuestions, '')} className="text-sm border border-blue-200 px-3 py-1.5 rounded">+ Add Question</button>
             </div>
           )}
         </div>
 
         {/* MCQs */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('mcqs')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('mcqs')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             MCQs ({mcqs.length}) {openSection.mcqs ? '▼' : '▶'}
           </button>
           {openSection.mcqs && (
@@ -302,7 +311,7 @@ export default function AdminSubjectGuides() {
                     ))}
                   </div>
                   <div className="flex gap-2">
-                    <select value={mcq.correctIndex} onChange={(e) => updateArr(mcqs, setMcqs, i, 'correctIndex', Number(e.target.value))} className="input-field py-1.5 w-32 [&>option]:bg-ink-900">
+                    <select value={mcq.correctIndex} onChange={(e) => updateArr(mcqs, setMcqs, i, 'correctIndex', Number(e.target.value))} className="input-field py-1.5 w-32 [&>option]:bg-[#F3EFE6]">
                       {[0,1,2,3].map(idx => <option key={idx} value={idx}>Correct: Opt {idx+1}</option>)}
                     </select>
                     <input placeholder="Explanation (optional)" value={mcq.explanation || ''} onChange={(e) => updateArr(mcqs, setMcqs, i, 'explanation', e.target.value)} className="input-field py-1.5 flex-1" />
@@ -315,32 +324,32 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Exam Info */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('examInfo')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('examInfo')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Exam Info {openSection.examInfo ? '▼' : '▶'}
           </button>
           {openSection.examInfo && (
             <div className="p-4 bg-black/20 space-y-4">
               <div>
-                <label className="text-xs text-white/50 block mb-1">Previous Year Context</label>
+                <label className="text-xs text-slate-500 block mb-1">Previous Year Context</label>
                 <textarea value={previousYearContext} onChange={(e) => setPreviousYearContext(e.target.value)} className="input-field" rows={2} />
               </div>
               <div>
-                <label className="text-xs text-white/50 block mb-1">Exam Tips (dynamic list)</label>
+                <label className="text-xs text-slate-500 block mb-1">Exam Tips (dynamic list)</label>
                 {examTips.map((tip, i) => (
                   <div key={i} className="flex gap-2 mb-2">
                     <input value={tip} onChange={(e) => updateArr(examTips, setExamTips, i, null, e.target.value)} className="input-field py-1" />
                     <button type="button" onClick={() => removeArrItem(examTips, setExamTips, i)} className="text-red-400">✕</button>
                   </div>
                 ))}
-                <button type="button" onClick={() => addArrItem(setExamTips, '')} className="text-xs border border-white/20 px-2 py-1 rounded">+ Tip</button>
+                <button type="button" onClick={() => addArrItem(setExamTips, '')} className="text-xs border border-blue-200 px-2 py-1 rounded">+ Tip</button>
               </div>
               <div>
-                <label className="text-xs text-white/50 block mb-1">Syllabus Relevance</label>
+                <label className="text-xs text-slate-500 block mb-1">Syllabus Relevance</label>
                 <textarea value={syllabusRelevance} onChange={(e) => setSyllabusRelevance(e.target.value)} className="input-field" rows={2} />
               </div>
               <div>
-                <label className="text-xs text-white/50 block mb-1">PDF Contents description</label>
+                <label className="text-xs text-slate-500 block mb-1">PDF Contents description</label>
                 <textarea value={pdfContents} onChange={(e) => setPdfContents(e.target.value)} className="input-field" rows={2} />
               </div>
             </div>
@@ -348,8 +357,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* FAQs */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('faqs')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('faqs')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             FAQs ({faqs.length}) {openSection.faqs ? '▼' : '▶'}
           </button>
           {openSection.faqs && (
@@ -369,8 +378,8 @@ export default function AdminSubjectGuides() {
         </div>
 
         {/* Related & Examples */}
-        <div className="border border-white/10 rounded-lg overflow-hidden">
-          <button type="button" onClick={() => toggleSection('related')} className="w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 font-medium">
+        <div className="border border-slate-200 rounded-lg overflow-hidden">
+          <button type="button" onClick={() => toggleSection('related')} className="w-full text-left px-4 py-3 bg-white hover:bg-blue-50/80 font-medium">
             Related Topics &amp; Examples {openSection.related ? '▼' : '▶'}
           </button>
           {openSection.related && (
@@ -384,7 +393,7 @@ export default function AdminSubjectGuides() {
                     <button type="button" onClick={() => removeArrItem(relatedTopics, setRelatedTopics, i)} className="text-red-400">✕</button>
                   </div>
                 ))}
-                <button type="button" onClick={() => addArrItem(setRelatedTopics, {title:'', slug:''})} className="text-xs border border-white/20 px-2 py-1 rounded">+ Topic</button>
+                <button type="button" onClick={() => addArrItem(setRelatedTopics, {title:'', slug:''})} className="text-xs border border-blue-200 px-2 py-1 rounded">+ Topic</button>
               </div>
 
               <div>
@@ -398,7 +407,7 @@ export default function AdminSubjectGuides() {
                     <button type="button" onClick={() => removeArrItem(examples, setExamples, i)} className="text-red-400 px-2">✕</button>
                   </div>
                 ))}
-                <button type="button" onClick={() => addArrItem(setExamples, {title:'', content:''})} className="text-xs border border-white/20 px-2 py-1 rounded">+ Example</button>
+                <button type="button" onClick={() => addArrItem(setExamples, {title:'', content:''})} className="text-xs border border-blue-200 px-2 py-1 rounded">+ Example</button>
               </div>
             </div>
           )}
@@ -410,7 +419,7 @@ export default function AdminSubjectGuides() {
             {submitting ? 'Saving…' : editingId ? 'Save Changes' : 'Create Guide'}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm} className="rounded-lg px-5 py-2.5 border border-white/10 hover:bg-white/5 transition">
+            <button type="button" onClick={resetForm} className="rounded-lg px-5 py-2.5 border border-slate-200 hover:bg-white transition">
               Cancel Edit
             </button>
           )}
@@ -424,19 +433,19 @@ export default function AdminSubjectGuides() {
             <div key={g._id} className="glass rounded-xl p-4 flex flex-col justify-between gap-3">
               <div>
                 <h3 className="font-semibold">{g.title}</h3>
-                <div className="flex flex-wrap gap-2 text-xs mt-2 text-white/60">
-                  <span className="bg-white/5 px-2 py-0.5 rounded border border-white/5">{g.branch}</span>
-                  <span className="bg-white/5 px-2 py-0.5 rounded border border-white/5">Sem {g.semester}</span>
+                <div className="flex flex-wrap gap-2 text-xs mt-2 text-slate-600">
+                  <span className="bg-white px-2 py-0.5 rounded border border-slate-200/70">{g.branch}</span>
+                  <span className="bg-white px-2 py-0.5 rounded border border-slate-200/70">Sem {g.semester}</span>
                   <span className="truncate max-w-[150px]">{g.slug}</span>
                 </div>
               </div>
-              <div className="flex gap-2 shrink-0 justify-end pt-2 border-t border-white/5">
-                <button onClick={() => startEdit(g)} className="text-xs px-4 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+              <div className="flex gap-2 shrink-0 justify-end pt-2 border-t border-slate-200/70">
+                <button onClick={() => startEdit(g)} className="text-xs px-4 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                 <button onClick={() => handleDelete(g._id)} className="text-xs px-4 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
               </div>
             </div>
           ))}
-          {guides.length === 0 && <p className="text-white/40 text-sm col-span-2">No subject guides found.</p>}
+          {guides.length === 0 && <p className="text-slate-400 text-sm col-span-2">No subject guides found.</p>}
         </div>
       )}
 

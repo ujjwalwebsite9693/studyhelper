@@ -40,21 +40,21 @@ export default function Login() {
         <h1 className="font-display text-2xl font-bold">
           Welcome <span className="text-gradient">back</span>
         </h1>
-        <p className="text-white/50 text-sm mt-1">Log in with your board registered email.</p>
+        <p className="text-slate-500 text-sm mt-1">Log in with your board registered email.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Board Registered Email</span>
+            <span className="text-xs text-slate-600 mb-1 block">Board Registered Email</span>
             <input
               required type="email" value={boardEmail} onChange={(e) => setBoardEmail(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
             />
           </label>
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Password</span>
+            <span className="text-xs text-slate-600 mb-1 block">Password</span>
             <input
               required type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 transition"
             />
           </label>
           <button
@@ -65,11 +65,11 @@ export default function Login() {
           </button>
         </form>
 
-        <p className="text-sm text-white/50 mt-5 text-center">
+        <p className="text-sm text-slate-500 mt-5 text-center">
           New here? <Link to="/register" className="text-brand-300 hover:underline">Create an account</Link>
         </p>
-        <p className="text-xs text-white/30 mt-4 text-center">
-          <Link to="/admin/login" className="hover:text-white/50">Admin login</Link>
+        <p className="text-xs text-slate-400 mt-4 text-center">
+          <Link to="/admin/login" className="hover:text-slate-500">Admin login</Link>
         </p>
       </div>
       </div>

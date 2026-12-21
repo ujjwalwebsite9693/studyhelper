@@ -66,12 +66,12 @@ export default function QuickDownloads() {
     <div className="glass rounded-2xl p-4 sm:p-5 grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
       {/* Routine */}
       <div>
-        <p className="text-xs text-white/50 mb-2">📅 Download Class Routine</p>
+        <p className="text-xs text-slate-500 mb-2">📅 Download Class Routine</p>
         <div className="flex gap-2">
-          <select value={branch} onChange={(e) => setBranch(e.target.value)} className="bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-sm outline-none focus:border-brand-400">
+          <select value={branch} onChange={(e) => setBranch(e.target.value)} className="bg-white border border-slate-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-brand-400">
             {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
-          <select value={semester} onChange={(e) => setSemester(Number(e.target.value))} className="bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-sm outline-none focus:border-brand-400">
+          <select value={semester} onChange={(e) => setSemester(Number(e.target.value))} className="bg-white border border-slate-200 rounded-lg px-2 py-2 text-sm outline-none focus:border-brand-400">
             {SEMESTERS.map((s) => <option key={s} value={s}>Sem {s}</option>)}
           </select>
           <button
@@ -85,12 +85,12 @@ export default function QuickDownloads() {
 
       {/* Result */}
       <div>
-        <p className="text-xs text-white/50 mb-2">📄 Download Result</p>
+        <p className="text-xs text-slate-500 mb-2">📄 Download Result</p>
         <div className="flex gap-2">
           <input
             value={rollNumber} onChange={(e) => { setRollNumber(e.target.value); setResultStatus('idle'); }}
             placeholder="Enter roll number"
-            className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400"
+            className="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-400"
           />
           <button
             onClick={handleResult} disabled={resultStatus === 'loading'}

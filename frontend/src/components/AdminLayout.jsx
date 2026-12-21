@@ -25,10 +25,10 @@ export default function AdminLayout() {
         <div>
           <div className="font-display font-bold text-lg mb-1 px-2">
             HUB<span className="text-gradient">STUDY</span>
-            <span className="block text-[10px] tracking-widest text-white/40 font-normal">ADMIN</span>
+            <span className="block text-[10px] tracking-widest text-slate-400 font-normal">ADMIN</span>
           </div>
           {username && (
-            <p className="px-2 mb-5 text-xs text-white/40 truncate">
+            <p className="px-2 mb-5 text-xs text-slate-400 truncate">
               {username} · <span className={isSuperAdmin ? 'text-amber-400' : ''}>{role === 'superadmin' ? 'Super Admin' : 'Admin'}</span>
             </p>
           )}
@@ -39,7 +39,7 @@ export default function AdminLayout() {
                 to={l.to}
                 end={l.end}
                 className={({ isActive }) =>
-                  `px-3 py-2 rounded-lg text-sm transition ${isActive ? 'bg-brand-600/30 text-white' : 'text-white/60 hover:bg-white/5'}`
+                  `px-3 py-2 rounded-lg text-sm transition ${isActive ? 'bg-brand-600/30 text-white' : 'text-slate-600 hover:bg-white'}`
                 }
               >
                 {l.label}
@@ -59,7 +59,7 @@ export default function AdminLayout() {
         </div>
         <button
           onClick={() => { logout(); navigate('/admin/login'); }}
-          className="hidden md:block text-sm px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 transition"
+          className="hidden md:block text-sm px-3 py-2 rounded-lg border border-slate-200 hover:bg-white transition"
         >
           Logout
         </button>

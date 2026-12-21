@@ -22,7 +22,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           {student && (
             <>
-              <span className="hidden sm:block text-sm text-white/60">
+              <span className="hidden sm:block text-sm text-slate-600">
                 {student.branch} · Sem {student.semester}
               </span>
               <Link to="/notices" className="relative" title="Notices">
@@ -39,12 +39,12 @@ export default function Navbar() {
                 <img
                   src={student.dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(student.name)}&background=4f46e5&color=fff`}
                   alt="profile"
-                  className="h-9 w-9 rounded-full object-cover border border-white/10"
+                  className="h-9 w-9 rounded-full object-cover border border-slate-200"
                 />
               </Link>
               <button
                 onClick={() => { logout(); navigate('/login'); }}
-                className="text-sm px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition"
+                className="text-sm px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white transition"
               >
                 Logout
               </button>

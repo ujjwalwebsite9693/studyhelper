@@ -9,7 +9,7 @@ export default function AuthHeader() {
         <Link to="/" className="font-display font-bold text-lg tracking-tight">
           HUB<span className="text-gradient">STUDY</span>
         </Link>
-        <Link to="/" className="text-sm px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition">
+        <Link to="/" className="text-sm px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white transition">
           ← Back to home
         </Link>
       </div>

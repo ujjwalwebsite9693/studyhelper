@@ -65,7 +65,7 @@ export default function Dashboard() {
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold">Hey, {student?.name?.split(' ')[0]} 👋</h1>
-            <p className="text-white/50 text-sm mt-1">
+            <p className="text-slate-500 text-sm mt-1">
               {student?.branch} · Semester {student?.semester} — here's everything available for you.
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function Dashboard() {
               <span className="text-xl">🔥</span>
               <div>
                 <p className="text-sm font-semibold leading-none">{student.loginStreak} day streak</p>
-                <p className="text-xs text-white/40 mt-0.5">Keep it going!</p>
+                <p className="text-xs text-slate-400 mt-0.5">Keep it going!</p>
               </div>
             </div>
           )}
@@ -84,19 +84,19 @@ export default function Dashboard() {
           <input
             value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Search everything for your semester — e.g. 'DBMS notes', 'unit 3 pyq'…"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-400"
+            className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-400"
           />
           {searchResults !== null && (
             <div className="absolute z-30 mt-2 w-full glass rounded-xl p-2 max-h-80 overflow-y-auto">
-              {searchResults.length === 0 && <p className="text-white/40 text-sm px-3 py-2">No matches found.</p>}
+              {searchResults.length === 0 && <p className="text-slate-400 text-sm px-3 py-2">No matches found.</p>}
               {searchResults.map((item) => (
                 <button
                   key={item._id}
                   onClick={() => navigate(`/section/${item.type}`)}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 flex items-center justify-between gap-2"
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white flex items-center justify-between gap-2"
                 >
                   <span className="text-sm truncate">{item.title}</span>
-                  <span className="text-xs text-white/40 shrink-0">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</span>
+                  <span className="text-xs text-slate-400 shrink-0">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</span>
                 </button>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function Dashboard() {
           <StatCard label="Your branch" value={student?.branch} />
           <StatCard label="Your semester" value={student?.semester} />
           <Link to="/result" className="glass rounded-xl p-4 flex flex-col justify-between hover:border-brand-500/40 transition">
-            <span className="text-xs text-white/50">Result</span>
+            <span className="text-xs text-slate-500">Result</span>
             <span className="font-semibold text-brand-300 mt-2">Download →</span>
           </Link>
           <button
@@ -116,7 +116,7 @@ export default function Dashboard() {
             disabled={!routine}
             className="glass rounded-xl p-4 flex flex-col justify-between hover:border-brand-500/40 transition text-left disabled:opacity-50"
           >
-            <span className="text-xs text-white/50">Class Routine</span>
+            <span className="text-xs text-slate-500">Class Routine</span>
             <span className="font-semibold text-brand-300 mt-2">{routine ? 'Download →' : 'Not uploaded yet'}</span>
           </button>
         </div>
@@ -126,9 +126,9 @@ export default function Dashboard() {
             <h2 className="font-display font-semibold text-lg mb-3 flex items-center gap-2">📌 Must read</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {pinned.map((item) => (
-                <Link key={item._id} to={`/section/${item.type}`} className="glass rounded-xl p-4 border-l-4 border-l-amber-400 hover:bg-white/5 transition">
+                <Link key={item._id} to={`/section/${item.type}`} className="glass rounded-xl p-4 border-l-4 border-l-amber-400 hover:bg-white transition">
                   <p className="text-sm font-medium truncate">{item.title}</p>
-                  <p className="text-xs text-white/40 mt-1">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</p>
+                  <p className="text-xs text-slate-400 mt-1">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</p>
                 </Link>
               ))}
             </div>
@@ -144,7 +144,7 @@ export default function Dashboard() {
               {recentDownloads.map((d, i) => (
                 <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                   <span className="truncate">{d.title}</span>
-                  <span className="text-white/40 text-xs shrink-0 ml-3">{new Date(d.downloadedAt).toLocaleDateString()}</span>
+                  <span className="text-slate-400 text-xs shrink-0 ml-3">{new Date(d.downloadedAt).toLocaleDateString()}</span>
                 </div>
               ))}
             </div>
@@ -164,9 +164,9 @@ export default function Dashboard() {
                 >
                   <span className="text-2xl">{t.icon}</span>
                   <span className="text-sm font-medium">{t.label}</span>
-                  <span className="text-xs text-white/40">{counts[t.key] || 0} available</span>
+                  <span className="text-xs text-slate-400">{counts[t.key] || 0} available</span>
                   {p && p.total > 0 && (
-                    <div className="h-1 rounded-full bg-white/10 overflow-hidden mt-1">
+                    <div className="h-1 rounded-full bg-blue-50/80 overflow-hidden mt-1">
                       <div className="h-full btn-primary rounded-full" style={{ width: `${Math.min(100, (p.completed / p.total) * 100)}%` }} />
                     </div>
                   )}
@@ -183,7 +183,7 @@ export default function Dashboard() {
 function StatCard({ label, value }) {
   return (
     <div className="glass rounded-xl p-4">
-      <span className="text-xs text-white/50">{label}</span>
+      <span className="text-xs text-slate-500">{label}</span>
       <p className="font-display text-2xl font-bold mt-1">{value ?? '—'}</p>
     </div>
   );

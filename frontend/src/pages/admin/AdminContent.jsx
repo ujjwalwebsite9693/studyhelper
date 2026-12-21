@@ -180,10 +180,10 @@ export default function AdminContent() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="font-display text-2xl font-bold">Manage Content</h1>
         <div className="flex gap-2">
-          <button onClick={() => setBulkMode((v) => !v)} className="text-xs px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5">
+          <button onClick={() => setBulkMode((v) => !v)} className="text-xs px-3 py-2 rounded-lg border border-slate-200 hover:bg-white">
             {bulkMode ? 'Single upload' : 'Bulk upload'}
           </button>
-          <button onClick={downloadCsv} className="text-xs px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5">
+          <button onClick={downloadCsv} className="text-xs px-3 py-2 rounded-lg border border-slate-200 hover:bg-white">
             Export CSV
           </button>
         </div>
@@ -193,13 +193,13 @@ export default function AdminContent() {
         <form onSubmit={handleBulkSubmit} className="glass rounded-2xl p-6 mt-6 grid sm:grid-cols-2 gap-4">
           <h2 className="sm:col-span-2 font-semibold">Bulk upload PDFs (filename becomes the title)</h2>
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Category</span>
+            <span className="text-xs text-slate-600 mb-1 block">Category</span>
             <select value={bulkForm.type} onChange={(e) => setBulkForm((f) => ({ ...f, type: e.target.value }))} className={inputCls}>
               {CONTENT_TYPES.filter((t) => t.key !== 'ytlink').map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
             </select>
           </label>
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Subject (optional, applies to all)</span>
+            <span className="text-xs text-slate-600 mb-1 block">Subject (optional, applies to all)</span>
             <input value={bulkForm.subject} onChange={(e) => setBulkForm((f) => ({ ...f, subject: e.target.value }))} className={inputCls} />
           </label>
 
@@ -218,7 +218,7 @@ export default function AdminContent() {
           />
 
           <label className="block sm:col-span-2">
-            <span className="text-xs text-white/60 mb-1 block">
+            <span className="text-xs text-slate-600 mb-1 block">
               PDF files (up to 20, max {MAX_PDF_LABEL} each) —{' '}
               <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:underline">
                 compress a file first
@@ -238,7 +238,7 @@ export default function AdminContent() {
               className={inputCls}
             />
             {bulkFiles.length > 0 && (
-              <p className="text-xs text-white/40 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 {bulkFiles.length} file(s) × {bulkForm.branches.length} branch(es) × {bulkForm.semesters.length} semester(s) = {bulkFiles.length * bulkForm.branches.length * bulkForm.semesters.length} entries
               </p>
             )}
@@ -252,11 +252,11 @@ export default function AdminContent() {
           <h2 className="sm:col-span-2 font-semibold">{editingId ? 'Edit resource' : 'Upload new resource'}</h2>
 
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Title</span>
+            <span className="text-xs text-slate-600 mb-1 block">Title</span>
             <input required value={form.title} onChange={(e) => update('title', e.target.value)} className={inputCls} />
           </label>
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Category</span>
+            <span className="text-xs text-slate-600 mb-1 block">Category</span>
             <select value={form.type} onChange={(e) => update('type', e.target.value)} className={inputCls} disabled={!!editingId}>
               {CONTENT_TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
             </select>
@@ -265,13 +265,13 @@ export default function AdminContent() {
           {editingId ? (
             <>
               <label className="block">
-                <span className="text-xs text-white/60 mb-1 block">Branch</span>
+                <span className="text-xs text-slate-600 mb-1 block">Branch</span>
                 <select value={form.branches[0]} onChange={(e) => update('branches', [e.target.value])} className={inputCls}>
                   {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs text-white/60 mb-1 block">Semester</span>
+                <span className="text-xs text-slate-600 mb-1 block">Semester</span>
                 <select value={form.semesters[0]} onChange={(e) => update('semesters', [Number(e.target.value)])} className={inputCls}>
                   {SEMESTERS.map((s) => <option key={s} value={s}>Semester {s}</option>)}
                 </select>
@@ -296,18 +296,18 @@ export default function AdminContent() {
           )}
 
           <label className="block">
-            <span className="text-xs text-white/60 mb-1 block">Subject (optional)</span>
+            <span className="text-xs text-slate-600 mb-1 block">Subject (optional)</span>
             <input value={form.subject} onChange={(e) => update('subject', e.target.value)} className={inputCls} />
           </label>
 
           {form.type === 'ytlink' ? (
             <label className="block">
-              <span className="text-xs text-white/60 mb-1 block">YouTube URL</span>
+              <span className="text-xs text-slate-600 mb-1 block">YouTube URL</span>
               <input required value={form.ytUrl} onChange={(e) => update('ytUrl', e.target.value)} className={inputCls} />
             </label>
           ) : (
             <label className="block">
-              <span className="text-xs text-white/60 mb-1 block">
+              <span className="text-xs text-slate-600 mb-1 block">
                 PDF file (max {MAX_PDF_LABEL}) {editingId && '— leave empty to keep current file'} —{' '}
                 <a href={COMPRESS_URL} target="_blank" rel="noopener noreferrer" className="text-brand-300 hover:underline">
                   compress it first
@@ -331,7 +331,7 @@ export default function AdminContent() {
           )}
 
           {!editingId && form.branches.length > 0 && form.semesters.length > 0 && (
-            <p className="sm:col-span-2 text-xs text-white/40 -mt-1">
+            <p className="sm:col-span-2 text-xs text-slate-400 -mt-1">
               This will create {form.branches.length * form.semesters.length} entr{form.branches.length * form.semesters.length === 1 ? 'y' : 'ies'}:{' '}
               {form.branches.flatMap((b) => form.semesters.map((s) => `${b} sem ${s}`)).join(', ')}
             </p>
@@ -342,7 +342,7 @@ export default function AdminContent() {
               {submitting ? 'Saving…' : editingId ? 'Save changes' : 'Upload'}
             </button>
             {editingId && (
-              <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-white/10 hover:bg-white/5 transition">
+              <button type="button" onClick={cancelEdit} className="rounded-lg px-5 py-2.5 border border-slate-200 hover:bg-white transition">
                 Cancel
               </button>
             )}
@@ -373,20 +373,20 @@ export default function AdminContent() {
                   {item.pinned && <span title="Must read">📌</span>}
                   {item.title}
                 </p>
-                <p className="text-xs text-white/40">
+                <p className="text-xs text-slate-400">
                   {item.branch} · Sem {item.semester} · {CONTENT_TYPES.find((t) => t.key === item.type)?.label} · {item.downloadCount} downloads
                 </p>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => togglePin(item._id)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">
+                <button onClick={() => togglePin(item._id)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
                   {item.pinned ? 'Unpin' : 'Pin'}
                 </button>
-                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                 <button onClick={() => handleDelete(item._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
               </div>
             </div>
           ))}
-          {items.length === 0 && <p className="text-white/40 text-sm">Nothing here yet.</p>}
+          {items.length === 0 && <p className="text-slate-400 text-sm">Nothing here yet.</p>}
         </div>
       )}
     </div>
@@ -396,14 +396,14 @@ export default function AdminContent() {
 function CheckboxGroup({ label, options, selected, onToggle, renderLabel }) {
   return (
     <div className="block">
-      <span className="text-xs text-white/60 mb-1 block">{label}</span>
+      <span className="text-xs text-slate-600 mb-1 block">{label}</span>
       <div className="flex flex-wrap gap-2">
         {options.map((opt) => {
           const checked = selected.includes(opt);
           return (
             <label
               key={opt}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm cursor-pointer transition ${checked ? 'border-brand-400 bg-brand-500/15 text-white' : 'border-white/10 text-white/60 hover:bg-white/5'}`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-sm cursor-pointer transition ${checked ? 'border-brand-400 bg-brand-500/15 text-white' : 'border-slate-200 text-slate-600 hover:bg-white'}`}
             >
               <input type="checkbox" checked={checked} onChange={() => onToggle(opt)} className="accent-brand-500" />
               {renderLabel ? renderLabel(opt) : opt}
@@ -415,4 +415,4 @@ function CheckboxGroup({ label, options, selected, onToggle, renderLabel }) {
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';

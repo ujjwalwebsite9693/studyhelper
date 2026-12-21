@@ -4,10 +4,10 @@ import PublicHeader from '../components/PublicHeader';
 
 const ContactUs = () => {
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter">
             <PublicHeader />
             
-            <div className="bg-ink-900 border-b border-white/5 py-20 px-4 text-center">
+            <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-20 px-4 text-center">
                 <h1 className="text-5xl font-bold font-sora mb-6 text-gradient">Get in Touch</h1>
                 <p className="text-gray-400 text-xl max-w-2xl mx-auto">
                     Have questions, suggestions, or found an issue? We'd love to hear from you.
@@ -67,7 +67,7 @@ const ContactUs = () => {
                         * We typically respond to queries within 24-48 hours.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/about" className="glass px-8 py-3 rounded-lg font-medium hover:bg-white/5 transition-colors">Read About Us</Link>
+                        <Link to="/about" className="glass px-8 py-3 rounded-lg font-medium hover:bg-white transition-colors">Read About Us</Link>
                         <Link to="/register" className="btn-primary">Join the Community</Link>
                     </div>
                 </div>

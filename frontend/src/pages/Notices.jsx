@@ -17,12 +17,12 @@ export default function Notices() {
     <div className="flex-1">
       <Navbar />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <Link to="/dashboard" className="text-sm text-white/50 hover:text-white/80">← Back to dashboard</Link>
+        <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">← Back to dashboard</Link>
         <h1 className="font-display text-2xl font-bold mt-2">Notices</h1>
 
         {loading ? <Loader /> : (
           <div className="mt-6 space-y-3">
-            {notices.length === 0 && <p className="text-white/40 text-sm">No notices yet.</p>}
+            {notices.length === 0 && <p className="text-slate-400 text-sm">No notices yet.</p>}
             {notices.map((n) => (
               <div
                 key={n._id}
@@ -33,9 +33,9 @@ export default function Notices() {
                     {n.pinned && <span className="text-xs">📌</span>}
                     <h4 className="font-semibold text-sm">{n.title}</h4>
                   </div>
-                  <span className="text-xs text-white/40">{new Date(n.createdAt).toLocaleDateString()}</span>
+                  <span className="text-xs text-slate-400">{new Date(n.createdAt).toLocaleDateString()}</span>
                 </div>
-                <p className="text-sm text-white/70 mt-1">{n.message}</p>
+                <p className="text-sm text-slate-600 mt-1">{n.message}</p>
               </div>
             ))}
           </div>

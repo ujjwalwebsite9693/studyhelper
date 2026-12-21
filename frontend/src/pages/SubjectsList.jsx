@@ -54,7 +54,7 @@ const SubjectsList = () => {
     }, [page, search, branch, semester, sort]);
 
     return (
-        <div className="min-h-screen bg-ink-950 text-white font-inter">
+        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter">
             <PublicHeader />
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="text-center mb-12">
@@ -69,7 +69,7 @@ const SubjectsList = () => {
                 <div className="glass rounded-xl p-4 mb-6">
                     <div className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
@@ -79,13 +79,13 @@ const SubjectsList = () => {
                                 placeholder="Search subjects..."
                                 value={searchInput}
                                 onChange={(e) => setSearchInput(e.target.value)}
-                                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-ink-800 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-brand-500/50"
+                                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500/50"
                             />
                         </div>
                         <select
                             value={branch}
                             onChange={(e) => setBranch(e.target.value)}
-                            className="px-3 py-2.5 rounded-lg bg-ink-800 border border-white/10 text-white focus:outline-none focus:border-brand-500/50"
+                            className="px-3 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-900 focus:outline-none focus:border-brand-500/50"
                         >
                             <option value="All">All Branches</option>
                             <option value="CSE">Computer Science (CSE)</option>
@@ -94,7 +94,7 @@ const SubjectsList = () => {
                         <select
                             value={semester}
                             onChange={(e) => setSemester(e.target.value)}
-                            className="px-3 py-2.5 rounded-lg bg-ink-800 border border-white/10 text-white focus:outline-none focus:border-brand-500/50"
+                            className="px-3 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-900 focus:outline-none focus:border-brand-500/50"
                         >
                             <option value="All">All Semesters</option>
                             {[1,2,3,4,5,6].map(sem => (
@@ -104,7 +104,7 @@ const SubjectsList = () => {
                         <select
                             value={sort}
                             onChange={(e) => setSort(e.target.value)}
-                            className="px-3 py-2.5 rounded-lg bg-ink-800 border border-white/10 text-white focus:outline-none focus:border-brand-500/50"
+                            className="px-3 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-900 focus:outline-none focus:border-brand-500/50"
                         >
                             <option value="Newest">Newest</option>
                             <option value="Oldest">Oldest</option>
@@ -131,7 +131,7 @@ const SubjectsList = () => {
                                             Sem {subject.semester}
                                         </span>
                                     </div>
-                                    <h3 className="text-xl font-sora font-bold mb-2 text-white group-hover:text-brand-300 transition-colors">
+                                    <h3 className="text-xl font-sora font-bold mb-2 text-slate-900 group-hover:text-brand-300 transition-colors">
                                         {subject.title}
                                     </h3>
                                     <p className="text-gray-400 text-sm mb-6 flex-1">
@@ -152,7 +152,7 @@ const SubjectsList = () => {
                                 <button 
                                     onClick={() => setPage(p => Math.max(1, p - 1))}
                                     disabled={page === 1}
-                                    className={`px-4 py-2 rounded-lg font-medium transition ${page === 1 ? 'border border-white/10 text-gray-500 cursor-not-allowed' : 'btn-primary text-white'}`}
+                                    className={`px-4 py-2 rounded-lg font-medium transition ${page === 1 ? 'border border-slate-200 text-gray-500 cursor-not-allowed' : 'btn-primary text-white'}`}
                                 >
                                     Previous
                                 </button>
@@ -160,7 +160,7 @@ const SubjectsList = () => {
                                 <button 
                                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                                     disabled={page === totalPages}
-                                    className={`px-4 py-2 rounded-lg font-medium transition ${page === totalPages ? 'border border-white/10 text-gray-500 cursor-not-allowed' : 'btn-primary text-white'}`}
+                                    className={`px-4 py-2 rounded-lg font-medium transition ${page === totalPages ? 'border border-slate-200 text-gray-500 cursor-not-allowed' : 'btn-primary text-white'}`}
                                 >
                                     Next
                                 </button>

@@ -57,7 +57,7 @@ export default function AdminManageAdmins() {
 
   if (!isSuperAdmin) {
     return (
-      <div className="glass rounded-xl p-6 text-white/60 text-sm">
+      <div className="glass rounded-xl p-6 text-slate-600 text-sm">
         Only a super admin can manage admin accounts.
       </div>
     );
@@ -66,19 +66,19 @@ export default function AdminManageAdmins() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Manage Admins</h1>
-      <p className="text-white/50 text-sm mt-1">Create and manage admin accounts. Only super admins can see this page.</p>
+      <p className="text-slate-500 text-sm mt-1">Create and manage admin accounts. Only super admins can see this page.</p>
 
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 grid sm:grid-cols-3 gap-4">
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Username</span>
+          <span className="text-xs text-slate-600 mb-1 block">Username</span>
           <input required value={form.username} onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Password (min 6 characters)</span>
+          <span className="text-xs text-slate-600 mb-1 block">Password (min 6 characters)</span>
           <input required type="password" minLength={6} value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} className={inputCls} />
         </label>
         <label className="block">
-          <span className="text-xs text-white/60 mb-1 block">Role</span>
+          <span className="text-xs text-slate-600 mb-1 block">Role</span>
           <select value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))} className={inputCls}>
             <option value="admin">Admin</option>
             <option value="superadmin">Super Admin</option>
@@ -96,13 +96,13 @@ export default function AdminManageAdmins() {
             <div key={a._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">{a.username}</p>
-                <p className="text-xs text-white/40">Added {new Date(a.createdAt).toLocaleDateString()}</p>
+                <p className="text-xs text-slate-400">Added {new Date(a.createdAt).toLocaleDateString()}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <select
                   value={a.role}
                   onChange={(e) => handleRoleChange(a._id, e.target.value)}
-                  className="bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-brand-400"
+                  className="bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none focus:border-brand-400"
                 >
                   <option value="admin">Admin</option>
                   <option value="superadmin">Super Admin</option>
@@ -111,11 +111,11 @@ export default function AdminManageAdmins() {
               </div>
             </div>
           ))}
-          {admins.length === 0 && <p className="text-white/40 text-sm">No admin accounts found.</p>}
+          {admins.length === 0 && <p className="text-slate-400 text-sm">No admin accounts found.</p>}
         </div>
       )}
     </div>
   );
 }
 
-const inputCls = 'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';
+const inputCls = 'w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400';

@@ -58,23 +58,23 @@ export default function AdminFaq() {
   return (
     <div>
       <h1 className="font-display text-2xl font-bold">Help &amp; FAQ</h1>
-      <p className="text-white/50 text-sm mt-1">Shown to every student on their Help &amp; Support page.</p>
+      <p className="text-slate-500 text-sm mt-1">Shown to every student on their Help &amp; Support page.</p>
 
       <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 space-y-3">
         <input
           required placeholder="Question" value={question} onChange={(e) => setQuestion(e.target.value)}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
         />
         <textarea
           required placeholder="Answer" value={answer} onChange={(e) => setAnswer(e.target.value)} rows={3}
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
+          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-400"
         />
         <div className="flex gap-3">
           <button type="submit" disabled={submitting} className="btn-primary rounded-lg px-5 py-2.5 font-medium hover:opacity-90 transition disabled:opacity-50">
             {submitting ? 'Saving…' : editingId ? 'Save changes' : 'Add FAQ'}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm} className="rounded-lg px-5 py-2.5 border border-white/10 hover:bg-white/5 transition">
+            <button type="button" onClick={resetForm} className="rounded-lg px-5 py-2.5 border border-slate-200 hover:bg-white transition">
               Cancel
             </button>
           )}
@@ -88,15 +88,15 @@ export default function AdminFaq() {
             <div key={f._id} className="glass rounded-lg p-3 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium">{f.question}</p>
-                <p className="text-xs text-white/50 mt-1">{f.answer}</p>
+                <p className="text-xs text-slate-500 mt-1">{f.answer}</p>
               </div>
               <div className="flex gap-2 shrink-0">
-                <button onClick={() => startEdit(f)} className="text-xs px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5">Edit</button>
+                <button onClick={() => startEdit(f)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
                 <button onClick={() => handleDelete(f._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
               </div>
             </div>
           ))}
-          {faqs.length === 0 && <p className="text-white/40 text-sm">No FAQs yet.</p>}
+          {faqs.length === 0 && <p className="text-slate-400 text-sm">No FAQs yet.</p>}
         </div>
       )}
     </div>
