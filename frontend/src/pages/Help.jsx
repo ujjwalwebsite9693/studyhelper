@@ -37,7 +37,7 @@ export default function Help() {
         <h2 className="font-semibold mt-8 mb-3">Frequently asked questions</h2>
         {loading ? <Loader /> : (
           <div className="space-y-2">
-            {faqs.length === 0 && <p className="text-slate-400 text-sm">No FAQs added yet — reach out on WhatsApp above.</p>}
+            {faqs.length === 0 && <p className="text-slate-600 text-sm">No FAQs added yet — reach out on WhatsApp above.</p>}
             {faqs.map((f, i) => (
               <div key={f._id} className="glass rounded-xl overflow-hidden">
                 <button
@@ -45,7 +45,7 @@ export default function Help() {
                   className="w-full text-left px-4 py-3 flex items-center justify-between gap-2"
                 >
                   <span className="text-sm font-medium">{f.question}</span>
-                  <span className="text-slate-400 shrink-0">{openIdx === i ? '−' : '+'}</span>
+                  <span className="text-slate-600 shrink-0">{openIdx === i ? '−' : '+'}</span>
                 </button>
                 {openIdx === i && <p className="px-4 pb-3 text-sm text-slate-600">{f.answer}</p>}
               </div>

@@ -25,10 +25,10 @@ export default function AdminLayout() {
         <div>
           <div className="font-display font-bold text-lg mb-1 px-2">
             HUB<span className="text-gradient">STUDY</span>
-            <span className="block text-[10px] tracking-widest text-slate-400 font-normal">ADMIN</span>
+            <span className="block text-[10px] tracking-widest text-slate-600 font-normal">ADMIN</span>
           </div>
           {username && (
-            <p className="px-2 mb-5 text-xs text-slate-400 truncate">
+            <p className="px-2 mb-5 text-xs text-slate-600 truncate">
               {username} · <span className={isSuperAdmin ? 'text-amber-700' : ''}>{role === 'superadmin' ? 'Super Admin' : 'Admin'}</span>
             </p>
           )}

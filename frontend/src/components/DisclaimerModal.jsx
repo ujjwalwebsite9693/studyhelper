@@ -56,7 +56,7 @@ export default function DisclaimerModal() {
                   <span className="text-sm font-bold text-slate-900 group-hover:text-brand-700 transition-colors">gpgaya.org</span>
                 </div>
               </div>
-              <span className="text-slate-400 group-hover:text-brand-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm font-bold">↗</span>
+              <span className="text-slate-600 group-hover:text-brand-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm font-bold">↗</span>
             </a>
 
             {/* Developer Profile Link */}
@@ -87,7 +87,7 @@ export default function DisclaimerModal() {
               <span>✓</span> I Understand & Continue
             </button>
             <div className="text-center sm:text-right">
-              <span className="text-xs text-slate-400 block">Developer Support:</span>
+              <span className="text-xs text-slate-600 block">Developer Support:</span>
               <a href={`mailto:${DISCLAIMER.contactEmail}`} className="text-xs font-medium text-brand-700 hover:underline">
                 {DISCLAIMER.contactEmail}
               </a>

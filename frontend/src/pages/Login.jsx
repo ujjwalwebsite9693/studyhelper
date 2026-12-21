@@ -68,7 +68,7 @@ export default function Login() {
         <p className="text-sm text-slate-500 mt-5 text-center">
           New here? <Link to="/register" className="text-brand-700 hover:underline">Create an account</Link>
         </p>
-        <p className="text-xs text-slate-400 mt-4 text-center">
+        <p className="text-xs text-slate-600 mt-4 text-center">
           <Link to="/admin/login" className="hover:text-slate-500">Admin login</Link>
         </p>
       </div>

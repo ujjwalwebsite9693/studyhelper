@@ -8,9 +8,9 @@ const PrivacyPolicy = () => {
             
             <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-16">
                 <h1 className="text-4xl md:text-5xl font-bold font-sora mb-4 text-gradient">Privacy Policy</h1>
-                <p className="text-gray-400 mb-10">Last Updated: October 2023</p>
+                <p className="text-slate-600 mb-10">Last Updated: October 2023</p>
 
-                <div className="prose prose-invert prose-lg max-w-none text-gray-300 prose-headings:font-sora prose-headings:text-slate-900 prose-a:text-brand-400 space-y-8">
+                <div className="prose prose-slate prose-lg max-w-none text-slate-700 prose-headings:font-sora prose-headings:text-slate-900 prose-a:text-brand-400 space-y-8">
                     
                     <section>
                         <h2>1. Introduction</h2>

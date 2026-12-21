@@ -183,7 +183,7 @@ export default function AdminTeam() {
                 <img src={m.photoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=4f46e5&color=fff`} className="h-9 w-9 rounded-lg object-cover" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{m.name}</p>
-                  <p className="text-xs text-slate-400 truncate">{m.roleBadge}</p>
+                  <p className="text-xs text-slate-600 truncate">{m.roleBadge}</p>
                 </div>
               </div>
               <div className="flex gap-2 shrink-0">
@@ -192,7 +192,7 @@ export default function AdminTeam() {
               </div>
             </div>
           ))}
-          {members.length === 0 && <p className="text-slate-400 text-sm">No team members yet.</p>}
+          {members.length === 0 && <p className="text-slate-600 text-sm">No team members yet.</p>}
         </div>
       )}
     </div>

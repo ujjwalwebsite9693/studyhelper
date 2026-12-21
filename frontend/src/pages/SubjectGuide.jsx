@@ -47,7 +47,7 @@ const SubjectGuide = () => {
                         <span className="bg-accent-500/20 text-sky-700 text-sm px-3 py-1 rounded-full">Semester {subject.semester}</span>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold font-sora mb-6 text-gradient">{subject.title}</h1>
-                    <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto">
+                    <p className="text-slate-600 text-lg md:text-xl max-w-3xl mx-auto">
                         Complete study guide, chapter-wise notes, previous year questions analysis, and important concepts.
                     </p>
                 </div>
@@ -58,7 +58,7 @@ const SubjectGuide = () => {
                 <aside className="w-full md:w-64 flex-shrink-0">
                     <div className="sticky top-24 glass p-6 rounded-xl">
                         <h3 className="font-sora font-bold text-lg mb-4 border-b border-slate-200 pb-2">Contents</h3>
-                        <nav className="flex flex-col gap-3 text-sm text-gray-400">
+                        <nav className="flex flex-col gap-3 text-sm text-slate-600">
                             <a href="#introduction" className="hover:text-brand-700 transition-colors">1. Introduction</a>
                             <a href="#chapters" className="hover:text-brand-700 transition-colors">2. Chapter-wise Notes</a>
                             <a href="#concepts" className="hover:text-brand-700 transition-colors">3. Key Concepts</a>
@@ -74,7 +74,7 @@ const SubjectGuide = () => {
                     {/* Introduction */}
                     <section id="introduction">
                         <h2 className="text-3xl font-sora font-bold mb-6">Introduction to {subject.title}</h2>
-                        <div className="prose prose-invert max-w-none text-gray-300 leading-relaxed">
+                        <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
                             {subject.introduction?.split('\n').map((para, idx) => (
                                 <p key={idx} className="mb-4">{para}</p>
                             )) || <p>Welcome to the comprehensive guide for {subject.title}.</p>}
@@ -97,8 +97,8 @@ const SubjectGuide = () => {
                                         </button>
                                         {activeChapter === idx && (
                                             <div className="p-6 border-t border-slate-200">
-                                                <p className="text-gray-300 mb-4">{chapter.summary}</p>
-                                                <ul className="list-disc pl-5 space-y-2 text-gray-400">
+                                                <p className="text-slate-700 mb-4">{chapter.summary}</p>
+                                                <ul className="list-disc pl-5 space-y-2 text-slate-600">
                                                     {chapter.keyPoints?.map((point, pIdx) => (
                                                         <li key={pIdx}>{point}</li>
                                                     ))}
@@ -119,7 +119,7 @@ const SubjectGuide = () => {
                                 {subject.concepts.map((concept, idx) => (
                                     <div key={idx} className="glass p-6 rounded-xl border-l-4 border-l-brand-500">
                                         <h3 className="text-lg font-bold mb-3">{concept.heading}</h3>
-                                        <p className="text-gray-400 text-sm">{concept.explanation}</p>
+                                        <p className="text-slate-600 text-sm">{concept.explanation}</p>
                                     </div>
                                 ))}
                             </div>
@@ -135,7 +135,7 @@ const SubjectGuide = () => {
                                     {subject.importantQuestions.map((q, idx) => (
                                         <li key={idx} className="flex gap-4">
                                             <span className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-sky-700 font-bold">{idx + 1}</span>
-                                            <p className="text-gray-300 mt-1">{q}</p>
+                                            <p className="text-slate-700 mt-1">{q}</p>
                                         </li>
                                     ))}
                                 </ul>
@@ -161,7 +161,7 @@ const SubjectGuide = () => {
                                                 
                                                 let btnClass = "w-full text-left p-4 rounded-lg border transition-all duration-200 flex items-center justify-between ";
                                                 if (!showResult) {
-                                                    btnClass += "border-slate-200 hover:border-brand-500 bg-[#F3EFE6] text-gray-200";
+                                                    btnClass += "border-slate-200 hover:border-brand-500 bg-[#F3EFE6] text-slate-800";
                                                 } else if (isCorrect) {
                                                     btnClass += "border-emerald-500 bg-emerald-500/20 text-emerald-700 font-medium shadow-sm shadow-emerald-500/20";
                                                 } else if (isSelected && !isCorrect) {
@@ -210,7 +210,7 @@ const SubjectGuide = () => {
                                             <span>{faqOpen === idx ? '−' : '+'}</span>
                                         </button>
                                         {faqOpen === idx && (
-                                            <div className="p-4 border-t border-slate-200/70 text-gray-400 bg-[#F3EFE6]/50">
+                                            <div className="p-4 border-t border-slate-200/70 text-slate-600 bg-[#F3EFE6]/50">
                                                 {faq.answer}
                                             </div>
                                         )}
@@ -224,7 +224,7 @@ const SubjectGuide = () => {
                     <section className="glass rounded-2xl p-10 text-center relative overflow-hidden mt-20">
                         <div className="absolute inset-0 bg-gradient-to-br from-brand-500/10 to-accent-500/10 pointer-events-none"></div>
                         <h2 className="text-3xl font-sora font-bold mb-4 relative z-10">Get Full Access to All Study Materials</h2>
-                        <p className="text-gray-300 mb-8 max-w-2xl mx-auto relative z-10">
+                        <p className="text-slate-700 mb-8 max-w-2xl mx-auto relative z-10">
                             Join HUB STUDY to download complete PDF notes, previous year questions, syllabus, and track your progress—all for free!
                         </p>
                         <div className="flex justify-center gap-4 relative z-10">

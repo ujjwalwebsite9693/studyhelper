@@ -28,7 +28,7 @@ export default function NoticeBanner() {
                 {n.pinned && <span className="text-xs">📌</span>}
                 <h4 className="font-semibold text-sm">{n.title}</h4>
               </div>
-              <span className="text-xs text-slate-400">{new Date(n.createdAt).toLocaleDateString()}</span>
+              <span className="text-xs text-slate-600">{new Date(n.createdAt).toLocaleDateString()}</span>
             </div>
             <p className="text-sm text-slate-600 mt-1">{n.message}</p>
           </div>

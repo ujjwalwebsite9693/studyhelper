@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="pt-6 border-t border-slate-200/70 text-center text-xs text-slate-400">
+        <div className="pt-6 border-t border-slate-200/70 text-center text-xs text-slate-600">
           <p>Copyright © {new Date().getFullYear()} HUB STUDY. Developed by <Link to="/developer" className="text-sky-700 hover:underline font-medium">{CONTACT.developer}</Link>.</p>
         </div>
       </div>

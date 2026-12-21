@@ -128,7 +128,7 @@ export default function AdminStudents() {
                     <img src={s.dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name)}&background=4f46e5&color=fff`} className="h-9 w-9 rounded-full object-cover" />
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{s.name}</p>
-                      <p className="text-xs text-slate-400 truncate">
+                      <p className="text-xs text-slate-600 truncate">
                         {s.boardEmail} · {s.branch} · Sem {s.semester} · Reg {s.boardRegNo} · {s.totalDownloads || 0} downloads · last login {s.lastLoginAt ? new Date(s.lastLoginAt).toLocaleDateString() : 'never'}
                       </p>
                     </div>
@@ -141,7 +141,7 @@ export default function AdminStudents() {
               )}
             </div>
           ))}
-          {filtered.length === 0 && <p className="text-slate-400 text-sm">No students found.</p>}
+          {filtered.length === 0 && <p className="text-slate-600 text-sm">No students found.</p>}
         </div>
       )}
     </div>

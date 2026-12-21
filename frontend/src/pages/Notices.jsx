@@ -22,7 +22,7 @@ export default function Notices() {
 
         {loading ? <Loader /> : (
           <div className="mt-6 space-y-3">
-            {notices.length === 0 && <p className="text-slate-400 text-sm">No notices yet.</p>}
+            {notices.length === 0 && <p className="text-slate-600 text-sm">No notices yet.</p>}
             {notices.map((n) => (
               <div
                 key={n._id}
@@ -33,7 +33,7 @@ export default function Notices() {
                     {n.pinned && <span className="text-xs">📌</span>}
                     <h4 className="font-semibold text-sm">{n.title}</h4>
                   </div>
-                  <span className="text-xs text-slate-400">{new Date(n.createdAt).toLocaleDateString()}</span>
+                  <span className="text-xs text-slate-600">{new Date(n.createdAt).toLocaleDateString()}</span>
                 </div>
                 <p className="text-sm text-slate-600 mt-1">{n.message}</p>
               </div>

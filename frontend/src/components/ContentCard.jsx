@@ -94,7 +94,7 @@ export default function ContentCard({ item, bookmarked: initialBookmarked, compl
           <button onClick={handleDownload} className="text-sm px-3 py-1.5 rounded-lg btn-primary font-medium hover:opacity-90 transition">
             {item.type === 'ytlink' ? 'Watch' : 'Download'}
           </button>
-          <button onClick={() => setShowReport((v) => !v)} title="Report a problem" className="text-xs text-slate-400 hover:text-red-300">
+          <button onClick={() => setShowReport((v) => !v)} title="Report a problem" className="text-xs text-slate-600 hover:text-red-300">
             🚩
           </button>
         </div>

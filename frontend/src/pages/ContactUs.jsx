@@ -9,7 +9,7 @@ const ContactUs = () => {
             
             <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-20 px-4 text-center">
                 <h1 className="text-5xl font-bold font-sora mb-6 text-gradient">Get in Touch</h1>
-                <p className="text-gray-400 text-xl max-w-2xl mx-auto">
+                <p className="text-slate-600 text-xl max-w-2xl mx-auto">
                     Have questions, suggestions, or found an issue? We'd love to hear from you.
                 </p>
             </div>
@@ -23,7 +23,7 @@ const ContactUs = () => {
                             📱
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">WhatsApp</h3>
-                        <p className="text-gray-400 text-sm mb-4">Fastest response for urgent queries.</p>
+                        <p className="text-slate-600 text-sm mb-4">Fastest response for urgent queries.</p>
                         <span className="text-green-400 font-medium">Message Us &rarr;</span>
                     </a>
 
@@ -33,7 +33,7 @@ const ContactUs = () => {
                             ✉️
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">Email</h3>
-                        <p className="text-gray-400 text-sm mb-4">For detailed inquiries and support.</p>
+                        <p className="text-slate-600 text-sm mb-4">For detailed inquiries and support.</p>
                         <span className="text-red-400 font-medium">Send Email &rarr;</span>
                     </a>
 
@@ -43,7 +43,7 @@ const ContactUs = () => {
                             📸
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">Instagram</h3>
-                        <p className="text-gray-400 text-sm mb-4">Follow for updates and announcements.</p>
+                        <p className="text-slate-600 text-sm mb-4">Follow for updates and announcements.</p>
                         <span className="text-pink-400 font-medium">Follow Us &rarr;</span>
                     </a>
 
@@ -53,14 +53,14 @@ const ContactUs = () => {
                             👨‍💻
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">Developer</h3>
-                        <p className="text-gray-400 text-sm mb-4">Check out GitHub and other projects.</p>
+                        <p className="text-slate-600 text-sm mb-4">Check out GitHub and other projects.</p>
                         <span className="text-brand-400 font-medium">View Profile &rarr;</span>
                     </a>
                 </div>
 
                 <div className="glass rounded-3xl p-10 md:p-16 text-center max-w-4xl mx-auto border-brand-500/20">
                     <h2 className="text-3xl font-sora font-bold mb-4">Before reaching out...</h2>
-                    <p className="text-gray-400 text-lg mb-8">
+                    <p className="text-slate-600 text-lg mb-8">
                         Many common questions about notes availability, platform features, and registration have already been answered. Please take a moment to read our documentation.
                     </p>
                     <p className="text-sm text-gray-500 mb-8">

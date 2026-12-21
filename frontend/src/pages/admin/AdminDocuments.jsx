@@ -124,7 +124,7 @@ export default function AdminDocuments() {
             <div key={doc._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">{doc.title}</p>
-                <p className="text-xs text-slate-400">{doc.category} · {doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`} · {doc.downloadCount} downloads</p>
+                <p className="text-xs text-slate-600">{doc.category} · {doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`} · {doc.downloadCount} downloads</p>
               </div>
               <div className="flex gap-2 shrink-0">
                 <button onClick={() => startEdit(doc)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
@@ -132,7 +132,7 @@ export default function AdminDocuments() {
               </div>
             </div>
           ))}
-          {docs.length === 0 && <p className="text-slate-400 text-sm">Nothing uploaded yet.</p>}
+          {docs.length === 0 && <p className="text-slate-600 text-sm">Nothing uploaded yet.</p>}
         </div>
       )}
     </div>

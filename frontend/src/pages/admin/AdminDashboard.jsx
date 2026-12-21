@@ -47,7 +47,7 @@ export default function AdminDashboard() {
         <div className="glass rounded-xl p-4">
           <h3 className="font-semibold text-sm mb-3">Top downloaded resources</h3>
           <div className="space-y-2">
-            {top.length === 0 && <p className="text-slate-400 text-sm">No downloads yet.</p>}
+            {top.length === 0 && <p className="text-slate-600 text-sm">No downloads yet.</p>}
             {top.map((item) => (
               <div key={item._id} className="flex items-center justify-between text-sm">
                 <span className="text-slate-600 truncate">{item.title}</span>
@@ -75,7 +75,7 @@ function Breakdown({ title, rows }) {
     <div className="glass rounded-xl p-4">
       <h3 className="font-semibold text-sm mb-3">{title}</h3>
       <div className="space-y-2">
-        {rows.length === 0 && <p className="text-slate-400 text-sm">No data yet.</p>}
+        {rows.length === 0 && <p className="text-slate-600 text-sm">No data yet.</p>}
         {rows.map((r) => (
           <div key={r._id} className="flex items-center justify-between text-sm">
             <span className="text-slate-600">{r._id}</span>

@@ -96,7 +96,7 @@ export default function AdminManageAdmins() {
             <div key={a._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">{a.username}</p>
-                <p className="text-xs text-slate-400">Added {new Date(a.createdAt).toLocaleDateString()}</p>
+                <p className="text-xs text-slate-600">Added {new Date(a.createdAt).toLocaleDateString()}</p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <select
@@ -111,7 +111,7 @@ export default function AdminManageAdmins() {
               </div>
             </div>
           ))}
-          {admins.length === 0 && <p className="text-slate-400 text-sm">No admin accounts found.</p>}
+          {admins.length === 0 && <p className="text-slate-600 text-sm">No admin accounts found.</p>}
         </div>
       )}
     </div>

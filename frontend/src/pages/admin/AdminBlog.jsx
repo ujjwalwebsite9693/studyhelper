@@ -210,7 +210,7 @@ export default function AdminBlog() {
               </div>
             </div>
           ))}
-          {(!Array.isArray(posts) || posts.length === 0) && <p className="text-slate-400 text-sm">No blog posts yet.</p>}
+          {(!Array.isArray(posts) || posts.length === 0) && <p className="text-slate-600 text-sm">No blog posts yet.</p>}
         </div>
       )}
     </div>

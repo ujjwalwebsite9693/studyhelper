@@ -55,7 +55,7 @@ const BlogPost = () => {
                     <h1 className="text-3xl md:text-5xl font-bold font-sora mb-6 leading-tight">
                         {post.title}
                     </h1>
-                    <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-400">
+                    <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-600">
                         <span className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">👤</div>
                             {post.author || 'Admin'}
@@ -82,13 +82,13 @@ const BlogPost = () => {
                 )}
 
                 <div 
-                    className="prose prose-invert prose-lg max-w-none prose-headings:font-sora prose-a:text-brand-400"
+                    className="prose prose-slate prose-lg max-w-none prose-headings:font-sora prose-a:text-brand-400"
                     dangerouslySetInnerHTML={{ __html: post.content }}
                 />
 
                 <div className="mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div className="flex gap-2">
-                        <span className="text-gray-400">Share this post:</span>
+                        <span className="text-slate-600">Share this post:</span>
                         <button onClick={() => {navigator.clipboard.writeText(window.location.href); alert('Link copied!');}} className="text-brand-400 hover:text-brand-700 transition-colors">
                             Copy Link
                         </button>
@@ -100,7 +100,7 @@ const BlogPost = () => {
 
                 <div className="mt-16 glass rounded-2xl p-8 text-center bg-gradient-to-b from-ink-900 to-ink-950">
                     <h3 className="text-2xl font-bold font-sora mb-4 text-gradient">Want more study materials?</h3>
-                    <p className="text-gray-400 mb-6">Join HUB STUDY to access full PDF notes, PYQs, and practice tests.</p>
+                    <p className="text-slate-600 mb-6">Join HUB STUDY to access full PDF notes, PYQs, and practice tests.</p>
                     <Link to="/register" className="btn-primary inline-block">Create Free Account</Link>
                 </div>
             </article>

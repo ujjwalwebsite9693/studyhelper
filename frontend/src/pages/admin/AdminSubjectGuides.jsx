@@ -445,7 +445,7 @@ export default function AdminSubjectGuides() {
               </div>
             </div>
           ))}
-          {guides.length === 0 && <p className="text-slate-400 text-sm col-span-2">No subject guides found.</p>}
+          {guides.length === 0 && <p className="text-slate-600 text-sm col-span-2">No subject guides found.</p>}
         </div>
       )}
 

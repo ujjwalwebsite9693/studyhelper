@@ -61,7 +61,7 @@ const SubjectsList = () => {
                     <h1 className="text-4xl md:text-5xl font-bold font-sora mb-4 text-gradient">
                         Study Guides & Subject Resources
                     </h1>
-                    <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                    <p className="text-slate-600 text-lg max-w-2xl mx-auto">
                         Comprehensive, chapter-wise study guides tailored for diploma engineering students. Master your subjects with ease.
                     </p>
                 </div>
@@ -69,7 +69,7 @@ const SubjectsList = () => {
                 <div className="glass rounded-xl p-4 mb-6">
                     <div className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
@@ -171,7 +171,7 @@ const SubjectsList = () => {
                                 >
                                     Previous
                                 </button>
-                                <span className="text-gray-400">Page {page} of {totalPages}</span>
+                                <span className="text-slate-600">Page {page} of {totalPages}</span>
                                 <button 
                                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                                     disabled={page === totalPages}
@@ -186,7 +186,7 @@ const SubjectsList = () => {
                     <div className="glass rounded-xl p-12 text-center">
                         <div className="text-6xl mb-4">📚</div>
                         <h3 className="text-xl font-bold mb-2">No subjects found</h3>
-                        <p className="text-gray-400">Try adjusting your search filters.</p>
+                        <p className="text-slate-600">Try adjusting your search filters.</p>
                     </div>
                 )}
             </main>

@@ -23,10 +23,10 @@ export default function AdminLogs() {
                 <span className="font-mono text-xs text-brand-700">{log.action}</span>
                 <span className="text-slate-600 ml-2 truncate">{log.details}</span>
               </div>
-              <span className="text-xs text-slate-400 shrink-0">{new Date(log.createdAt).toLocaleString()}</span>
+              <span className="text-xs text-slate-600 shrink-0">{new Date(log.createdAt).toLocaleString()}</span>
             </div>
           ))}
-          {logs.length === 0 && <p className="text-slate-400 text-sm px-4 py-6">No activity yet.</p>}
+          {logs.length === 0 && <p className="text-slate-600 text-sm px-4 py-6">No activity yet.</p>}
         </div>
       )}
     </div>

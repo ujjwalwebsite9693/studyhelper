@@ -35,7 +35,7 @@ export default function AdminReports() {
               <div className="min-w-0">
                 <p className="text-sm font-medium">{r.content?.title || 'Deleted item'}</p>
                 <p className="text-xs text-slate-500 mt-1">"{r.reason}"</p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Reported by {r.student?.name || 'unknown'} · {new Date(r.createdAt).toLocaleString()} · {r.status}
                 </p>
               </div>
@@ -46,7 +46,7 @@ export default function AdminReports() {
               )}
             </div>
           ))}
-          {reports.length === 0 && <p className="text-slate-400 text-sm">No reports yet.</p>}
+          {reports.length === 0 && <p className="text-slate-600 text-sm">No reports yet.</p>}
         </div>
       )}
     </div>

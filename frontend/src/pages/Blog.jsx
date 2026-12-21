@@ -69,7 +69,7 @@ const Blog = () => {
             <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-16 px-4">
                 <div className="max-w-4xl mx-auto text-center">
                     <h1 className="text-4xl md:text-5xl font-bold font-sora mb-6 text-gradient">HUB STUDY Blog</h1>
-                    <p className="text-gray-400 text-lg">Study tips, exam guides, and educational articles for diploma students.</p>
+                    <p className="text-slate-600 text-lg">Study tips, exam guides, and educational articles for diploma students.</p>
                 </div>
             </div>
 
@@ -77,7 +77,7 @@ const Blog = () => {
                 <div className="glass rounded-xl p-4 mb-8">
                     <div className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
@@ -107,7 +107,7 @@ const Blog = () => {
                         <button
                             key={cat}
                             onClick={() => setCategory(cat)}
-                            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category === cat ? 'bg-brand-500 text-white' : 'glass text-gray-400 hover:text-brand-700'}`}
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${category === cat ? 'bg-brand-500 text-white' : 'glass text-slate-600 hover:text-brand-700'}`}
                         >
                             {cat}
                         </button>
@@ -147,7 +147,7 @@ const Blog = () => {
                                         <h2 className="text-xl font-bold font-sora mb-3 hover:text-brand-400 transition-colors">
                                             <Link to={`/blog/${post.slug || post._id}`}>{post.title}</Link>
                                         </h2>
-                                        <p className="text-gray-400 text-sm mb-6 flex-1 line-clamp-3">
+                                        <p className="text-slate-600 text-sm mb-6 flex-1 line-clamp-3">
                                             {post.excerpt}
                                         </p>
                                         <Link to={`/blog/${post.slug || post._id}`} className="text-sky-700 text-sm font-medium hover:text-accent-300 inline-flex items-center gap-1">
@@ -167,7 +167,7 @@ const Blog = () => {
                                 >
                                     Previous
                                 </button>
-                                <span className="text-gray-400">Page {page} of {totalPages}</span>
+                                <span className="text-slate-600">Page {page} of {totalPages}</span>
                                 <button 
                                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                                     disabled={page === totalPages}
@@ -180,7 +180,7 @@ const Blog = () => {
                     </>
                 ) : (
                     <div className="text-center py-20 glass rounded-2xl">
-                        <p className="text-xl text-gray-400 mb-4">No articles found for this category.</p>
+                        <p className="text-xl text-slate-600 mb-4">No articles found for this category.</p>
                         <button onClick={() => setCategory('All')} className="btn-primary">View All Posts</button>
                     </div>
                 )}

@@ -243,7 +243,7 @@ export default function Landing() {
             <details key={i} className="glass rounded-xl group cursor-pointer">
               <summary className="p-4 font-medium list-none flex justify-between items-center text-sm sm:text-base">
                 {faq.q}
-                <span className="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                <span className="text-slate-600 group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <div className="p-4 pt-0 text-slate-600 text-sm border-t border-slate-200/70 mt-2 leading-relaxed">
                 {faq.a}

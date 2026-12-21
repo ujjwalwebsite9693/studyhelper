@@ -74,7 +74,7 @@ export default function Dashboard() {
               <span className="text-xl">🔥</span>
               <div>
                 <p className="text-sm font-semibold leading-none">{student.loginStreak} day streak</p>
-                <p className="text-xs text-slate-400 mt-0.5">Keep it going!</p>
+                <p className="text-xs text-slate-600 mt-0.5">Keep it going!</p>
               </div>
             </div>
           )}
@@ -88,7 +88,7 @@ export default function Dashboard() {
           />
           {searchResults !== null && (
             <div className="absolute z-30 mt-2 w-full glass rounded-xl p-2 max-h-80 overflow-y-auto">
-              {searchResults.length === 0 && <p className="text-slate-400 text-sm px-3 py-2">No matches found.</p>}
+              {searchResults.length === 0 && <p className="text-slate-600 text-sm px-3 py-2">No matches found.</p>}
               {searchResults.map((item) => (
                 <button
                   key={item._id}
@@ -96,7 +96,7 @@ export default function Dashboard() {
                   className="w-full text-left px-3 py-2 rounded-lg hover:bg-white flex items-center justify-between gap-2"
                 >
                   <span className="text-sm truncate">{item.title}</span>
-                  <span className="text-xs text-slate-400 shrink-0">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</span>
+                  <span className="text-xs text-slate-600 shrink-0">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</span>
                 </button>
               ))}
             </div>
@@ -128,7 +128,7 @@ export default function Dashboard() {
               {pinned.map((item) => (
                 <Link key={item._id} to={`/section/${item.type}`} className="glass rounded-xl p-4 border-l-4 border-l-amber-400 hover:bg-white transition">
                   <p className="text-sm font-medium truncate">{item.title}</p>
-                  <p className="text-xs text-slate-400 mt-1">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</p>
+                  <p className="text-xs text-slate-600 mt-1">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</p>
                 </Link>
               ))}
             </div>
@@ -144,7 +144,7 @@ export default function Dashboard() {
               {recentDownloads.map((d, i) => (
                 <div key={i} className="px-4 py-3 flex items-center justify-between text-sm">
                   <span className="truncate">{d.title}</span>
-                  <span className="text-slate-400 text-xs shrink-0 ml-3">{new Date(d.downloadedAt).toLocaleDateString()}</span>
+                  <span className="text-slate-600 text-xs shrink-0 ml-3">{new Date(d.downloadedAt).toLocaleDateString()}</span>
                 </div>
               ))}
             </div>
@@ -164,7 +164,7 @@ export default function Dashboard() {
                 >
                   <span className="text-2xl">{t.icon}</span>
                   <span className="text-sm font-medium">{t.label}</span>
-                  <span className="text-xs text-slate-400">{counts[t.key] || 0} available</span>
+                  <span className="text-xs text-slate-600">{counts[t.key] || 0} available</span>
                   {p && p.total > 0 && (
                     <div className="h-1 rounded-full bg-blue-50/80 overflow-hidden mt-1">
                       <div className="h-full btn-primary rounded-full" style={{ width: `${Math.min(100, (p.completed / p.total) * 100)}%` }} />

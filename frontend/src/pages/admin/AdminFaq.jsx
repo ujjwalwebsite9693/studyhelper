@@ -96,7 +96,7 @@ export default function AdminFaq() {
               </div>
             </div>
           ))}
-          {faqs.length === 0 && <p className="text-slate-400 text-sm">No FAQs yet.</p>}
+          {faqs.length === 0 && <p className="text-slate-600 text-sm">No FAQs yet.</p>}
         </div>
       )}
     </div>

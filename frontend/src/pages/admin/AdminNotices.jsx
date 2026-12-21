@@ -116,7 +116,7 @@ export default function AdminNotices() {
                   <p className="text-sm font-medium">{n.title}</p>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">{n.message}</p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   {n.targetBranch === 'ALL' ? 'Everyone' : n.targetBranch} · {n.targetSemester === 0 ? 'all semesters' : `sem ${n.targetSemester}`} · {new Date(n.createdAt).toLocaleString()}
                 </p>
               </div>
@@ -128,7 +128,7 @@ export default function AdminNotices() {
               </div>
             </div>
           ))}
-          {notices.length === 0 && <p className="text-slate-400 text-sm">No notices sent yet.</p>}
+          {notices.length === 0 && <p className="text-slate-600 text-sm">No notices sent yet.</p>}
         </div>
       )}
     </div>

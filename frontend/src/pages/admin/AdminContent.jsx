@@ -238,7 +238,7 @@ export default function AdminContent() {
               className={inputCls}
             />
             {bulkFiles.length > 0 && (
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {bulkFiles.length} file(s) × {bulkForm.branches.length} branch(es) × {bulkForm.semesters.length} semester(s) = {bulkFiles.length * bulkForm.branches.length * bulkForm.semesters.length} entries
               </p>
             )}
@@ -331,7 +331,7 @@ export default function AdminContent() {
           )}
 
           {!editingId && form.branches.length > 0 && form.semesters.length > 0 && (
-            <p className="sm:col-span-2 text-xs text-slate-400 -mt-1">
+            <p className="sm:col-span-2 text-xs text-slate-600 -mt-1">
               This will create {form.branches.length * form.semesters.length} entr{form.branches.length * form.semesters.length === 1 ? 'y' : 'ies'}:{' '}
               {form.branches.flatMap((b) => form.semesters.map((s) => `${b} sem ${s}`)).join(', ')}
             </p>
@@ -373,7 +373,7 @@ export default function AdminContent() {
                   {item.pinned && <span title="Must read">📌</span>}
                   {item.title}
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   {item.branch} · Sem {item.semester} · {CONTENT_TYPES.find((t) => t.key === item.type)?.label} · {item.downloadCount} downloads
                 </p>
               </div>
@@ -386,7 +386,7 @@ export default function AdminContent() {
               </div>
             </div>
           ))}
-          {items.length === 0 && <p className="text-slate-400 text-sm">Nothing here yet.</p>}
+          {items.length === 0 && <p className="text-slate-600 text-sm">Nothing here yet.</p>}
         </div>
       )}
     </div>

@@ -52,7 +52,7 @@ export default function Documents() {
         </p>
 
         <div className="relative mt-6 max-w-xl">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600">🔍</span>
           <input
             value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by subject, branch, or topic…"
@@ -82,7 +82,7 @@ export default function Documents() {
                 </div>
                 {doc.description && <p className="text-sm text-slate-500 mt-3">{doc.description}</p>}
                 <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">{doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`}</span>
+                  <span className="text-xs text-slate-600">{doc.fileType} {doc.fileSizeLabel && `· ${doc.fileSizeLabel}`}</span>
                   <button
                     onClick={() => handleDownload(doc)}
                     className="text-sm px-3 py-1.5 rounded-lg btn-primary font-medium hover:opacity-90 transition flex items-center gap-1.5"
