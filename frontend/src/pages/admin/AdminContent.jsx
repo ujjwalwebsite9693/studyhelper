@@ -227,7 +227,7 @@ export default function AdminContent() {
             <span className="text-xs text-slate-600 mb-1 block">Subject Folder (applies to all)</span>
             <select value={bulkForm.subject} onChange={(e) => setBulkForm((f) => ({ ...f, subject: e.target.value }))} className={inputCls}>
               <option value="">General / Other</option>
-              {SUBJECT_FOLDERS.map((s) => (
+              {SUBJECT_FOLDERS.filter((s) => bulkForm.semesters.length === 0 || bulkForm.semesters.includes(s.sem)).map((s) => (
                 <option key={s.code} value={`${s.code} - ${s.name}`}>
                   Sem {s.sem} · {s.code} - {s.name}
                 </option>
@@ -331,7 +331,7 @@ export default function AdminContent() {
             <span className="text-xs text-slate-600 mb-1 block">Subject Folder</span>
             <select value={form.subject} onChange={(e) => update('subject', e.target.value)} className={inputCls}>
               <option value="">General / Other</option>
-              {SUBJECT_FOLDERS.map((s) => (
+              {SUBJECT_FOLDERS.filter((s) => form.semesters.length === 0 || form.semesters.includes(s.sem)).map((s) => (
                 <option key={s.code} value={`${s.code} - ${s.name}`}>
                   Sem {s.sem} · {s.code} - {s.name}
                 </option>
@@ -458,8 +458,24 @@ export default function AdminContent() {
             return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
           });
         const getSubjectKey = (item) => {
-          if (item.subject && item.subject.trim()) return item.subject.trim();
-          const t = (item.title || '').replace(/\s+(unit|ch|chapter|module|part)\s*\d+.*$/i, '').trim();
+          const rawSubj = (item.subject || '').trim();
+          const rawTitle = (item.title || '').trim();
+          const combined = `${rawSubj} ${rawTitle}`.toLowerCase();
+          const matched = SUBJECT_FOLDERS.find((s) => {
+            const nameLower = s.name.toLowerCase();
+            return (
+              rawSubj === `${s.code} - ${s.name}` ||
+              combined.includes(s.code.toLowerCase()) ||
+              combined.includes(nameLower) ||
+              (s.code === '2618102' && combined.includes('web tech')) ||
+              (s.code === '2618101' && (combined.includes('c prog') || combined.includes('programming with c'))) ||
+              (s.code === '2418401' && combined.includes('java')) ||
+              (s.code === '2418403' && (combined.includes('dbms') || combined.includes('database')))
+            );
+          });
+          if (matched) return `${matched.code} - ${matched.name}`;
+          if (rawSubj) return rawSubj;
+          const t = rawTitle.replace(/\s+(unit|ch|chapter|module|part)\s*\d+.*$/i, '').trim();
           return t || 'General / Other';
         };
 
