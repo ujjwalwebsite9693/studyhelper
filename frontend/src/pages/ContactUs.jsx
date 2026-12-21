@@ -38,23 +38,23 @@ const ContactUs = () => {
                     </a>
 
                     {/* Instagram */}
-                    <a href="https://instagram.com/itz_ujjwalofficial" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-pink-500/50 hover:-translate-y-1 transition-all group">
+                    <a href="https://instagram.com/its_ujjwal.x" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-pink-500/50 hover:-translate-y-1 transition-all group">
                         <div className="w-16 h-16 mx-auto bg-pink-500/10 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                             📸
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">Instagram</h3>
-                        <p className="text-slate-600 text-sm mb-4">Follow for updates and announcements.</p>
-                        <span className="text-pink-400 font-medium">Follow Us &rarr;</span>
+                        <p className="text-slate-600 text-sm mb-4">@its_ujjwal.x — Follow for updates and announcements.</p>
+                        <span className="text-pink-600 font-medium">Follow Us &rarr;</span>
                     </a>
 
                     {/* Developer */}
-                    <a href="https://github.com/ujjwalcse" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-brand-500/50 hover:-translate-y-1 transition-all group">
+                    <a href="https://ujjwalmehta.in" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-brand-500/50 hover:-translate-y-1 transition-all group">
                         <div className="w-16 h-16 mx-auto bg-brand-500/10 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                             👨‍💻
                         </div>
                         <h3 className="font-bold font-sora text-lg mb-2">Developer</h3>
-                        <p className="text-slate-600 text-sm mb-4">Check out GitHub and other projects.</p>
-                        <span className="text-brand-400 font-medium">View Profile &rarr;</span>
+                        <p className="text-slate-600 text-sm mb-4">ujjwalmehta.in — Portfolio, projects &amp; details.</p>
+                        <span className="text-brand-600 font-medium">View Portfolio &rarr;</span>
                     </a>
                 </div>
 
