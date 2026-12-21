@@ -62,19 +62,25 @@ export default function Dashboard() {
     <div className="flex-1">
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-        <div className="flex items-start justify-between flex-wrap gap-3">
+        {/* Fresh Royal Blue Welcome Banner */}
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-lg flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold">Hey, {student?.name?.split(' ')[0]} 👋</h1>
-            <p className="text-slate-500 text-sm mt-1">
-              {student?.branch} · Semester {student?.semester} — here's everything available for you.
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-blue-50 mb-2">
+              {student?.branch} · Semester {student?.semester}
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Hey, {student?.name?.split(' ')[0]} 👋
+            </h1>
+            <p className="text-blue-100/90 text-sm mt-1">
+              All your notes, syllabus, and results are ready here.
             </p>
           </div>
           {student?.loginStreak > 1 && (
-            <div className="glass rounded-xl px-4 py-2 flex items-center gap-2">
-              <span className="text-xl">🔥</span>
+            <div className="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 flex items-center gap-3">
+              <span className="text-2xl">🔥</span>
               <div>
-                <p className="text-sm font-semibold leading-none">{student.loginStreak} day streak</p>
-                <p className="text-xs text-slate-600 mt-0.5">Keep it going!</p>
+                <p className="text-sm font-bold text-white leading-none">{student.loginStreak} day streak</p>
+                <p className="text-xs text-blue-100 mt-1">Keep going!</p>
               </div>
             </div>
           )}
