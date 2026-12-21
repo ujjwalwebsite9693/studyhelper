@@ -20,10 +20,16 @@ const app = express();
 /* =========================
    CORS
 ========================= */
-const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
+const defaultOrigins = [
+    'https://hubstudy.online',
+    'https://www.hubstudy.online',
+    'http://localhost:5173',
+];
+const envOrigins = (process.env.CLIENT_ORIGIN || '')
     .split(',')
     .map((o) => o.trim())
     .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 app.use(
     cors({
         origin: (origin, callback) => {
