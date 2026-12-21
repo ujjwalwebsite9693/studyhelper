@@ -15,6 +15,9 @@ export default function AdminNotices() {
   const [targetBranch, setTargetBranch] = useState('ALL');
   const [targetSemester, setTargetSemester] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState('newest');
+  const [page, setPage] = useState(1);
 
   function load() {
     setLoading(true);
@@ -104,33 +107,92 @@ export default function AdminNotices() {
         </button>
       </form>
 
-      <h2 className="font-semibold mt-8 mb-3">Sent notices</h2>
-      {loading ? <Loader /> : (
-        <div className="space-y-2">
-          {notices.map((n) => (
-            <div key={n._id} className={`glass rounded-lg p-3 border-l-4 ${n.important ? 'border-l-amber-400' : 'border-l-brand-500'} flex items-start justify-between gap-3`}>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  {n.pinned && <span className="text-xs">📌</span>}
-                  {n.ticker && <span className="text-xs">📢</span>}
-                  <p className="text-sm font-medium">{n.title}</p>
-                </div>
-                <p className="text-xs text-slate-500 mt-1">{n.message}</p>
-                <p className="text-xs text-slate-600 mt-1">
-                  {n.targetBranch === 'ALL' ? 'Everyone' : n.targetBranch} · {n.targetSemester === 0 ? 'all semesters' : `sem ${n.targetSemester}`} · {new Date(n.createdAt).toLocaleString()}
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button onClick={() => toggleTicker(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
-                  {n.ticker ? 'Remove from ticker' : 'Add to ticker'}
-                </button>
-                <button onClick={() => handleDelete(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
-              </div>
-            </div>
-          ))}
-          {notices.length === 0 && <p className="text-slate-600 text-sm">No notices sent yet.</p>}
+      <div className="flex items-center justify-between mt-8 mb-3 gap-3 flex-wrap">
+        <h2 className="font-semibold text-slate-900">Sent notices ({notices.length})</h2>
+        <div className="flex flex-wrap gap-2">
+          <input
+            placeholder="Search notices…"
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-brand-600 w-44"
+          />
+          <select
+            value={sortBy}
+            onChange={(e) => { setSortBy(e.target.value); setPage(1); }}
+            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-800 outline-none focus:border-brand-600"
+          >
+            <option value="newest">Sort: Newest</option>
+            <option value="oldest">Sort: Oldest</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
         </div>
-      )}
+      </div>
+      {loading ? <Loader /> : (() => {
+        const filtered = notices
+          .filter((n) => [n.title, n.message].join(' ').toLowerCase().includes(search.toLowerCase()))
+          .sort((a, b) => {
+            if (sortBy === 'oldest') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+            if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
+            return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+          });
+        const PER_PAGE = 5;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        const safePage = Math.min(page, totalPages);
+        const paged = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+        return (
+          <>
+            <div className="space-y-2">
+              {paged.map((n) => (
+                <div key={n._id} className={`glass rounded-lg p-3 border-l-4 ${n.important ? 'border-l-amber-400' : 'border-l-brand-500'} flex items-start justify-between gap-3`}>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      {n.pinned && <span className="text-xs">📌</span>}
+                      {n.ticker && <span className="text-xs">📢</span>}
+                      <p className="text-sm font-medium text-slate-900">{n.title}</p>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-1">{n.message}</p>
+                    <p className="text-xs text-slate-600 mt-1">
+                      {n.targetBranch === 'ALL' ? 'Everyone' : n.targetBranch} · {n.targetSemester === 0 ? 'all semesters' : `sem ${n.targetSemester}`} · {new Date(n.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="flex gap-2 shrink-0">
+                    <button onClick={() => toggleTicker(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50">
+                      {n.ticker ? 'Remove from ticker' : 'Add to ticker'}
+                    </button>
+                    <button onClick={() => handleDelete(n._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100">Delete</button>
+                  </div>
+                </div>
+              ))}
+              {filtered.length === 0 && <p className="text-slate-600 text-sm">No notices found.</p>}
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between glass rounded-xl p-3 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={safePage === 1}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 disabled:opacity-40 hover:bg-blue-50 transition"
+                >
+                  ← Previous
+                </button>
+                <span className="text-xs font-medium text-slate-600">
+                  Page {safePage} of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={safePage === totalPages}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 disabled:opacity-40 hover:bg-blue-50 transition"
+                >
+                  Next →
+                </button>
+              </div>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }
