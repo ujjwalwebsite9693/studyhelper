@@ -1,88 +1,150 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import PublicHeader from '../components/PublicHeader';
 
-const About = () => {
-    return (
-        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter">
-            <PublicHeader />
-            
-            <div className="bg-[#F3EFE6] border-b border-slate-200/70 py-20 px-4 text-center">
-                <h1 className="text-5xl font-bold font-sora mb-6 text-gradient">About HUB STUDY</h1>
-                <p className="text-gray-400 text-xl max-w-2xl mx-auto">
-                    Empowering diploma engineering students with structured, accessible, and high-quality study resources.
-                </p>
-            </div>
+export default function About() {
+  const features = [
+    {
+      icon: '📚',
+      title: 'Semester-Wise Notes & PYQs',
+      points: [
+        'Verified handwritten & typed notes for CSE & IT (Sem 1 to Sem 6).',
+        'Last 5+ years solved SBTE Bihar Previous Year Question papers.',
+        'Updated class routines, syllabus PDFs, and practical manuals.',
+      ],
+    },
+    {
+      icon: '🎯',
+      title: 'Interactive Subject Guides',
+      points: [
+        '10+ core subjects broken down into easy chapter-wise units.',
+        'Clear code examples, diagrams, and VVI exam questions.',
+        'Designed for quick revision before mid-terms and semester finals.',
+      ],
+    },
+    {
+      icon: '✅',
+      title: 'Live 20-Mark MCQ Quiz System',
+      points: [
+        'Practice SBTE objective questions with instant Green/Red feedback.',
+        'Detailed explanation for every answer to build strong concepts.',
+        'Unlimited free attempts to help you score 20/20 in objectives.',
+      ],
+    },
+    {
+      icon: '🎓',
+      title: 'Instant SBTE Result & SGPA Tools',
+      points: [
+        'Check semester results fast without government server crashes.',
+        '1-click high-resolution PDF marksheet download.',
+        'Built-in SBTE SGPA to Percentage Calculator: (SGPA - 0.75) × 10.',
+      ],
+    },
+  ];
 
-            <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
-                
-                <section>
-                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-slate-200 pb-2">What is HUB STUDY?</h2>
-                    <div className="text-gray-300 text-lg leading-relaxed space-y-4">
-                        <p>
-                            HUB STUDY (hubstudy.online) is a comprehensive digital study platform designed specifically for Computer Science and Information Technology diploma students studying under the SBTE Bihar curriculum.
-                        </p>
-                        <p>
-                            Recognizing the challenges students face in finding well-organized, curriculum-aligned study materials, this platform was created to serve as a single repository for everything a student needs to succeed. From detailed chapter-wise notes and Previous Year Question (PYQ) analysis to interactive MCQs and instant result checking, HUB STUDY simplifies the academic journey.
-                        </p>
-                    </div>
-                </section>
+  const advantages = [
+    '100% Free Forever — Zero subscriptions, zero hidden charges for students.',
+    'All-in-One Platform — No more searching scattered WhatsApp groups or expired links.',
+    'Mobile-First & Lightweight — Works smoothly on any 4G/5G smartphone browser.',
+    'Built by a GP Gaya Student — Tailored specifically to the SBTE Bihar syllabus & exam pattern.',
+    '24/7 Smart Study Assistant — Instant help to find notes, routines, or guides.',
+    'Direct Community Support — Connect via WhatsApp & Telegram for quick academic help.',
+  ];
 
-                <section>
-                    <h2 className="text-3xl font-sora font-bold mb-6 border-b border-slate-200 pb-2">Our Mission</h2>
-                    <p className="text-gray-300 text-lg leading-relaxed">
-                        Our primary mission is to democratize technical education by providing free, organized, and semester-wise study resources to every diploma engineering student. We believe that access to quality educational materials shouldn't be a barrier to achieving academic excellence. By leveraging modern web technologies, we aim to build a community-driven ecosystem that fosters collaborative learning and continuous improvement.
-                    </p>
-                </section>
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+      <PublicHeader />
 
-                <section>
-                    <h2 className="text-3xl font-sora font-bold mb-10 text-center">What We Offer</h2>
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {[
-                            { title: 'Curated Notes', desc: 'Handcrafted, syllabus-aligned PDF notes that make complex topics easy to grasp.', icon: '📚' },
-                            { title: 'PYQ Solutions', desc: 'Detailed analysis and solutions of previous year questions to help you understand exam patterns.', icon: '📝' },
-                            { title: 'Interactive MCQs', desc: 'Test your knowledge with our subject-wise multiple choice question banks.', icon: '✅' },
-                            { title: 'Result Portal', desc: 'Quickly check your SBTE semester results directly through our integrated portal.', icon: '🎯' },
-                            { title: 'Syllabus Tracker', desc: 'Keep track of what you have studied and what remains with our intuitive syllabus viewer.', icon: '📊' },
-                            { title: 'Study Guides', desc: 'Comprehensive online guides providing chapter summaries, important concepts, and FAQs.', icon: '💡' }
-                        ].map((feature, idx) => (
-                            <div key={idx} className="glass p-6 rounded-xl flex gap-4">
-                                <div className="text-3xl">{feature.icon}</div>
-                                <div>
-                                    <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                                    <p className="text-gray-400">{feature.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </section>
+      {/* Hero Section */}
+      <section className="pt-14 pb-10 px-4 text-center max-w-4xl mx-auto">
+        <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 border border-blue-200 text-brand-700 mb-4">
+          About HUB STUDY
+        </span>
+        <h1 className="text-4xl md:text-5xl font-display font-extrabold text-slate-900 mb-4">
+          Built for <span className="text-gradient">Diploma Engineers</span>
+        </h1>
+        <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          HUB STUDY (hubstudy.online) is a student-first academic platform created to make
+          semester preparation simple, organized, and stress-free for CSE &amp; IT students.
+        </p>
+      </section>
 
-                <section className="glass rounded-2xl p-10 text-center">
-                    <h2 className="text-3xl font-sora font-bold mb-6">Who Built This?</h2>
-                    <p className="text-gray-300 text-lg max-w-3xl mx-auto mb-6">
-                        HUB STUDY is an independent, student-led initiative created by <strong>Ujjwal Kant</strong>, a passionate Computer Science Engineering student (Batch 2025-2028) at Government Polytechnic Gaya. Driven by the vision to solve the resource scarcity problem for his peers, Ujjwal developed this entire platform from scratch using the MERN stack.
-                    </p>
-                    <div className="flex justify-center gap-4">
-                        <a href="https://github.com/ujjwalcse" target="_blank" rel="noreferrer" className="text-brand-400 hover:text-brand-700">GitHub Profile</a>
-                        <span className="text-gray-600">|</span>
-                        <a href="mailto:ujjwalcse07@gmail.com" className="text-brand-400 hover:text-brand-700">Email Developer</a>
-                    </div>
-                </section>
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 pb-16 space-y-10">
+        {/* Point-wise Overview */}
+        <section className="glass rounded-2xl p-6 sm:p-8">
+          <h2 className="text-2xl font-display font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span>🚀</span> Why HUB STUDY Exists
+          </h2>
+          <ul className="space-y-3 text-slate-700 text-sm sm:text-base">
+            <li className="flex items-start gap-3">
+              <span className="text-brand-600 font-bold mt-0.5">•</span>
+              <span><strong>The Problem:</strong> Diploma students often waste hours searching for authentic notes, solved PYQs, and syllabus updates across messy WhatsApp groups.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-brand-600 font-bold mt-0.5">•</span>
+              <span><strong>The Solution:</strong> HUB STUDY brings every study resource, interactive guide, quiz, and result tool into one clean, easy-to-use portal.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="text-brand-600 font-bold mt-0.5">•</span>
+              <span><strong>Our Mission:</strong> Empower every polytechnic student to score 8.5+ CGPA with zero financial barriers.</span>
+            </li>
+          </ul>
+        </section>
 
-                <section className="text-center">
-                    <h2 className="text-3xl font-sora font-bold mb-6">Join the Community</h2>
-                    <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-                        Be part of our growing network of diploma students. Register for a free account today to unlock all features.
-                    </p>
-                    <div className="flex justify-center gap-4">
-                        <Link to="/register" className="btn-primary">Get Started</Link>
-                        <Link to="/contact" className="px-6 py-2 rounded-lg font-medium glass hover:bg-white transition-colors">Contact Us</Link>
-                    </div>
-                </section>
-                
-            </main>
-        </div>
-    );
-};
+        {/* Key Features (Point-wise) */}
+        <section>
+          <h2 className="text-2xl font-display font-bold text-slate-900 mb-6 text-center">
+            Key Platform Features
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {features.map((f) => (
+              <div key={f.title} className="glass rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="text-2xl">{f.icon}</span>
+                  <h3 className="text-lg font-bold text-slate-900">{f.title}</h3>
+                </div>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  {f.points.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-brand-600 font-bold">✓</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
-export default About;
+        {/* Advantages */}
+        <section className="glass rounded-2xl p-6 sm:p-8 border-l-4 border-l-brand-600">
+          <h2 className="text-2xl font-display font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span>⭐</span> Advantages for Students
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {advantages.map((adv, idx) => (
+              <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-700 bg-white/70 p-3 rounded-xl border border-slate-200/80">
+                <span className="text-emerald-600 font-bold">✔</span>
+                <span>{adv}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="text-center pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/subjects" className="px-6 py-3 rounded-xl btn-primary font-semibold hover:opacity-90 transition">
+              Browse Subject Guides
+            </Link>
+            <Link to="/register" className="px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-800 font-semibold hover:bg-blue-50 transition">
+              Create Free Account
+            </Link>
+            <Link to="/developer" className="px-6 py-3 rounded-xl bg-white border border-slate-200 text-brand-700 font-semibold hover:bg-blue-50 transition">
+              Meet the Developer
+            </Link>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

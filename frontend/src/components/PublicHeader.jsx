@@ -40,17 +40,6 @@ export default function PublicHeader() {
           </Link>
 
           <Link
-            to="/blog"
-            className={`text-sm px-4 py-2 rounded-lg border transition ${
-              isActive('/blog')
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
-            }`}
-          >
-            Blog
-          </Link>
-
-          <Link
             to="/team"
             className={`text-sm px-4 py-2 rounded-lg border transition ${
               isActive('/team')
@@ -163,10 +152,8 @@ export default function PublicHeader() {
           </Link>
 
           <Link
-            to="/blog"
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
-              isActive('/blog')
                 ? 'border-brand-400 text-brand-700 bg-brand-500/10'
                 : 'border-slate-200 hover:bg-white'
             }`}

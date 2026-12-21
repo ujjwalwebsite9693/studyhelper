@@ -131,12 +131,27 @@ const SubjectsList = () => {
                                             Sem {subject.semester}
                                         </span>
                                     </div>
-                                    <h3 className="text-xl font-sora font-bold mb-2 text-slate-900 group-hover:text-brand-700 transition-colors">
+                                    <h3 className="text-xl font-sora font-bold mb-3 text-slate-900 group-hover:text-brand-700 transition-colors">
                                         {subject.title}
                                     </h3>
-                                    <p className="text-gray-400 text-sm mb-6 flex-1">
-                                        {subject.introduction ? subject.introduction.substring(0, 150) + '...' : 'Detailed study guide covering all essential topics.'}
-                                    </p>
+                                    <div className="mb-6 flex-1">
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 mb-2">Syllabus / Units:</p>
+                                        {subject.chapters && subject.chapters.length > 0 ? (
+                                            <ul className="space-y-1.5 text-sm text-slate-600">
+                                                {subject.chapters.slice(0, 4).map((ch, idx) => (
+                                                    <li key={idx} className="flex items-start gap-2">
+                                                        <span className="text-brand-600 font-bold">•</span>
+                                                        <span className="line-clamp-1">{ch.title || ch}</span>
+                                                    </li>
+                                                ))}
+                                                {subject.chapters.length > 4 && (
+                                                    <li className="text-xs text-slate-500 pl-4">+ {subject.chapters.length - 4} more units</li>
+                                                )}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-sm text-slate-500">Complete SBTE syllabus &amp; chapter guides</p>
+                                        )}
+                                    </div>
                                     <Link
                                         to={`/subjects/${subject.slug || subject._id}`}
                                         className="text-sky-700 font-medium hover:text-accent-300 flex items-center gap-1"

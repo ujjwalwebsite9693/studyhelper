@@ -107,89 +107,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Diploma Curriculum Breakdown */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="text-center mb-10">
-          <h2 className="font-display font-semibold text-2xl mb-3">SBTE Diploma Academic Curriculum Overview</h2>
-          <p className="text-slate-500 text-sm max-w-2xl mx-auto">Structured overview of core learning goals across the 3-year diploma engineering journey.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="glass p-6 rounded-2xl border-l-4 border-l-brand-500">
-            <span className="text-xs uppercase tracking-wider text-brand-700 font-bold">Year 1 · Sem 1 & 2</span>
-            <h3 className="text-lg font-bold font-sora mt-2 mb-3">Engineering Foundations</h3>
-            <p className="text-slate-600 text-sm leading-relaxed mb-4">
-              Building foundational quantitative, algorithmic, and hardware skills through Engineering Mathematics, C Programming, Digital Electronics, and Communication Skills.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-1.5 list-disc pl-4">
-              <li>C Programming & Logic Building</li>
-              <li>Engineering Mathematics I & II</li>
-              <li>Logic Gates & Boolean Algebra</li>
-            </ul>
-          </div>
-
-          <div className="glass p-6 rounded-2xl border-l-4 border-l-accent-400">
-            <span className="text-xs uppercase tracking-wider text-accent-300 font-bold">Year 2 · Sem 3 & 4</span>
-            <h3 className="text-lg font-bold font-sora mt-2 mb-3">Core Computer Science</h3>
-            <p className="text-slate-600 text-sm leading-relaxed mb-4">
-              Deep dive into system architectures, algorithm efficiency, database design, and object-oriented paradigms using Java, Data Structures, DBMS, and Operating Systems.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-1.5 list-disc pl-4">
-              <li>Data Structures & Algorithms</li>
-              <li>OOP with Java & Clean Code</li>
-              <li>Relational DBMS & SQL Queries</li>
-              <li>Operating Systems & Memory Paging</li>
-            </ul>
-          </div>
-
-          <div className="glass p-6 rounded-2xl border-l-4 border-l-emerald-400">
-            <span className="text-xs uppercase tracking-wider text-emerald-700 font-bold">Year 3 · Sem 5 & 6</span>
-            <h3 className="text-lg font-bold font-sora mt-2 mb-3">Advanced Engineering & Capstone</h3>
-            <p className="text-slate-600 text-sm leading-relaxed mb-4">
-              Industry-aligned practical technologies covering Full-Stack Web Development, Computer Networks, Software Engineering methodologies, and Major Capstone Projects.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-1.5 list-disc pl-4">
-              <li>Web Technology (HTML5/CSS3/JS/PHP)</li>
-              <li>Computer Networks & OSI Protocols</li>
-              <li>Agile Software Engineering & UML</li>
-              <li>Industrial Training & Major Project</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Popular Study Guides */}
-      <section className="max-w-6xl mx-auto px-4 pb-16">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-          <div>
-            <h2 className="font-display font-semibold text-2xl">Popular Chapter-Wise Study Guides</h2>
-            <p className="text-slate-500 text-sm mt-1">Read in-depth concepts, exam tips, and take interactive practice MCQs.</p>
-          </div>
-          <Link to="/subjects" className="text-sky-700 text-sm font-medium hover:underline flex items-center gap-1">
-            Browse all 10+ Guides &rarr;
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[
-            { id: 'c-programming', name: 'C Programming', icon: '💻', sem: 'Sem 1' },
-            { id: 'data-structures', name: 'Data Structures', icon: '🌳', sem: 'Sem 3' },
-            { id: 'dbms', name: 'DBMS & SQL', icon: '🗄️', sem: 'Sem 4' },
-            { id: 'computer-networks', name: 'Computer Networks', icon: '🌐', sem: 'Sem 5' },
-            { id: 'operating-systems', name: 'Operating Systems', icon: '⚙️', sem: 'Sem 4' },
-            { id: 'web-technology', name: 'Web Technology', icon: '🌍', sem: 'Sem 5' }
-          ].map((subj) => (
-            <Link key={subj.id} to={`/subjects/${subj.id}`} className="glass p-4 rounded-xl hover:border-brand-500/50 transition-all flex flex-col justify-between group">
-              <div>
-                <span className="text-3xl mb-2 block">{subj.icon}</span>
-                <span className="text-xs text-sky-700 font-semibold">{subj.sem}</span>
-                <h4 className="font-semibold text-sm mt-1 text-slate-900 group-hover:text-brand-700 transition-colors">{subj.name}</h4>
-              </div>
-              <span className="text-xs text-slate-400 mt-3 font-medium">Read Guide →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* Interactive SGPA to Percentage Tool */}
       <section className="max-w-4xl mx-auto px-4 pb-16">
         <div className="glass rounded-3xl p-8 border border-slate-200">
@@ -306,25 +223,6 @@ export default function Landing() {
             <h3 className="font-semibold mb-2">Smart Study Assistant</h3>
             <p className="text-slate-600 text-sm">Use our built-in AI assistant to ask doubts, get summaries, and understand complex topics.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Blog CTA */}
-      <section className="max-w-4xl mx-auto px-4 pb-16 text-center">
-        <div className="glass rounded-3xl p-8 border border-brand-500/20 bg-brand-900/10">
-          <h2 className="font-display font-semibold text-2xl mb-3">Latest from Our Educational Blog</h2>
-          <p className="text-slate-600 mb-6 max-w-xl mx-auto text-sm">Read our original educational articles, exam preparation roadmaps, and SBTE Bihar diploma engineering updates.</p>
-          <Link to="/blog" className="btn-primary px-6 py-3 rounded-xl font-medium inline-block hover:opacity-90 transition">Explore Blog Articles &rarr;</Link>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="max-w-4xl mx-auto px-4 pb-16">
-        <h2 className="font-display font-semibold text-2xl mb-4">About HUB STUDY</h2>
-        <div className="glass p-6 rounded-xl text-slate-600 text-sm space-y-4 leading-relaxed">
-          <p>HUB STUDY is a comprehensive open-access educational platform designed specifically for Computer Science & Engineering (CSE) and Information Technology (IT) diploma students. Our mission is to make quality study materials accessible to every student, helping them excel in their semester exams and build a strong technical foundation.</p>
-          <p>We understand the challenges diploma students face when searching for reliable notes, previous year question papers (PYQs), and accurate syllabus information. HUB STUDY solves this by offering a neatly organized, semester-wise repository of resources tailored to the State Board of Technical Education (SBTE) Bihar curriculum.</p>
-          <p>Whether you need to quickly check your results, download the latest class routine, prepare with important questions, or read detailed subject guides with interactive practice quizzes, HUB STUDY is your all-in-one companion. Developed by Ujjwal Mehta at Government Polytechnic Gaya, this platform continues to evolve with new features added regularly based on student community feedback.</p>
         </div>
       </section>
 

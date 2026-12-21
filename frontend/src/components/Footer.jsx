@@ -20,7 +20,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-slate-500">
               <li><Link to="/" className="hover:text-brand-700 transition">Home</Link></li>
               <li><Link to="/subjects" className="hover:text-brand-700 transition">Subject Guides</Link></li>
-              <li><Link to="/blog" className="hover:text-brand-700 transition">Blog</Link></li>
               <li><Link to="/documents" className="hover:text-brand-700 transition">Documents</Link></li>
               <li><Link to="/team" className="hover:text-brand-700 transition">Team</Link></li>
             </ul>
