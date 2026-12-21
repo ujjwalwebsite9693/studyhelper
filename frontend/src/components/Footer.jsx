@@ -53,6 +53,11 @@ export default function Footer() {
                   📸 Instagram (@{CONTACT.instagramHandle})
                 </a>
               </li>
+              <li>
+                <Link to="/admin/login" className="hover:text-brand-700 transition flex items-center gap-2">
+                  🔐 Admin Login Portal
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
