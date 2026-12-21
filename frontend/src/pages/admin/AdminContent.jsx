@@ -31,6 +31,7 @@ export default function AdminContent() {
   const [file, setFile] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [filterType, setFilterType] = useState('all');
   const [filterBranch, setFilterBranch] = useState('all');
   const [filterSem, setFilterSem] = useState('all');
@@ -181,14 +182,32 @@ export default function AdminContent() {
 
   return (
     <div>
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="font-display text-2xl font-bold">Manage Content</h1>
-        <div className="flex gap-2">
-          <button onClick={() => setBulkMode((v) => !v)} className="text-xs px-3 py-2 rounded-lg border border-slate-200 hover:bg-white">
-            {bulkMode ? 'Single upload' : 'Bulk upload'}
+      <div className="glass rounded-2xl p-4 sm:p-5 flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-slate-900">Manage Content</h1>
+          <p className="text-xs text-slate-500 mt-0.5">Upload, filter, pin, and organize notes, PYQs &amp; routines.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => { setShowForm((v) => !v); setBulkMode(false); }}
+            className="text-xs px-4 py-2 rounded-xl btn-primary font-semibold shadow-sm hover:opacity-90 transition"
+          >
+            {showForm ? '✕ Close Form' : '+ Upload Resource'}
           </button>
-          <button onClick={downloadCsv} className="text-xs px-3 py-2 rounded-lg border border-slate-200 hover:bg-white">
-            Export CSV
+          <button
+            type="button"
+            onClick={() => { setBulkMode((v) => !v); setShowForm(false); }}
+            className="text-xs px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:bg-blue-50 transition"
+          >
+            {bulkMode ? '✕ Close Bulk' : '📦 Bulk Upload'}
+          </button>
+          <button
+            type="button"
+            onClick={downloadCsv}
+            className="text-xs px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium hover:bg-blue-50 transition"
+          >
+            ⬇️ Export CSV
           </button>
         </div>
       </div>
@@ -251,7 +270,7 @@ export default function AdminContent() {
             {bulkSubmitting ? 'Uploading…' : `Upload ${bulkFiles.length || ''} file(s)`}
           </button>
         </form>
-      ) : (
+      ) : showForm ? (
         <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 mt-6 grid sm:grid-cols-2 gap-4">
           <h2 className="sm:col-span-2 font-semibold">{editingId ? 'Edit resource' : 'Upload new resource'}</h2>
 
@@ -281,7 +300,7 @@ export default function AdminContent() {
                 </select>
               </label>
             </>
-          ) : (
+          ) : showForm ? (
             <>
               <CheckboxGroup
                 label="Branches (select one or more)"
@@ -309,7 +328,7 @@ export default function AdminContent() {
               <span className="text-xs text-slate-600 mb-1 block">YouTube URL</span>
               <input required value={form.ytUrl} onChange={(e) => update('ytUrl', e.target.value)} className={inputCls} />
             </label>
-          ) : (
+          ) : showForm ? (
             <label className="block">
               <span className="text-xs text-slate-600 mb-1 block">
                 PDF file (max {MAX_PDF_LABEL}) {editingId && '— leave empty to keep current file'} —{' '}
@@ -352,7 +371,7 @@ export default function AdminContent() {
             )}
           </div>
         </form>
-      )}
+      ) : null}
 
       <div className="flex items-center justify-between mt-8 mb-3 gap-3 flex-wrap">
         <h2 className="font-semibold text-slate-900">All resources ({items.length})</h2>
@@ -403,32 +422,41 @@ export default function AdminContent() {
 
         return (
           <>
-            <div className="space-y-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {paged.length === 0 && (
-                <div className="glass rounded-xl p-6 text-center text-sm text-slate-500">
+                <div className="md:col-span-2 glass rounded-xl p-6 text-center text-sm text-slate-500">
                   No resources match your filters.
                 </div>
               )}
               {paged.map((item) => (
-                <div key={item._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
+                <div key={item._id} className="glass rounded-2xl p-4 border-t-4 border-t-brand-500 flex flex-col justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium truncate flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-brand-700">{item.branch}</span>
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Sem {item.semester}</span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{CONTENT_TYPES.find((t) => t.key === item.type)?.label}</span>
+                    </div>
+                    <p className="text-sm font-bold text-slate-900 truncate flex items-center gap-1.5">
                       {item.pinned && <span title="Must read">📌</span>}
                       {item.title}
                     </p>
-                <p className="text-xs text-slate-600">
-                  {item.branch} · Sem {item.semester} · {CONTENT_TYPES.find((t) => t.key === item.type)?.label} · {item.downloadCount} downloads
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button onClick={() => togglePin(item._id)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">
-                  {item.pinned ? 'Unpin' : 'Pin'}
-                </button>
-                <button onClick={() => startEdit(item)} className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white">Edit</button>
-                <button onClick={() => handleDelete(item._id)} className="text-xs px-3 py-1.5 rounded-lg border border-red-400/30 text-red-300 hover:bg-red-400/10">Delete</button>
-              </div>
-            </div>
-          ))}
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {item.downloadCount} downloads
+                    </p>
+                  </div>
+                  <div className="flex gap-2 pt-2 border-t border-slate-100">
+                    <button onClick={() => togglePin(item._id)} className="flex-1 text-xs py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition">
+                      {item.pinned ? 'Unpin' : '📌 Pin'}
+                    </button>
+                    <button onClick={() => { setShowForm(true); startEdit(item); }} className="flex-1 text-xs py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 transition">
+                      ✏️ Edit
+                    </button>
+                    <button onClick={() => handleDelete(item._id)} className="flex-1 text-xs py-1.5 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition">
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
           {items.length === 0 && <p className="text-slate-600 text-sm">Nothing here yet.</p>}
             </div>
 
