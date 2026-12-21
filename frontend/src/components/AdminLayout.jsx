@@ -20,7 +20,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen flex-1 md:flex bg-[#FAF7F2]">
-      <aside className="glass md:w-64 p-4 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-200/80">
+      <aside className="glass md:w-64 md:sticky md:top-0 md:h-screen md:overflow-y-auto p-4 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-200/80 shrink-0">
         <div>
           <div className="flex items-center justify-between mb-3 px-2">
             <div className="font-display font-bold text-lg text-slate-900">
