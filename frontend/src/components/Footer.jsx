@@ -3,7 +3,7 @@ import { CONTACT } from '../constants/contact';
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-blue-900 via-blue-950 to-slate-950 text-blue-100 border-t-4 border-brand-500">
+    <footer className="bg-gradient-to-br from-blue-950 via-slate-950 to-black text-blue-50 border-t-4 border-brand-500 font-semibold">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Brand Column */}
