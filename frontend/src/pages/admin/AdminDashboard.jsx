@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { adminApi } from '../../api/axios';
 import Loader from '../../components/Loader';
+
+const quickBoxes = [
+  { to: '/admin/content', icon: '📚', label: 'Content', desc: 'Notes & PYQs' },
+  { to: '/admin/documents', icon: '📄', label: 'Documents', desc: 'PDF Uploads' },
+  { to: '/admin/subject-guides', icon: '📖', label: 'Syllabus', desc: 'Subject PDFs' },
+  { to: '/admin/students', icon: '🎓', label: 'Students', desc: 'Manage Users' },
+  { to: '/admin/notices', icon: '📢', label: 'Notices', desc: 'Ticker & Alerts' },
+  { to: '/admin/reports', icon: '🚩', label: 'Reports', desc: 'Issue Tickets' },
+  { to: '/admin/faq', icon: '❓', label: 'Help & FAQ', desc: 'Q&A Items' },
+  { to: '/admin/logs', icon: '📜', label: 'Activity', desc: 'Admin Logs' },
+];
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -17,7 +29,25 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold">Overview</h1>
+      <h1 className="font-display text-2xl font-bold text-slate-900">Admin Overview</h1>
+      <p className="text-xs text-slate-500 mt-1">Quick jump to any section or check live platform stats.</p>
+
+      {/* Compact Square Navigation Boxes */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        {quickBoxes.map((box) => (
+          <Link
+            key={box.to}
+            to={box.to}
+            className="glass rounded-2xl p-4 hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+          >
+            <div className="text-2xl mb-2">{box.icon}</div>
+            <div>
+              <div className="font-bold text-sm text-slate-900">{box.label}</div>
+              <div className="text-[11px] text-slate-500">{box.desc}</div>
+            </div>
+          </Link>
+        ))}
+      </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-6">
         <StatCard label="Total students" value={stats.totalStudents} />
         <StatCard label="Total resources" value={stats.totalContent} />
