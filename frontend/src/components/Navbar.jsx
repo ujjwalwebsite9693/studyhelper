@@ -23,7 +23,7 @@ export default function Navbar() {
           {student && (
             <nav className="hidden md:flex items-center gap-1.5 text-sm font-medium">
               <Link to="/dashboard" className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-blue-50 transition">Dashboard</Link>
-              <Link to="/subjects" className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-blue-50 transition">Syllabus</Link>
+              <Link to="/section/syllabus" className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-blue-50 transition">Syllabus</Link>
               <Link to="/result" className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-blue-50 transition">Result</Link>
               <Link to="/bookmarks" className="px-3 py-1.5 rounded-lg text-slate-700 hover:text-brand-700 hover:bg-blue-50 transition">Saved</Link>
             </nav>
