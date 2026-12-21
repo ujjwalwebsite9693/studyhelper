@@ -17,6 +17,7 @@ export default function AdminSubjectGuides() {
   const [title, setTitle] = useState('');
   const [subjectCode, setSubjectCode] = useState('');
   const [syllabusUrl, setSyllabusUrl] = useState('');
+  const [pdfFile, setPdfFile] = useState(null);
 
   // Filter, Sort & Pagination State
   const [search, setSearch] = useState('');
@@ -29,7 +30,7 @@ export default function AdminSubjectGuides() {
   const fetchGuides = async () => {
     setLoading(true);
     try {
-      const res = await adminApi.get('/subjects?limit=200');
+      const res = await adminApi.get('/subjects/public?limit=100');
       setGuides(res.data.guides || res.data || []);
     } catch {
       toast.error('Failed to load subject syllabi');
@@ -93,21 +94,33 @@ export default function AdminSubjectGuides() {
       return;
     }
     setSubmitting(true);
-    const slug = `${subjectCode || 'subj'}-${title}`
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
-
-    const payload = {
-      title: title.trim(),
-      subjectCode: subjectCode.trim(),
-      syllabusUrl: syllabusUrl.trim(),
-      slug,
-      branch,
-      semester: Number(semester),
-    };
-
     try {
+      let finalUrl = syllabusUrl.trim();
+      if (pdfFile) {
+        const fd = new FormData();
+        fd.append('title', `${title.trim()} Syllabus`);
+        fd.append('category', 'Syllabus');
+        fd.append('file', pdfFile);
+        const uploadRes = await adminApi.post('/documents', fd, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        finalUrl = uploadRes.data.fileUrl || finalUrl;
+      }
+
+      const slug = `${subjectCode || 'subj'}-${title}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+      const payload = {
+        title: title.trim(),
+        subjectCode: subjectCode.trim(),
+        syllabusUrl: finalUrl,
+        slug,
+        branch,
+        semester: Number(semester),
+      };
+
       if (editingId) {
         await adminApi.put(`/subjects/${editingId}`, payload);
         toast.success('Subject syllabus updated!');
@@ -115,6 +128,7 @@ export default function AdminSubjectGuides() {
         await adminApi.post('/subjects', payload);
         toast.success('Subject syllabus added!');
       }
+      setPdfFile(null);
       resetForm();
       fetchGuides();
     } catch (err) {
@@ -215,11 +229,20 @@ export default function AdminSubjectGuides() {
               className={inputCls}
             />
           </div>
-          <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Syllabus PDF URL</label>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Upload Syllabus PDF (max 10MB)</label>
             <input
-              required
+              type="file"
+              accept="application/pdf"
+              onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
+              className={inputCls}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Or Paste PDF URL</label>
+            <input
               type="url"
+              required={!pdfFile}
               value={syllabusUrl}
               onChange={(e) => setSyllabusUrl(e.target.value)}
               placeholder="https://.../syllabus.pdf"

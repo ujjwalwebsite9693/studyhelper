@@ -36,7 +36,7 @@ router.get('/public', async (req, res) => {
     const skip = (parseInt(page) - 1) * parseInt(limit);
     
     const guides = await SubjectGuide.find(query)
-      .select('slug title branch semester metaDescription introduction createdAt')
+      .select('slug title subjectCode syllabusUrl branch semester metaDescription introduction createdAt')
       .sort(sortObj)
       .skip(skip)
       .limit(parseInt(limit));
