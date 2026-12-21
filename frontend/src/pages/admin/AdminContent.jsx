@@ -36,6 +36,8 @@ export default function AdminContent() {
   const [filterBranch, setFilterBranch] = useState('all');
   const [filterSem, setFilterSem] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
+  const [groupBySubject, setGroupBySubject] = useState(true);
+  const [selectedSubject, setSelectedSubject] = useState(null);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
 
@@ -374,8 +376,32 @@ export default function AdminContent() {
       ) : null}
 
       <div className="glass rounded-2xl p-4 mt-6 mb-4 space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-bold text-slate-900 text-base">All Resources ({items.length})</h2>
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 className="font-bold text-slate-900 text-base">
+            {selectedSubject ? `📁 ${selectedSubject}` : `All Resources (${items.length})`}
+          </h2>
+          <div className="flex items-center gap-2">
+            {selectedSubject && (
+              <button
+                type="button"
+                onClick={() => { setSelectedSubject(null); setPage(1); }}
+                className="text-xs px-3 py-1.5 rounded-lg bg-blue-50 text-brand-700 font-semibold hover:bg-blue-100 transition"
+              >
+                ← All Subjects
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => { setGroupBySubject((v) => !v); setSelectedSubject(null); setPage(1); }}
+              className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition ${
+                groupBySubject
+                  ? 'bg-brand-600 text-white border-brand-600'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
+              }`}
+            >
+              {groupBySubject ? '📁 Subject Folders' : '📄 Flat List'}
+            </button>
+          </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <input
@@ -417,10 +443,59 @@ export default function AdminContent() {
             if (sortBy === 'semester') return (a.semester || 0) - (b.semester || 0);
             return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
           });
+        const getSubjectKey = (item) => {
+          if (item.subject && item.subject.trim()) return item.subject.trim();
+          const t = (item.title || '').replace(/\s+(unit|ch|chapter|module|part)\s*\d+.*$/i, '').trim();
+          return t || 'General / Other';
+        };
+
+        if (groupBySubject && !selectedSubject) {
+          const groups = {};
+          filtered.forEach((it) => {
+            const key = getSubjectKey(it);
+            if (!groups[key]) groups[key] = [];
+            groups[key].push(it);
+          });
+          const groupEntries = Object.entries(groups).sort((a, b) => a[0].localeCompare(b[0]));
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {groupEntries.length === 0 && (
+                <div className="sm:col-span-2 lg:col-span-3 glass rounded-xl p-6 text-center text-sm text-slate-500">
+                  No subjects match your filters.
+                </div>
+              )}
+              {groupEntries.map(([subj, list]) => (
+                <button
+                  key={subj}
+                  type="button"
+                  onClick={() => { setSelectedSubject(subj); setPage(1); }}
+                  className="glass rounded-2xl p-4 border-t-4 border-t-brand-600 text-left hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-2xl">📁</span>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-brand-700">
+                      {list.length} {list.length === 1 ? 'file' : 'files'}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-sm truncate">{subj}</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">Click to view &amp; manage units →</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          );
+        }
+
+        const activeList = selectedSubject
+          ? filtered.filter((it) => getSubjectKey(it) === selectedSubject)
+          : filtered;
+
         const PER_PAGE = 10;
-        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        const totalPages = Math.max(1, Math.ceil(activeList.length / PER_PAGE));
         const safePage = Math.min(page, totalPages);
-        const paged = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+        const paged = activeList.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
 
         return (
           <>
