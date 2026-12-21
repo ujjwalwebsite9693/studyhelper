@@ -25,6 +25,8 @@ export default function AdminSubjectGuides() {
 
   // Form State
   const [title, setTitle] = useState('');
+  const [subjectCode, setSubjectCode] = useState('');
+  const [syllabusUrl, setSyllabusUrl] = useState('');
   const [slug, setSlug] = useState('');
   const [branch, setBranch] = useState('BOTH');
   const [semester, setSemester] = useState(1);

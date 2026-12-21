@@ -3,6 +3,8 @@ const mongoose = require('mongoose');
 const subjectGuideSchema = new mongoose.Schema({
   slug: { type: String, required: true, unique: true, trim: true },
   title: { type: String, required: true, trim: true },
+  subjectCode: { type: String, default: '', trim: true },
+  syllabusUrl: { type: String, default: '', trim: true },
   branch: { type: String, required: true, enum: ['CSE', 'IT', 'BOTH'] },
   semester: { type: Number, required: true, enum: [1, 2, 3, 4, 5, 6] },
   introduction: { type: String, default: '' },

@@ -120,44 +120,47 @@ const SubjectsList = () => {
                     <div className="glass p-6 text-center text-red-400">{error}</div>
                 ) : subjects.length > 0 ? (
                     <>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
                             {subjects.map((subject) => (
-                                <div key={subject._id} className="glass rounded-xl p-6 hover:border-brand-500/50 transition-colors flex flex-col">
-                                    <div className="flex gap-2 mb-4">
-                                        <span className="bg-brand-500/20 text-brand-700 text-xs px-2 py-1 rounded-full font-medium">
-                                            {subject.branch}
-                                        </span>
-                                        <span className="bg-accent-500/20 text-sky-700 text-xs px-2 py-1 rounded-full font-medium">
-                                            Sem {subject.semester}
-                                        </span>
-                                    </div>
-                                    <h3 className="text-xl font-sora font-bold mb-3 text-slate-900 group-hover:text-brand-700 transition-colors">
-                                        {subject.title}
-                                    </h3>
-                                    <div className="mb-6 flex-1">
-                                        <p className="text-xs font-semibold uppercase tracking-wider text-brand-700 mb-2">Syllabus / Units:</p>
-                                        {subject.chapters && subject.chapters.length > 0 ? (
-                                            <ul className="space-y-1.5 text-sm text-slate-600">
-                                                {subject.chapters.slice(0, 4).map((ch, idx) => (
-                                                    <li key={idx} className="flex items-start gap-2">
-                                                        <span className="text-brand-600 font-bold">•</span>
-                                                        <span className="line-clamp-1">{ch.title || ch}</span>
-                                                    </li>
-                                                ))}
-                                                {subject.chapters.length > 4 && (
-                                                    <li className="text-xs text-slate-500 pl-4">+ {subject.chapters.length - 4} more units</li>
-                                                )}
-                                            </ul>
-                                        ) : (
-                                            <p className="text-sm text-slate-500">Complete SBTE syllabus &amp; chapter guides</p>
+                                <div key={subject._id} className="glass rounded-2xl p-5 hover:border-brand-400 transition-all flex flex-col justify-between aspect-square">
+                                    <div>
+                                        <div className="flex flex-wrap gap-1.5 mb-3">
+                                            <span className="bg-blue-100 text-brand-700 text-[11px] px-2 py-0.5 rounded-full font-semibold">
+                                                {subject.branch}
+                                            </span>
+                                            <span className="bg-sky-100 text-sky-700 text-[11px] px-2 py-0.5 rounded-full font-semibold">
+                                                Sem {subject.semester}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-base sm:text-lg font-sora font-bold text-slate-900 line-clamp-2 leading-snug">
+                                            {subject.title}
+                                        </h3>
+                                        {subject.subjectCode && (
+                                            <p className="text-xs font-mono font-semibold text-slate-500 mt-1.5">
+                                                Code: {subject.subjectCode}
+                                            </p>
                                         )}
                                     </div>
-                                    <Link
-                                        to={`/subjects/${subject.slug || subject._id}`}
-                                        className="text-sky-700 font-medium hover:text-accent-300 flex items-center gap-1"
-                                    >
-                                        Read Full Guide &rarr;
-                                    </Link>
+
+                                    <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                                        {subject.syllabusUrl ? (
+                                            <a
+                                                href={subject.syllabusUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="w-full py-2 px-3 rounded-xl btn-primary text-xs font-semibold text-center hover:opacity-90 transition"
+                                            >
+                                                📄 View Syllabus (PDF)
+                                            </a>
+                                        ) : (
+                                            <Link
+                                                to={`/subjects/${subject.slug || subject._id}`}
+                                                className="w-full py-2 px-3 rounded-xl btn-primary text-xs font-semibold text-center hover:opacity-90 transition"
+                                            >
+                                                📄 View Syllabus
+                                            </Link>
+                                        )}
+                                    </div>
                                 </div>
                             ))}
                         </div>
