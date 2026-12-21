@@ -50,18 +50,32 @@ export default function StudentLayout() {
 
       <aside className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md md:bg-white/90 md:w-64 md:h-screen md:overflow-y-auto p-4 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-200/80 shrink-0">
         <div>
-          <div className="flex items-center justify-between mb-1 md:mb-3 px-1">
-            <div className="font-display font-bold text-lg text-slate-900">
+          <div className="flex items-center justify-between mb-1 md:mb-3 px-1 gap-2">
+            <div className="font-display font-bold text-lg text-slate-900 shrink-0">
               HUB<span className="text-gradient">STUDY</span>
               <span className="block text-[10px] tracking-widest text-brand-700 font-semibold">
                 STUDENT PORTAL
               </span>
             </div>
+
+            {student && (
+              <div className="flex md:hidden items-center gap-2 bg-white border border-slate-200 rounded-full px-2.5 py-1 shadow-xs min-w-0">
+                <img
+                  src={student.dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(student.name)}&background=1d4ed8&color=fff`}
+                  alt="profile"
+                  className="h-6 w-6 rounded-full object-cover border border-blue-200 shrink-0"
+                />
+                <span className="text-[11px] font-semibold text-brand-700 truncate">
+                  {student.branch} · Sem {student.semester}
+                </span>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-blue-50 transition"
+              className="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-blue-50 transition shrink-0"
             >
               {menuOpen ? '✕' : '☰'}
             </button>
