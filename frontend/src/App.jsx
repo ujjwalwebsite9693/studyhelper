@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import StudentLayout from './components/StudentLayout';
 import AdminProtectedRoute from './components/AdminProtectedRoute';
 import AdminLayout from './components/AdminLayout';
 import Footer from './components/Footer';
@@ -77,13 +78,15 @@ export default function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
 
-                <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-                <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-                <Route path="/section/:type" element={<ProtectedRoute><ContentSection /></ProtectedRoute>} />
-                <Route path="/result" element={<ProtectedRoute><Result /></ProtectedRoute>} />
-                <Route path="/notices" element={<ProtectedRoute><Notices /></ProtectedRoute>} />
-                <Route path="/bookmarks" element={<ProtectedRoute><Bookmarks /></ProtectedRoute>} />
-                <Route path="/help" element={<ProtectedRoute><Help /></ProtectedRoute>} />
+                <Route element={<ProtectedRoute><StudentLayout /></ProtectedRoute>}>
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/section/:type" element={<ContentSection />} />
+                  <Route path="/result" element={<Result />} />
+                  <Route path="/notices" element={<Notices />} />
+                  <Route path="/bookmarks" element={<Bookmarks />} />
+                  <Route path="/help" element={<Help />} />
+                </Route>
 
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route
