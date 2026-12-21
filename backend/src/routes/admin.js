@@ -64,6 +64,21 @@ router.get('/logs', requireAdmin, async (req, res) => {
   res.json(logs);
 });
 
+router.delete('/logs/:id', requireAdmin, async (req, res) => {
+  await AdminLog.findByIdAndDelete(req.params.id);
+  res.json({ ok: true });
+});
+
+router.post('/logs/bulk-delete', requireAdmin, async (req, res) => {
+  const { ids, all } = req.body || {};
+  if (all) {
+    await AdminLog.deleteMany({});
+  } else if (Array.isArray(ids) && ids.length > 0) {
+    await AdminLog.deleteMany({ _id: { $in: ids } });
+  }
+  res.json({ ok: true });
+});
+
 // GET /api/admin/students
 router.get('/students', requireAdmin, async (req, res) => {
   const students = await Student.find().select('-password').sort({ createdAt: -1 });
