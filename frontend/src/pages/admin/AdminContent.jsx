@@ -32,6 +32,10 @@ export default function AdminContent() {
   const [editingId, setEditingId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [filterType, setFilterType] = useState('all');
+  const [filterBranch, setFilterBranch] = useState('all');
+  const [filterSem, setFilterSem] = useState('all');
+  const [sortBy, setSortBy] = useState('newest');
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
 
   const [bulkMode, setBulkMode] = useState(false);
@@ -351,28 +355,67 @@ export default function AdminContent() {
       )}
 
       <div className="flex items-center justify-between mt-8 mb-3 gap-3 flex-wrap">
-        <h2 className="font-semibold">All resources ({items.length})</h2>
-        <div className="flex gap-2">
+        <h2 className="font-semibold text-slate-900">All resources ({items.length})</h2>
+        <div className="flex flex-wrap gap-2">
           <input
-            placeholder="Search title/subject…" value={search} onChange={(e) => setSearch(e.target.value)}
-            className={`${inputCls} w-48`}
+            placeholder="Search title/subject…"
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            className={`${inputCls} w-44`}
           />
-          <select value={filterType} onChange={(e) => setFilterType(e.target.value)} className={`${inputCls} w-auto`}>
+          <select value={filterBranch} onChange={(e) => { setFilterBranch(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+            <option value="all">All Branches</option>
+            {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+          <select value={filterSem} onChange={(e) => { setFilterSem(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+            <option value="all">All Semesters</option>
+            {SEMESTERS.map((s) => <option key={s} value={String(s)}>Sem {s}</option>)}
+          </select>
+          <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
             <option value="all">All categories</option>
             {CONTENT_TYPES.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
+          </select>
+          <select value={sortBy} onChange={(e) => { setSortBy(e.target.value); setPage(1); }} className={`${inputCls} w-auto`}>
+            <option value="newest">Sort: Newest</option>
+            <option value="oldest">Sort: Oldest</option>
+            <option value="title">Sort: Title A–Z</option>
+            <option value="downloads">Sort: Most Downloaded</option>
+            <option value="semester">Sort: Semester</option>
           </select>
         </div>
       </div>
 
-      {loading ? <Loader /> : (
-        <div className="space-y-2">
-          {items.map((item) => (
-            <div key={item._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-sm font-medium truncate flex items-center gap-1.5">
-                  {item.pinned && <span title="Must read">📌</span>}
-                  {item.title}
-                </p>
+      {loading ? <Loader /> : (() => {
+        const filtered = items
+          .filter((item) => filterBranch === 'all' || item.branch === filterBranch)
+          .filter((item) => filterSem === 'all' || String(item.semester) === filterSem)
+          .sort((a, b) => {
+            if (sortBy === 'oldest') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+            if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
+            if (sortBy === 'downloads') return (b.downloadCount || 0) - (a.downloadCount || 0);
+            if (sortBy === 'semester') return (a.semester || 0) - (b.semester || 0);
+            return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+          });
+        const PER_PAGE = 10;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        const safePage = Math.min(page, totalPages);
+        const paged = filtered.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
+        return (
+          <>
+            <div className="space-y-2">
+              {paged.length === 0 && (
+                <div className="glass rounded-xl p-6 text-center text-sm text-slate-500">
+                  No resources match your filters.
+                </div>
+              )}
+              {paged.map((item) => (
+                <div key={item._id} className="glass rounded-lg p-3 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium truncate flex items-center gap-1.5">
+                      {item.pinned && <span title="Must read">📌</span>}
+                      {item.title}
+                    </p>
                 <p className="text-xs text-slate-600">
                   {item.branch} · Sem {item.semester} · {CONTENT_TYPES.find((t) => t.key === item.type)?.label} · {item.downloadCount} downloads
                 </p>
@@ -387,8 +430,34 @@ export default function AdminContent() {
             </div>
           ))}
           {items.length === 0 && <p className="text-slate-600 text-sm">Nothing here yet.</p>}
-        </div>
-      )}
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between glass rounded-xl p-3 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={safePage === 1}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 disabled:opacity-40 hover:bg-blue-50 transition"
+                >
+                  ← Previous
+                </button>
+                <span className="text-xs font-medium text-slate-600">
+                  Page {safePage} of {totalPages} ({filtered.length} items)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={safePage === totalPages}
+                  className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 disabled:opacity-40 hover:bg-blue-50 transition"
+                >
+                  Next →
+                </button>
+              </div>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }
