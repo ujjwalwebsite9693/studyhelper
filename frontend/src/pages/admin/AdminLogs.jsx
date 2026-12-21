@@ -56,8 +56,8 @@ export default function AdminLogs() {
       toast.success(all ? 'All logs cleared' : 'Selected logs deleted');
       setSelected(new Set());
       load();
-    } catch {
-      toast.error('Bulk delete failed');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || err?.message || 'Bulk delete failed');
     }
   }
 
