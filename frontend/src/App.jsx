@@ -107,7 +107,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </div>
-            {!location.pathname.startsWith('/admin') && <Footer />}
+            {!['/admin', '/dashboard', '/profile', '/section', '/result', '/notices', '/bookmarks', '/help'].some((p) => location.pathname.startsWith(p)) && <Footer />}
           </div>
           <HelpButton />
           <ChatbotGate />
