@@ -51,12 +51,18 @@ export default function Result() {
   return (
     <div className="flex-1">
       <Navbar />
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
-        <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">← Back to dashboard</Link>
-        <h1 className="font-display text-2xl font-bold mt-2">Download Result</h1>
-        <p className="text-slate-500 text-sm mt-1">Choose a semester and download your result as a PDF.</p>
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-4 space-y-6">
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-lg">
+          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-blue-50 mb-2">
+            SBTE Bihar · Instant PDF
+          </span>
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">🎓 Download Result</h1>
+          <p className="text-blue-100/90 text-sm mt-1">
+            Select your semester and download your official marksheet PDF in 1 click.
+          </p>
+        </div>
 
-        <div className="glass rounded-2xl p-6 mt-6">
+        <div className="glass rounded-2xl p-6 border-t-4 border-t-brand-600">
           <label className="block mb-4">
             <span className="text-xs text-slate-600 mb-1 block">Semester</span>
             <select
