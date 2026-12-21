@@ -4,8 +4,9 @@ export const CONTACT = {
   developer: 'Ujjwal Mehta',
   instagramHandle: 'its_ujjwal.x',
   instagramUrl: 'https://instagram.com/its_ujjwal.x',
-  website: 'ujjwalsiteco.vercel.app',
-  websiteUrl: 'https://ujjwalsiteco.vercel.app',
-  whatsappDisplay: '+91 89872 06468',
-  whatsappUrl: 'https://wa.me/918987206468',
+  email: 'ujjwalmehta.in@gmail.com',
+  website: 'ujjwalmehta.in',
+  websiteUrl: 'https://ujjwalmehta.in',
+  whatsappDisplay: '+91 92410 34816',
+  whatsappUrl: 'https://wa.me/919241034816',
 };

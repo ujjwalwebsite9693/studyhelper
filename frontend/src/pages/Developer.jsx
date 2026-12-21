@@ -306,10 +306,10 @@ export default function Developer() {
               <span>💬</span> Chat on WhatsApp ({CONTACT.whatsappDisplay})
             </a>
             <a
-              href="mailto:ujjwalcse07@gmail.com"
+              href="mailto:ujjwalmehta.in@gmail.com"
               className="glass px-6 py-3 rounded-xl font-medium text-sm hover:border-blue-200 transition text-slate-900 inline-flex items-center gap-2"
             >
-              <span>✉️</span> Email: ujjwalcse07@gmail.com
+              <span>✉️</span> Email: ujjwalmehta.in@gmail.com
             </a>
             <a
               href="https://t.me/ujjwal_mehta_1"

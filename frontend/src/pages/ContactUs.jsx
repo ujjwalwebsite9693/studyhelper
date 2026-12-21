@@ -28,7 +28,7 @@ const ContactUs = () => {
                     </a>
 
                     {/* Email */}
-                    <a href="mailto:ujjwalcse07@gmail.com" className="glass p-8 rounded-2xl text-center hover:border-red-500/50 hover:-translate-y-1 transition-all group">
+                    <a href="mailto:ujjwalmehta.in@gmail.com" className="glass p-8 rounded-2xl text-center hover:border-red-500/50 hover:-translate-y-1 transition-all group">
                         <div className="w-16 h-16 mx-auto bg-red-500/10 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                             ✉️
                         </div>

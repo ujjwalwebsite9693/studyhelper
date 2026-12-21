@@ -66,7 +66,7 @@ const TermsOfService = () => {
 
                     <section>
                         <h2>9. Contact</h2>
-                        <p>If you have any questions about these Terms, please contact us at <a href="mailto:ujjwalcse07@gmail.com">ujjwalcse07@gmail.com</a>.</p>
+                        <p>If you have any questions about these Terms, please contact us at <a href="mailto:ujjwalmehta.in@gmail.com">ujjwalmehta.in@gmail.com</a>.</p>
                     </section>
 
                 </div>

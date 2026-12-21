@@ -70,7 +70,7 @@ const PrivacyPolicy = () => {
                     <section>
                         <h2>8. Contact Us</h2>
                         <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-                        <p>Email: <a href="mailto:ujjwalcse07@gmail.com">ujjwalcse07@gmail.com</a></p>
+                        <p>Email: <a href="mailto:ujjwalmehta.in@gmail.com">ujjwalmehta.in@gmail.com</a></p>
                     </section>
 
                 </div>
