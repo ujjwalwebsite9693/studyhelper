@@ -37,6 +37,7 @@ export default function AdminContent() {
   const [filterSem, setFilterSem] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
   const [groupBySubject, setGroupBySubject] = useState(true);
+  const [selectedSemFolder, setSelectedSemFolder] = useState(null);
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -392,7 +393,11 @@ export default function AdminContent() {
       <div className="glass rounded-2xl p-4 mt-6 mb-4 space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h2 className="font-bold text-slate-900 text-base">
-            {selectedSubject ? `📁 ${selectedSubject}` : `All Resources (${items.length})`}
+            {selectedSubject
+              ? `📁 Sem ${selectedSemFolder} / ${selectedSubject}`
+              : selectedSemFolder
+              ? `📁 Semester ${selectedSemFolder} Subjects`
+              : `All Resources (${items.length})`}
           </h2>
           <div className="flex items-center gap-2">
             {selectedSubject && (
@@ -401,19 +406,28 @@ export default function AdminContent() {
                 onClick={() => { setSelectedSubject(null); setPage(1); }}
                 className="text-xs px-3 py-1.5 rounded-lg bg-blue-50 text-brand-700 font-semibold hover:bg-blue-100 transition"
               >
-                ← All Subjects
+                ← Back to Sem {selectedSemFolder}
+              </button>
+            )}
+            {selectedSemFolder && !selectedSubject && (
+              <button
+                type="button"
+                onClick={() => { setSelectedSemFolder(null); setPage(1); }}
+                className="text-xs px-3 py-1.5 rounded-lg bg-blue-50 text-brand-700 font-semibold hover:bg-blue-100 transition"
+              >
+                ← All Semesters
               </button>
             )}
             <button
               type="button"
-              onClick={() => { setGroupBySubject((v) => !v); setSelectedSubject(null); setPage(1); }}
+              onClick={() => { setGroupBySubject((v) => !v); setSelectedSemFolder(null); setSelectedSubject(null); setPage(1); }}
               className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition ${
                 groupBySubject
                   ? 'bg-brand-600 text-white border-brand-600'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
               }`}
             >
-              {groupBySubject ? '📁 Subject Folders' : '📄 Flat List'}
+              {groupBySubject ? '📁 Folder View' : '📄 Flat List'}
             </button>
           </div>
         </div>
@@ -467,21 +481,54 @@ export default function AdminContent() {
               rawSubj === `${s.code} - ${s.name}` ||
               combined.includes(s.code.toLowerCase()) ||
               combined.includes(nameLower) ||
+              (s.code === '2600102B' && (combined.includes('applied physics') || combined.includes('physics'))) ||
+              (s.code === '2600101' && (combined.includes('basic engg') || combined.includes('basic engineering mathematics'))) ||
               (s.code === '2618102' && combined.includes('web tech')) ||
               (s.code === '2618101' && (combined.includes('c prog') || combined.includes('programming with c'))) ||
               (s.code === '2418401' && combined.includes('java')) ||
-              (s.code === '2418403' && (combined.includes('dbms') || combined.includes('database')))
+              (s.code === '2418403' && (combined.includes('dbms') || combined.includes('database'))) ||
+              (s.code === '2418301' && combined.includes('data structure')) ||
+              (s.code === '2418302' && combined.includes('operating system')) ||
+              (s.code === '2418305' && combined.includes('python'))
             );
           });
           if (matched) return `${matched.code} - ${matched.name}`;
-          if (rawSubj) return rawSubj;
-          const t = rawTitle.replace(/\s+(unit|ch|chapter|module|part)\s*\d+.*$/i, '').trim();
-          return t || 'General / Other';
+          return 'General / Routine & Syllabus';
         };
 
-        if (groupBySubject && !selectedSubject) {
+        if (groupBySubject && !selectedSemFolder) {
+          return (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              {SEMESTERS.map((sem) => {
+                const count = filtered.filter((it) => Number(it.semester) === sem).length;
+                return (
+                  <button
+                    key={sem}
+                    type="button"
+                    onClick={() => { setSelectedSemFolder(sem); setPage(1); }}
+                    className="glass rounded-2xl p-5 border-t-4 border-t-brand-600 text-left hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-3xl">📁</span>
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-brand-700">
+                        {count} {count === 1 ? 'file' : 'files'}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-slate-900 text-base">Semester {sem}</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">Open subject folders →</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          );
+        }
+
+        if (groupBySubject && selectedSemFolder && !selectedSubject) {
+          const semItems = filtered.filter((it) => Number(it.semester) === selectedSemFolder);
           const groups = {};
-          filtered.forEach((it) => {
+          semItems.forEach((it) => {
             const key = getSubjectKey(it);
             if (!groups[key]) groups[key] = [];
             groups[key].push(it);
@@ -492,7 +539,7 @@ export default function AdminContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {groupEntries.length === 0 && (
                 <div className="sm:col-span-2 lg:col-span-3 glass rounded-xl p-6 text-center text-sm text-slate-500">
-                  No subjects match your filters.
+                  No files in Semester {selectedSemFolder} yet.
                 </div>
               )}
               {groupEntries.map(([subj, list]) => (
@@ -500,17 +547,17 @@ export default function AdminContent() {
                   key={subj}
                   type="button"
                   onClick={() => { setSelectedSubject(subj); setPage(1); }}
-                  className="glass rounded-2xl p-4 border-t-4 border-t-brand-600 text-left hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 cursor-pointer"
+                  className="glass rounded-2xl p-4 border-t-4 border-t-sky-500 text-left hover:border-brand-400 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-2xl">📁</span>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-brand-700">
+                    <span className="text-2xl">📂</span>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">
                       {list.length} {list.length === 1 ? 'file' : 'files'}
                     </span>
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm truncate">{subj}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Click to view &amp; manage units →</p>
+                    <p className="text-xs text-slate-500 mt-0.5">Click to manage files →</p>
                   </div>
                 </button>
               ))}
@@ -519,7 +566,7 @@ export default function AdminContent() {
         }
 
         const activeList = selectedSubject
-          ? filtered.filter((it) => getSubjectKey(it) === selectedSubject)
+          ? filtered.filter((it) => Number(it.semester) === selectedSemFolder && getSubjectKey(it) === selectedSubject)
           : filtered;
 
         const PER_PAGE = 10;
