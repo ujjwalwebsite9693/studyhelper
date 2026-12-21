@@ -18,7 +18,7 @@ const ContactUs = () => {
                 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
                     {/* WhatsApp */}
-                    <a href="https://wa.me/917462002715" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-green-500/50 hover:-translate-y-1 transition-all group">
+                    <a href="https://wa.me/919241034816" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl text-center hover:border-green-500/50 hover:-translate-y-1 transition-all group">
                         <div className="w-16 h-16 mx-auto bg-green-500/10 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                             📱
                         </div>
