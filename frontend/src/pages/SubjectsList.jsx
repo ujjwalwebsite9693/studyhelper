@@ -189,6 +189,22 @@ const SubjectsList = () => {
                         <p className="text-slate-600">Try adjusting your search filters.</p>
                     </div>
                 )}
+
+                {/* Bottom AdSense-friendly Educational Guide Box */}
+                <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="glass rounded-2xl p-6 border-t-4 border-t-brand-600">
+                        <h2 className="text-lg font-bold text-slate-900 mb-2">📘 How to Use the SBTE Syllabus</h2>
+                        <p className="text-sm text-slate-600 leading-relaxed">
+                            Every SBTE Bihar Polytechnic theory paper follows a unit-wise marks distribution. Before starting any subject, download its official syllabus PDF above, mark high-weightage units, and pair them with our semester-wise Previous Year Questions (PYQs) to focus on the most frequently asked topics.
+                        </p>
+                    </div>
+                    <div className="glass rounded-2xl p-6 border-t-4 border-t-sky-600">
+                        <h2 className="text-lg font-bold text-slate-900 mb-2">🎯 Tips to Score 8.5+ CGPA</h2>
+                        <p className="text-sm text-slate-600 leading-relaxed">
+                            Practice all 20-mark objective questions from past papers, draw neat labeled diagrams in long-answer questions, and complete your term-work and lab practicals on time. Regular revision of core CSE &amp; IT subjects builds a strong foundation for both semester exams and technical placements.
+                        </p>
+                    </div>
+                </section>
             </main>
         </div>
     );
