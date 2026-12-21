@@ -113,10 +113,12 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-600">
-              <span>New to HUB STUDY?</span>
+            <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+              <Link to="/admin/login" className="text-slate-600 hover:text-brand-700 font-medium transition">
+                🔐 Admin? Login here →
+              </Link>
               <Link to="/register" className="text-brand-700 font-semibold hover:underline">
-                Create a free student account →
+                New user? Create account →
               </Link>
             </div>
           </div>
