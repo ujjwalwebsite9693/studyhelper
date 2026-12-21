@@ -152,16 +152,6 @@ export default function PublicHeader() {
           </Link>
 
           <Link
-            onClick={() => setIsMenuOpen(false)}
-            className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
-                ? 'border-brand-400 text-brand-700 bg-brand-500/10'
-                : 'border-slate-200 hover:bg-white'
-            }`}
-          >
-            Blog
-          </Link>
-
-          <Link
             to="/team"
             onClick={() => setIsMenuOpen(false)}
             className={`block text-sm px-4 py-2.5 rounded-lg border transition ${
