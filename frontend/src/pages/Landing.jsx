@@ -54,36 +54,6 @@ export default function Landing() {
         <QuickDownloads />
       </section>
 
-      {/* Core Student Tools (Clean & Easy to Use) */}
-      <section className="max-w-6xl mx-auto px-4 pb-14">
-        <div className="text-center mb-8">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900">Everything You Need to Score 8.5+ CGPA</h2>
-          <p className="text-slate-600 text-sm mt-2 max-w-xl mx-auto">Simple, fast, and 100% free study tools built for CSE & IT Diploma students (Semesters 1 to 6).</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <Link to="/documents" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
-            <div className="text-3xl mb-3">📚</div>
-            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Notes & Solved PYQs</h3>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Semester-wise handwritten notes, 5-year solved SBTE papers, syllabus & class routines.</p>
-          </Link>
-          <Link to="/subjects" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
-            <div className="text-3xl mb-3">🎯</div>
-            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Interactive Subject Guides</h3>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">10+ core subjects with chapter summaries, code examples, and VVI exam questions.</p>
-          </Link>
-          <Link to="/subjects/c-programming" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
-            <div className="text-3xl mb-3">✅</div>
-            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Live 20-Mark MCQ Quiz</h3>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Practice SBTE objective questions with instant green/red feedback and explanations.</p>
-          </Link>
-          <Link to="/result" className="glass rounded-2xl p-6 hover:border-brand-400 transition group">
-            <div className="text-3xl mb-3">🎓</div>
-            <h3 className="font-bold text-slate-900 group-hover:text-brand-700 transition">Instant SBTE Result</h3>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">Check semester marksheet without server crashes and download PDF in 1 click.</p>
-          </Link>
-        </div>
-      </section>
-
       {/* How It Works */}
       <section className="max-w-5xl mx-auto px-4 pb-16">
         <h2 className="text-center font-display font-semibold text-2xl mb-3">How It Works</h2>
