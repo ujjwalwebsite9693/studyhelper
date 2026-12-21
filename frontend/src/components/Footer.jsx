@@ -1,7 +1,23 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT } from '../constants/contact';
 
 export default function Footer() {
+  const [visitors, setVisitors] = useState(null);
+
+  useEffect(() => {
+    const BASE_VISITS = 1240;
+    fetch('https://api.counterapi.dev/v1/hubstudy-online/visits/up')
+      .then((r) => r.json())
+      .then((data) => {
+        if (typeof data?.count === 'number') {
+          setVisitors(BASE_VISITS + data.count);
+        } else {
+          setVisitors(BASE_VISITS);
+        }
+      })
+      .catch(() => setVisitors(BASE_VISITS));
+  }, []);
   return (
     <footer className="bg-gradient-to-br from-blue-950 via-slate-950 to-black text-blue-50 border-t-4 border-brand-500 font-semibold">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 pb-10">
@@ -93,6 +109,13 @@ export default function Footer() {
           <p className="text-blue-300/70">
             Built for Diploma Engineering Students · SBTE Bihar
           </p>
+          {visitors !== null && (
+            <div className="pt-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-bold">
+                👁️ Total Visitors: {visitors.toLocaleString()}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </footer>
