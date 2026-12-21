@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { adminApi } from '../../api/axios';
 import Loader from '../../components/Loader';
-import { CONTENT_TYPES, BRANCHES, SEMESTERS } from '../../constants/contentTypes';
+import { CONTENT_TYPES, BRANCHES, SEMESTERS, SUBJECT_FOLDERS } from '../../constants/contentTypes';
 
 // branches/semesters are always arrays now — in "create" mode the checkboxes
 // let you pick more than one, so a single PDF can go out to e.g. both
@@ -224,8 +224,15 @@ export default function AdminContent() {
             </select>
           </label>
           <label className="block">
-            <span className="text-xs text-slate-600 mb-1 block">Subject (optional, applies to all)</span>
-            <input value={bulkForm.subject} onChange={(e) => setBulkForm((f) => ({ ...f, subject: e.target.value }))} className={inputCls} />
+            <span className="text-xs text-slate-600 mb-1 block">Subject Folder (applies to all)</span>
+            <select value={bulkForm.subject} onChange={(e) => setBulkForm((f) => ({ ...f, subject: e.target.value }))} className={inputCls}>
+              <option value="">General / Other</option>
+              {SUBJECT_FOLDERS.map((s) => (
+                <option key={s.code} value={`${s.code} - ${s.name}`}>
+                  Sem {s.sem} · {s.code} - {s.name}
+                </option>
+              ))}
+            </select>
           </label>
 
           <CheckboxGroup
@@ -321,8 +328,15 @@ export default function AdminContent() {
           )}
 
           <label className="block">
-            <span className="text-xs text-slate-600 mb-1 block">Subject (optional)</span>
-            <input value={form.subject} onChange={(e) => update('subject', e.target.value)} className={inputCls} />
+            <span className="text-xs text-slate-600 mb-1 block">Subject Folder</span>
+            <select value={form.subject} onChange={(e) => update('subject', e.target.value)} className={inputCls}>
+              <option value="">General / Other</option>
+              {SUBJECT_FOLDERS.map((s) => (
+                <option key={s.code} value={`${s.code} - ${s.name}`}>
+                  Sem {s.sem} · {s.code} - {s.name}
+                </option>
+              ))}
+            </select>
           </label>
 
           {form.type === 'ytlink' ? (
