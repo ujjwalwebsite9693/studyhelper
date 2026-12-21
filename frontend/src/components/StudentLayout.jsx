@@ -9,10 +9,12 @@ export default function StudentLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [unread, setUnread] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [wish, setWish] = useState(() => getRandomWish());
 
   useEffect(() => {
     setWish(getRandomWish());
+    setMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -38,9 +40,17 @@ export default function StudentLayout() {
 
   return (
     <div className="min-h-screen flex-1 md:flex bg-[#FAF7F2]">
-      <aside className="glass md:w-64 md:sticky md:top-0 md:h-screen md:overflow-y-auto p-4 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-200/80 shrink-0">
+      {/* Backdrop for auto-close on outside click (mobile) */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-xs md:hidden"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      <aside className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md md:bg-white/90 md:w-64 md:h-screen md:overflow-y-auto p-4 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-200/80 shrink-0">
         <div>
-          <div className="flex items-center justify-between mb-3 px-2">
+          <div className="flex items-center justify-between mb-1 md:mb-3 px-1">
             <div className="font-display font-bold text-lg text-slate-900">
               HUB<span className="text-gradient">STUDY</span>
               <span className="block text-[10px] tracking-widest text-brand-700 font-semibold">
@@ -48,15 +58,17 @@ export default function StudentLayout() {
               </span>
             </div>
             <button
-              onClick={() => { logout(); navigate('/login'); }}
-              className="md:hidden text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-red-50 hover:text-red-600 transition"
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+              className="md:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-800 hover:bg-blue-50 transition"
             >
-              Logout
+              {menuOpen ? '✕' : '☰'}
             </button>
           </div>
 
           {student && (
-            <div className="px-2 mb-4 flex items-center gap-2.5">
+            <div className="hidden md:flex px-2 mb-4 items-center gap-2.5">
               <img
                 src={student.dpUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(student.name)}&background=1d4ed8&color=fff`}
                 alt="profile"
@@ -71,14 +83,15 @@ export default function StudentLayout() {
             </div>
           )}
 
-          <nav className="flex md:flex-col gap-1.5 overflow-x-auto pb-2 md:pb-0">
+          <nav className={`${menuOpen ? 'flex' : 'hidden'} md:flex flex-col gap-1.5 mt-3 md:mt-0`}>
             {links.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.end}
+                onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium transition flex items-center justify-between ${
+                  `px-3 py-2 rounded-xl text-sm font-medium transition flex items-center justify-between ${
                     isActive
                       ? 'bg-brand-600 text-white shadow-sm'
                       : 'text-slate-700 hover:bg-blue-50 hover:text-brand-700'
@@ -93,6 +106,12 @@ export default function StudentLayout() {
                 )}
               </NavLink>
             ))}
+            <button
+              onClick={() => { setMenuOpen(false); logout(); navigate('/login'); }}
+              className="md:hidden text-left text-sm px-3 py-2 rounded-xl border border-red-200 bg-red-50 text-red-600 font-medium mt-1"
+            >
+              Logout
+            </button>
           </nav>
         </div>
 
