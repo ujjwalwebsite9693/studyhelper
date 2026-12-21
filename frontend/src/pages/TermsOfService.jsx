@@ -1,78 +1,92 @@
-import React from 'react';
 import PublicHeader from '../components/PublicHeader';
 
-const TermsOfService = () => {
-    return (
-        <div className="min-h-screen bg-[#FAF7F2] text-slate-900 font-inter pb-20">
-            <PublicHeader />
-            
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 mt-16">
-                <h1 className="text-4xl md:text-5xl font-bold font-sora mb-4 text-gradient">Terms of Service</h1>
-                <p className="text-slate-600 mb-10">Last Updated: October 2023</p>
+export default function TermsOfService() {
+  const sections = [
+    {
+      num: '01',
+      title: 'Acceptance of Terms',
+      points: [
+        'By accessing HUB STUDY (hubstudy.online), you agree to follow these Terms of Service.',
+        'This platform is built strictly for educational & academic assistance.',
+      ],
+    },
+    {
+      num: '02',
+      title: 'Educational Use Only',
+      points: [
+        'All notes, PYQs, syllabus PDFs, and quizzes are provided free for personal study.',
+        'Commercial redistribution or selling of platform materials is strictly prohibited.',
+      ],
+    },
+    {
+      num: '03',
+      title: 'Student Accounts',
+      points: [
+        'Provide accurate branch, semester, and board registration details.',
+        'You are responsible for keeping your login password secure.',
+      ],
+    },
+    {
+      num: '04',
+      title: 'Non-Government Disclaimer',
+      points: [
+        'HUB STUDY is an independent student-run portal, not an official SBTE or government website.',
+        'Always verify official exam dates and notices from your college or SBTE portal.',
+      ],
+    },
+    {
+      num: '05',
+      title: 'Content & Availability',
+      points: [
+        'We strive to keep all notes, syllabus PDFs, and result tools accurate and up to date.',
+        'Features may be updated or improved anytime to serve students better.',
+      ],
+    },
+    {
+      num: '06',
+      title: 'Contact & Support',
+      points: [
+        'For any questions regarding these terms, reach out at ujjwalmehta.in@gmail.com.',
+      ],
+    },
+  ];
 
-                <div className="prose prose-slate prose-lg max-w-none text-slate-700 prose-headings:font-sora prose-headings:text-slate-900 prose-a:text-brand-400 space-y-8">
-                    
-                    <section>
-                        <h2>1. Acceptance of Terms</h2>
-                        <p>By accessing and using HUB STUDY (hubstudy.online), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use our service.</p>
-                    </section>
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+      <PublicHeader />
 
-                    <section>
-                        <h2>2. Description of Service</h2>
-                        <p>HUB STUDY is a free, non-profit educational platform created to assist diploma engineering students (primarily SBTE Bihar) by providing study materials, notes, PYQs, and result checking facilities. The platform is continuously evolving, and we reserve the right to modify or discontinue any feature without notice.</p>
-                    </section>
-
-                    <section>
-                        <h2>3. User Accounts</h2>
-                        <p>To access certain features, you must register for an account. You agree to:</p>
-                        <ul>
-                            <li>Provide accurate, current, and complete information during registration.</li>
-                            <li>Maintain the security of your password and identification.</li>
-                            <li>Accept full responsibility for all activities that occur under your account.</li>
-                            <li>Register only one account per student.</li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2>4. Acceptable Use</h2>
-                        <p>You agree not to use the platform to:</p>
-                        <ul>
-                            <li>Upload or distribute malicious code, viruses, or harmful software.</li>
-                            <li>Scrape, datamine, or mass-download resources using automated scripts.</li>
-                            <li>Share your account credentials with unauthorized users.</li>
-                            <li>Use the service for any unlawful purpose.</li>
-                        </ul>
-                    </section>
-
-                    <section>
-                        <h2>5. Content and Intellectual Property</h2>
-                        <p>The study materials, notes, and previous year questions provided on HUB STUDY are collected from various open sources, student contributions, and faculty guidelines. While we strive for accuracy, we do not claim ownership of the original syllabus content or official university question papers. The platform's codebase, design, and original written guides are the intellectual property of the developer.</p>
-                    </section>
-
-                    <section>
-                        <h2>6. Disclaimer</h2>
-                        <p><strong>HUB STUDY is an independent, unofficial student project.</strong> We are NOT affiliated with, endorsed by, or officially connected to the State Board of Technical Education (SBTE) Bihar or any government institution. The materials provided are for reference and educational purposes only. Always verify critical information with your official college administration.</p>
-                    </section>
-
-                    <section>
-                        <h2>7. Limitation of Liability</h2>
-                        <p>In no event shall HUB STUDY or its developers be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with access to or use of the platform, including but not limited to inaccuracies in study materials or temporary downtime of the service.</p>
-                    </section>
-
-                    <section>
-                        <h2>8. Account Termination</h2>
-                        <p>We reserve the right to suspend or terminate your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms of Service.</p>
-                    </section>
-
-                    <section>
-                        <h2>9. Contact</h2>
-                        <p>If you have any questions about these Terms, please contact us at <a href="mailto:ujjwalmehta.in@gmail.com">ujjwalmehta.in@gmail.com</a>.</p>
-                    </section>
-
-                </div>
-            </div>
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-12">
+        <div className="text-center mb-10">
+          <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-brand-700 mb-3">
+            Platform Guidelines
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900">
+            Terms of <span className="text-gradient">Service</span>
+          </h1>
+          <p className="text-sm text-slate-500 mt-2">Last Updated: December 2026</p>
         </div>
-    );
-};
 
-export default TermsOfService;
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {sections.map((sec) => (
+            <div key={sec.num} className="glass rounded-2xl p-6 border-t-4 border-t-brand-600">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-8 rounded-lg bg-blue-100 text-brand-700 font-bold text-xs flex items-center justify-center">
+                  {sec.num}
+                </span>
+                <h2 className="text-lg font-bold text-slate-900">{sec.title}</h2>
+              </div>
+              <ul className="space-y-2 text-sm text-slate-600">
+                {sec.points.map((pt, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-brand-600 font-bold mt-0.5">•</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}
