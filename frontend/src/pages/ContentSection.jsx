@@ -53,30 +53,7 @@ export default function ContentSection() {
   return (
     <div className="flex-1">
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <Link to="/dashboard" className="text-sm text-slate-500 hover:text-slate-700">← Back to dashboard</Link>
-        <h1 className="font-display text-2xl font-bold mt-2 flex items-center gap-2">
-          <span>{meta?.icon}</span> {meta?.label || 'Section'}
-        </h1>
-        <p className="text-slate-500 text-sm mt-1">
-          {student?.branch} · Semester {student?.semester}
-        </p>
-
-        {typeProgress && typeProgress.total > 0 && (
-          <div className="mt-4">
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-              <span>Your progress</span>
-              <span>{typeProgress.completed} / {typeProgress.total} studied</span>
-            </div>
-            <div className="h-1.5 rounded-full bg-blue-50/80 overflow-hidden">
-              <div
-                className="h-full btn-primary rounded-full transition-all"
-                style={{ width: `${Math.min(100, (typeProgress.completed / typeProgress.total) * 100)}%` }}
-              />
-            </div>
-          </div>
-        )}
-
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
         {/* Royal Blue Section Header */}
         <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-lg flex items-center justify-between flex-wrap gap-4 mb-6">
           <div>

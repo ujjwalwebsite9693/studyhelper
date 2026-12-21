@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { studentApi } from '../api/axios';
+import { getRandomWish } from '../constants/wishes';
 
 export default function StudentLayout() {
   const { student, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [unread, setUnread] = useState(0);
+  const [wish, setWish] = useState(() => getRandomWish());
+
+  useEffect(() => {
+    setWish(getRandomWish());
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!student) return;
@@ -98,6 +105,9 @@ export default function StudentLayout() {
       </aside>
 
       <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
+        <div className="mb-4 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200/80 flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-brand-800">
+          <span>✨ {wish}</span>
+        </div>
         <Outlet />
       </main>
     </div>
